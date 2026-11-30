@@ -10,6 +10,7 @@ public class ProjectInstaller : ScriptableObjectInstaller
 {
     [SerializeField] private SoundLibrary _soundLibrary;
     [SerializeField] private SceneMusicConfig _sceneMusicConfig;
+    [SerializeField] private AudioChannelRegistry _audioChannelRegistry;
 
     public override void InstallBindings()
     {
@@ -88,6 +89,11 @@ public class ProjectInstaller : ScriptableObjectInstaller
             .BindInterfacesAndSelfTo<SoundManager>()
             .AsSingle()
             .NonLazy();
+
+        Container
+            .Bind<AudioChannelRegistry>()
+            .FromInstance(_audioChannelRegistry)
+            .AsSingle();
 
         Container
             .Bind<DropAudio>()

@@ -333,6 +333,7 @@
     <Compile Include="Assets\Project\Scripts\Unit\BaseProfile.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\Enemy\RedirectingProjectileEnemyAttack.cs" />
     <Compile Include="Assets\Project\Scripts\Classed\ПроцедурнаяГенерация.cs" />
+    <Compile Include="Assets\Project\Scripts\Sound\AudioChannelRegistry.cs" />
     <Compile Include="Assets\Project\Zenject\Level\CoreLevelInstaller.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\Units\Turret\TurretRotationController.cs" />
     <Compile Include="Assets\Project\Scripts\Drop\DropItem.cs" />

@@ -7,11 +7,14 @@ public class SoundManager : IInitializable, IDisposable
     private readonly SoundsEventManager _eventManager;
     private readonly SoundLibrary _library;
     private readonly AudioVolumeFader _volumeFader;
+    private readonly AudioChannelRegistry _audioChannelRegistry;
 
-    private AudioSource _audioSource;
+    private AudioSource _UIAudioSource;
     private bool _isInitialize;
-    public SoundManager(SoundsEventManager eventManager, SoundLibrary library, AudioVolumeFader volumeFader)
+    public SoundManager(SoundsEventManager eventManager, SoundLibrary library, AudioVolumeFader volumeFader,
+        AudioChannelRegistry audioChannelRegistry)
     {
+        _audioChannelRegistry = audioChannelRegistry;
         _eventManager = eventManager;
         _library = library;
         _volumeFader = volumeFader;
@@ -19,9 +22,15 @@ public class SoundManager : IInitializable, IDisposable
 
     public void Initialize()
     {
-        _audioSource = new GameObject("SoundManagerAudioSource").AddComponent<AudioSource>();
-        _audioSource.playOnAwake = false;
-        GameObject.DontDestroyOnLoad(_audioSource);
+        Debug.LogError("Initilize SoundManager");
+        Debug.LogError("Initilize SoundManager2");
+
+        _UIAudioSource = new GameObject("SoundManagerAudioSource").AddComponent<AudioSource>();
+        _UIAudioSource.playOnAwake = false;
+
+        _UIAudioSource.outputAudioMixerGroup = _audioChannelRegistry.GetMixerGroup(AudioChannel.UI);
+
+        GameObject.DontDestroyOnLoad(_UIAudioSource);
 
         _eventManager.OnButtonClicked += Play;
 
@@ -49,7 +58,7 @@ public class SoundManager : IInitializable, IDisposable
 
     public void Play(ButtonType type)
     {
-        Play(type, _audioSource);
+        Play(type, _UIAudioSource);
     }
 
     public void Play(AudioClip clip, AudioSource customSource, float volume = 1f, bool loop = false, float fadeDuration = 1f)

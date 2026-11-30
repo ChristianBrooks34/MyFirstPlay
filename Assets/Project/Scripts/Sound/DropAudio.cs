@@ -1,6 +1,7 @@
 ﻿
 using System;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class DropAudio
 {
@@ -11,7 +12,6 @@ public class DropAudio
     public DropAudio(SoundManager soundManager)
     {
         _soundManager = soundManager;
-
         CreateAudioSource();
     }
 
