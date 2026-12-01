@@ -74,6 +74,8 @@ MonoBehaviour:
   _baseAttacks:
   - {fileID: -8078927142659652761}
   - {fileID: 114780862259617365}
+  _animationEventReceiver: {fileID: 3851257452343369557}
+  _unitAudioConfig: {fileID: 11400000, guid: 49ab23f1012f6684a8f3556eec6e5016, type: 2}
 --- !u!114 &-8078927142659652761
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87,10 +89,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AttackData: {fileID: 11400000, guid: cf4d980a1627fc14aafafa988a9d433e, type: 2}
-  DistantsAttack: 10
+  DistanceAttack: 0
   ballPrefab: {fileID: 55399008090704744, guid: 47b667e5319e33f418231d725c5706e4,
     type: 3}
-  pushForse: 150
+  pushForce: 0
   explosionRadius: 2
   pointSpawnBall: {fileID: 542692916466624006}
   unit: {fileID: 3319036312103736847}
@@ -110,10 +112,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AttackData: {fileID: 11400000, guid: 06342187d17cbe64cbb2f77be1319bae, type: 2}
-  DistantsAttack: 6
+  DistanceAttack: 0
   ballPrefab: {fileID: 55399008090704744, guid: 47b667e5319e33f418231d725c5706e4,
     type: 3}
-  pushForse: 150
+  pushForce: 0
   explosionRadius: 2
   pointSpawnBall: {fileID: 918370162131601199}
   unit: {fileID: 3319036312103736847}
@@ -276,6 +278,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 514ddbcaeff009444a4e33072a046c5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &3851257452343369557 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5086389195740681081, guid: a7dcef2f9b487ae42a4530d4ffe75d46,
+    type: 3}
+  m_PrefabInstance: {fileID: 8350824046610517036}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afc123de621d5af45b7d3408e691692d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &7256145751228525177 stripped

@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 9061144917481738104}
   - component: {fileID: 3576513921433268223}
   - component: {fileID: 7849461687130470533}
+  - component: {fileID: 1594054555928978}
   m_Layer: 7
   m_Name: Mechanic
   m_TagString: Untagged
@@ -224,6 +225,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3b4e3dc2e1562f849979cc692767544f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1594054555928978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 225260249430739267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afc123de621d5af45b7d3408e691692d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1992227173053699971

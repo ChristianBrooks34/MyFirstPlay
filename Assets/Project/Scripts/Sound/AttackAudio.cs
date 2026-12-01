@@ -7,18 +7,22 @@ using UnityEngine;
 
 public class AttackAudio : IDisposable
 {
+    private readonly AudioChannelRegistry _audioChannelRegistry;
+
     private protected List<BaseAttack> _baseAttacks;
     private protected SoundManager _soundManager;
 
     private AudioSource _audioSource;
 
-    public AttackAudio(List<BaseAttack> baseAttacks, SoundManager soundManager)
+    public AttackAudio(List<BaseAttack> baseAttacks, SoundManager soundManager, AudioChannelRegistry audioChannelRegistry)
     {
         _baseAttacks = baseAttacks;
         _soundManager = soundManager;
+        _audioChannelRegistry = audioChannelRegistry;
 
         _audioSource = new GameObject("AttackSound").AddComponent<AudioSource>();
         _audioSource.playOnAwake = false;
+        _audioSource.outputAudioMixerGroup = _audioChannelRegistry.GetMixerGroup(AudioChannel.SFX);
 
         foreach (var baseAttack in _baseAttacks)
         {

@@ -91,7 +91,7 @@ public class ProjectInstaller : ScriptableObjectInstaller
             .NonLazy();
 
         Container
-            .Bind<AudioChannelRegistry>()
+            .BindInterfacesAndSelfTo<AudioChannelRegistry>()
             .FromInstance(_audioChannelRegistry)
             .AsSingle();
 

@@ -11,6 +11,7 @@ public class SoundManager : IInitializable, IDisposable
 
     private AudioSource _UIAudioSource;
     private bool _isInitialize;
+
     public SoundManager(SoundsEventManager eventManager, SoundLibrary library, AudioVolumeFader volumeFader,
         AudioChannelRegistry audioChannelRegistry)
     {
@@ -22,9 +23,6 @@ public class SoundManager : IInitializable, IDisposable
 
     public void Initialize()
     {
-        Debug.LogError("Initilize SoundManager");
-        Debug.LogError("Initilize SoundManager2");
-
         _UIAudioSource = new GameObject("SoundManagerAudioSource").AddComponent<AudioSource>();
         _UIAudioSource.playOnAwake = false;
 
@@ -78,5 +76,3 @@ public class SoundManager : IInitializable, IDisposable
         }
     }
 }
-
-

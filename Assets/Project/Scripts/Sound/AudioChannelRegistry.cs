@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.Audio;
-using Zenject;
 
 public enum AudioChannel
 {
@@ -14,7 +12,7 @@ public enum AudioChannel
 }
 
 [CreateAssetMenu(menuName = "Sound/AudioChannelRegistry")]
-public class AudioChannelRegistry : ScriptableObject
+public class AudioChannelRegistry : ScriptableObject, IDisposable
 {
     [SerializeField] private List<ChannelGroupPair> _groupsByChannel;
 
@@ -24,7 +22,6 @@ public class AudioChannelRegistry : ScriptableObject
 
     private void Initialize()
     {
-        Debug.LogError($"Init AudioChannelRegistry; _isInitialized = {_isInitialized}");
         if (_isInitialized) return;
 
         foreach (var group in _groupsByChannel)
@@ -48,6 +45,11 @@ public class AudioChannelRegistry : ScriptableObject
             Debug.LogError($"AudioMixerGroup для канала {audioChannel} не найдена");
             return null;
         }
+    }
+
+    public void Dispose()
+    {
+        _isInitialized = false;
     }
 
     [Serializable]

@@ -10,17 +10,21 @@ public class ResultLevelMenuAudio : IDisposable
     private readonly ResultLevelMenu _resultLevelMenu;
     private readonly SoundManager _soundManager;
     private readonly ResultLevelMenuAudioProfile _resultLevelMenuAudioProfile;
+    private readonly AudioChannelRegistry _audioChannelRegistry;
 
     private AudioSource _audioSource;
 
-    public ResultLevelMenuAudio(ResultLevelMenu resultLevelMenu, SoundManager soundManager, ResultLevelMenuAudioProfile resultLevelMenuAudioProfile)
+    public ResultLevelMenuAudio(ResultLevelMenu resultLevelMenu, SoundManager soundManager, ResultLevelMenuAudioProfile resultLevelMenuAudioProfile,
+        AudioChannelRegistry audioChannelRegistry)
     {
         _resultLevelMenu = resultLevelMenu;
         _soundManager = soundManager;
+        _audioChannelRegistry = audioChannelRegistry;
         _resultLevelMenuAudioProfile = resultLevelMenuAudioProfile;
 
         _audioSource = new GameObject("ResultLevelMenuAudioSource").AddComponent<AudioSource>();
         _audioSource.playOnAwake = false;
+        _audioSource.outputAudioMixerGroup = _audioChannelRegistry.GetMixerGroup(AudioChannel.UI);
 
         _resultLevelMenu.OnOpen += PlaySound;
     }

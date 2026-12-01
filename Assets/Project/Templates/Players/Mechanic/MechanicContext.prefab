@@ -74,6 +74,8 @@ MonoBehaviour:
   _baseAttacks:
   - {fileID: 663850966811612079}
   - {fileID: 3710538777590823707}
+  _animationEventReceiver: {fileID: 4902861940957119520}
+  _unitAudioConfig: {fileID: 11400000, guid: e48127accde98ee42a88bbf2db8417eb, type: 2}
 --- !u!114 &663850966811612079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209,6 +211,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 514ddbcaeff009444a4e33072a046c5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4902861940957119520 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1594054555928978, guid: ebdcd73bc8323c1459a831098e14bb33,
+    type: 3}
+  m_PrefabInstance: {fileID: 4904383975705218482}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afc123de621d5af45b7d3408e691692d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!4 &5965160375561123860 stripped
