@@ -136,6 +136,7 @@
     <Compile Include="Assets\Project\Scripts\Unit\Units\Turret\EnemyTurretProfile.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\UnitSizeSettings.cs" />
     <Compile Include="Assets\Project\Scripts\UI\ValueBar\DisplayValueBar.cs" />
+    <Compile Include="Assets\Project\Scripts\UI\Buttons\ButtonExitSetingsMenu.cs" />
     <Compile Include="Assets\Project\Zenject\IDiContainer.cs" />
     <Compile Include="Assets\Project\Scripts\TileMap\TilemapUtils.cs" />
     <Compile Include="Assets\Project\Scripts\UI\PlayerHub\PlayerButtonView.cs" />
@@ -183,6 +184,7 @@
     <Compile Include="Assets\Project\Scripts\Animation\WeaponUpDownAnimationController.cs" />
     <Compile Include="Assets\Project\Zenject\TurretInstaller.cs" />
     <Compile Include="Assets\Project\Scripts\UI\AttackSlot\SpawnerAttackSlot.cs" />
+    <Compile Include="Assets\Project\Scripts\UI\SetingsMenu.cs" />
     <Compile Include="Assets\Project\Scripts\Effects\BloodSplashDeadEffect.cs" />
     <Compile Include="Assets\Project\Scripts\System\Game\GameLauncher.cs" />
     <Compile Include="Assets\Project\Scripts\interfaces\IPickupSoundProvider.cs" />
@@ -255,6 +257,7 @@
     <Compile Include="Assets\Project\Scripts\Projectile\RedirectingProjectileMovement.cs" />
     <Compile Include="Assets\Project\Scripts\Building\Buildings\TurretBuildingProfile.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\RangedAttack\RedirectingProjectileAttack.cs" />
+    <Compile Include="Assets\Project\Scripts\UI\VolumeSliderController.cs" />
     <Compile Include="Assets\Project\Scripts\UI\Wallet\Wallet.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\Units\Enemy\Boss\BossController.cs" />
     <Compile Include="Assets\Project\Scripts\System\TargetLocator.cs" />
