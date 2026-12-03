@@ -139,6 +139,7 @@ GameObject:
   - component: {fileID: 2684997859689646752}
   - component: {fileID: 3981355177359137732}
   - component: {fileID: 8238299213799712829}
+  - component: {fileID: 8835990488833744273}
   m_Layer: 6
   m_Name: BigZombie
   m_TagString: Untagged
@@ -325,7 +326,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PointDropSpawn: {fileID: 7987732639173860352}
-  Type: 1
+  _type: 2
   IsStaticEnemy: 0
   HealthBarDisplayPoint: {fileID: 203076560177982443}
   PointDamageBloodSplash: {fileID: 2030432019389546990}
@@ -341,6 +342,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b456165e5f10eb44eb01de30a934c04a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8835990488833744273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7006593405482172406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afc123de621d5af45b7d3408e691692d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &7636245966257255882

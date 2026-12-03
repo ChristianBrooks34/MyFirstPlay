@@ -265,6 +265,7 @@ GameObject:
   - component: {fileID: 1796604382537835271}
   - component: {fileID: 1617244619809426162}
   - component: {fileID: 8761456072721775324}
+  - component: {fileID: 7216548495871062666}
   m_Layer: 6
   m_Name: StandartZombie
   m_TagString: Untagged
@@ -467,6 +468,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b456165e5f10eb44eb01de30a934c04a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7216548495871062666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8297775064896250655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afc123de621d5af45b7d3408e691692d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &8721650559165203012

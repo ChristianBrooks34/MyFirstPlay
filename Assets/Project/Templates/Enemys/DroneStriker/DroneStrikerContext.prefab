@@ -71,8 +71,11 @@ MonoBehaviour:
   _standartEnemyAttack: {fileID: 5731125608639146555}
   _damageableLayers:
     serializedVersion: 2
-    m_Bits: 20608
+    m_Bits: 4224
   _baseMove: {fileID: 1900471912484844443}
+  _animationEventReceiver: {fileID: 3170445782277393702, guid: 600ead3e1da7ccd4eb2baeb88a97c4cd,
+    type: 3}
+  _unitAudioConfig: {fileID: 11400000, guid: a0c438b4abd0d1743874ec8ffe61c52a, type: 2}
 --- !u!114 &5731125608639146555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86,10 +89,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AttackData: {fileID: 11400000, guid: 1362867d8f981954aa6e4365a7bf6bb9, type: 2}
-  DistantsAttack: 3
+  DistanceAttack: 0
   ballPrefab: {fileID: 6413501411265581784, guid: 327c739645fdef146a8c0653f809c823,
     type: 3}
-  pushForse: 1
+  pushForce: 0
   explosionRadius: 1
   pointSpawnBall: {fileID: 3821817239433950803}
   unit: {fileID: 7471625229051755616}

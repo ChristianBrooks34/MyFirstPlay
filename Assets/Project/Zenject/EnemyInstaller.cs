@@ -9,6 +9,8 @@ public class EnemyInstaller : MonoInstaller
     [SerializeField] private BaseAttack _standartEnemyAttack;
     [SerializeField] private LayerMask _damageableLayers;
     [SerializeField] private BaseMove _baseMove;
+    [SerializeField] private AnimationEventReceiver _animationEventReceiver;
+    [SerializeField] private UnitAudioConfig _unitAudioConfig;
 
     public override void InstallBindings()
     {
@@ -90,6 +92,22 @@ public class EnemyInstaller : MonoInstaller
             .Bind<LootDroper>()
             .AsSingle()
             .NonLazy();
+
+        Container
+            .Bind<EnemyAudio>()
+            .AsSingle()
+            .NonLazy();
+
+
+        Container
+            .Bind<UnitAudioConfig>()
+            .FromInstance(_unitAudioConfig)
+            .AsSingle();
+
+        Container
+            .Bind<AnimationEventReceiver>()
+            .FromInstance(_animationEventReceiver)
+            .AsSingle();
     }
 
     public void BindAttack()

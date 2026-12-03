@@ -73,6 +73,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4224
   _baseMove: {fileID: 3902953975648387356}
+  _animationEventReceiver: {fileID: 7333123829958682572, guid: 8fb58f4141dc547489312e849e85d73a,
+    type: 3}
+  _unitAudioConfig: {fileID: 11400000, guid: 390bb6c8f0ffe2640983cc67cf68c16a, type: 2}
 --- !u!114 &5458094683667675984
 MonoBehaviour:
   m_ObjectHideFlags: 0

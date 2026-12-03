@@ -137,7 +137,6 @@
     <Compile Include="Assets\Project\Scripts\Unit\UnitSizeSettings.cs" />
     <Compile Include="Assets\Project\Scripts\UI\ValueBar\DisplayValueBar.cs" />
     <Compile Include="Assets\Project\Scripts\UI\Buttons\ButtonExitSetingsMenu.cs" />
-    <Compile Include="Assets\Project\Zenject\IDiContainer.cs" />
     <Compile Include="Assets\Project\Scripts\TileMap\TilemapUtils.cs" />
     <Compile Include="Assets\Project\Scripts\UI\PlayerHub\PlayerButtonView.cs" />
     <Compile Include="Assets\Project\Scripts\Sound\AttackAudio.cs" />
@@ -217,6 +216,7 @@
     <Compile Include="Assets\Project\Scripts\Building\BuildingProfile.cs" />
     <Compile Include="Assets\Project\Input\PlayerInput.cs" />
     <Compile Include="Assets\Project\Scripts\Effects\IEffect.cs" />
+    <Compile Include="Assets\Project\Scripts\Sound\Unit\EnemyAudio.cs" />
     <Compile Include="Assets\Project\Scripts\UI\Buttons\LevelOpenButton.cs" />
     <Compile Include="Assets\Project\Scripts\System\TileOccupancyMap.cs" />
     <Compile Include="Assets\Project\Scripts\Container\BulletsContainer.cs" />
@@ -284,7 +284,6 @@
     <Compile Include="Assets\Project\Scripts\System\DamageRules.cs" />
     <Compile Include="Assets\Project\Scripts\UI\Buttons\RestartLevelButton.cs" />
     <Compile Include="Assets\Project\Zenject\LevelsMenuInstaller.cs" />
-    <Compile Include="Assets\Project\Zenject\UnitInstaller.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\Turret\BuildingTurretAttack.cs" />
     <Compile Include="Assets\Project\Scripts\Event\SpawnUnitEventManager.cs" />
     <Compile Include="Assets\Project\Scripts\interfaces\IPickable.cs" />

@@ -95,6 +95,7 @@ GameObject:
   - component: {fileID: 4143832782117292736}
   - component: {fileID: 1940078729425518127}
   - component: {fileID: 7935764905625565910}
+  - component: {fileID: 7975774710686579005}
   m_Layer: 6
   m_Name: SmallZombie
   m_TagString: Untagged
@@ -299,6 +300,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &7975774710686579005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3939177354196118267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afc123de621d5af45b7d3408e691692d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4815206244800661719
 GameObject:
   m_ObjectHideFlags: 0

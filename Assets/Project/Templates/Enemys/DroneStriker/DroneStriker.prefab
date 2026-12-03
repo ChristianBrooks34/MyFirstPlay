@@ -468,6 +468,7 @@ GameObject:
   - component: {fileID: 3053378645206781818}
   - component: {fileID: 6318718634842488961}
   - component: {fileID: 1357117454976570836}
+  - component: {fileID: 3170445782277393702}
   m_Layer: 6
   m_Name: DroneStriker
   m_TagString: Untagged
@@ -635,6 +636,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c44babbe45981a6438db585ed2909dae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &3170445782277393702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9072300329071963469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afc123de621d5af45b7d3408e691692d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &9147237248949894448
