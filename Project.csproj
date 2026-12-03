@@ -105,6 +105,7 @@
     <Compile Include="Assets\Project\Scripts\Animation\WaveVerticalEffect.cs" />
     <Compile Include="Assets\Project\Scripts\Event\BossEventManager.cs" />
     <Compile Include="Assets\Project\Scripts\UI\PlayerHub\PlayerStatsPanel.cs" />
+    <Compile Include="Assets\Project\Scripts\UI\EnemyPointer\EnemyPointerSpawner.cs" />
     <Compile Include="Assets\Project\Scripts\Weapon\WeaponProfile.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\Units\Enemy\Boss\BossPhase.cs" />
     <Compile Include="Assets\Project\Scripts\UI\PlayerLevelBar\PlayerLevelBar.cs" />
@@ -300,6 +301,7 @@
     <Compile Include="Assets\Project\Scripts\Attribute\ItemDisplayNameAttribute.cs" />
     <Compile Include="Assets\Project\Scripts\Projectile\TurretBullet.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\ProgressableData.cs" />
+    <Compile Include="Assets\Project\Scripts\UI\EnemyPointer\OffScreenIndicatorSystem.cs" />
     <Compile Include="Assets\Project\Scripts\UI\Buttons\ExitLevelButton.cs" />
     <Compile Include="Assets\Project\Zenject\ProjectInstaller.cs" />
     <Compile Include="Assets\Project\Scripts\Attribute\CanUpgradeAttribute.cs" />

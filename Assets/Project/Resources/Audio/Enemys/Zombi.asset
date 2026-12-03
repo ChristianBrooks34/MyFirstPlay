@@ -17,6 +17,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 9dcd13733ae1542fba4664e841eb4fff, type: 3}
   - {fileID: 8300000, guid: 82807f118ec9b4a0dbbb5234dd645837, type: 3}
   - {fileID: 8300000, guid: 85ab22c5a2fc24a6cbc2497bfb42c8de, type: 3}
-  Death: []
-  Volume: 1
+  Death:
+  - {fileID: 8300000, guid: 85ab22c5a2fc24a6cbc2497bfb42c8de, type: 3}
+  Volume: 0.1
   PitchRandomness: 0.05
