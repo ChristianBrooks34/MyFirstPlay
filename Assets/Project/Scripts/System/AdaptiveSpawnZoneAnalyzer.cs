@@ -13,7 +13,6 @@ public static class AdaptiveSpawnZoneAnalyzer
             hasTileInCorner[i] = HasTileAtPosition(tilemap, corners[i]);
         }
 
-        // Определяем границы зоны спавна на основе видимости углов и позиции игрока
         BoundsInt tilemapBounds = tilemap.cellBounds;
         int xMin = tilemapBounds.min.x;
         int xMax = tilemapBounds.max.x;
@@ -22,26 +21,24 @@ public static class AdaptiveSpawnZoneAnalyzer
 
         Vector3Int playerTilePos = tilemap.WorldToCell(playerPosition);
 
-        // Базовые границы — вся карта
         int spawnXMin = xMin, spawnXMax = xMax;
         int spawnYMin = yMin, spawnYMax = yMax;
 
-        // Анализируем комбинации пустых углов и корректируем зону
-        if (!hasTileInCorner[0] && !hasTileInCorner[1]) // Нижние углы пустые
+        if (!hasTileInCorner[0] && !hasTileInCorner[1])
         {
-            spawnYMin = playerTilePos.y; // Нижняя граница — по Y игрока
+            spawnYMin = playerTilePos.y;
         }
-        if (!hasTileInCorner[2] && !hasTileInCorner[3]) // Верхние углы пустые
+        if (!hasTileInCorner[2] && !hasTileInCorner[3])
         {
-            spawnYMax = playerTilePos.y; // Верхняя граница — по Y игрока
+            spawnYMax = playerTilePos.y;
         }
-        if (!hasTileInCorner[0] && !hasTileInCorner[2]) // Левые углы пустые
+        if (!hasTileInCorner[0] && !hasTileInCorner[2])
         {
-            spawnXMin = playerTilePos.x; // Левая граница — по X игрока
+            spawnXMin = playerTilePos.x;
         }
-        if (!hasTileInCorner[1] && !hasTileInCorner[3]) // Правые углы пустые
+        if (!hasTileInCorner[1] && !hasTileInCorner[3])
         {
-            spawnXMax = playerTilePos.x; // Правая граница — по X игрока
+            spawnXMax = playerTilePos.x;
         }
 
         return new SpawnZone
@@ -61,10 +58,10 @@ public static class AdaptiveSpawnZoneAnalyzer
 
         return new[]
         {
-            center + new Vector3(-width, -height, 0), // нижний левый
-            center + new Vector3(width, -height, 0),  // нижний правый
-            center + new Vector3(-width, height, 0),   // верхний левый
-            center + new Vector3(width, height, 0)    // верхний правый
+            center + new Vector3(-width, -height, 0),
+            center + new Vector3(width, -height, 0),
+            center + new Vector3(-width, height, 0), 
+            center + new Vector3(width, height, 0)
         };
     }
 
@@ -75,7 +72,6 @@ public static class AdaptiveSpawnZoneAnalyzer
     }
 }
 
-// Структура для хранения зоны спавна
 public struct SpawnZone
 {
     public int XMin, XMax, YMin, YMax;

@@ -100,10 +100,11 @@ public class RandomPointGenerator
             }
         }
 
-        // Резервный вариант: центр карты
         BoundsInt bounds = tilemap.cellBounds;
-        Vector3Int centerTile = new Vector3Int((bounds.min.x + bounds.max.x) / 2,
-                                       (bounds.min.y + bounds.max.y) / 2, 0);
+        Vector3Int centerTile = 
+            new Vector3Int((bounds.min.x + bounds.max.x) / 2,
+                        (bounds.min.y + bounds.max.y) / 2, 0);
+                        
         return tilemap.CellToWorld(centerTile);
     }
 
@@ -123,7 +124,6 @@ public class RandomPointGenerator
             }
         }
 
-        // Резервный вариант: случайный тайл на карте
         BoundsInt bounds = tilemap.cellBounds;
         int randomX = Random.Range(bounds.min.x, bounds.max.x);
         int randomY = Random.Range(bounds.min.y, bounds.max.y);

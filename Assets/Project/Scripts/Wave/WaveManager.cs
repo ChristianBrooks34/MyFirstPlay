@@ -6,7 +6,7 @@ using System.Threading;
 using UnityEngine;
 using Zenject;
 
-public class WaveManager : IDisposable, IInitializable, ITickable
+public class WaveManager : IDisposable, IInitializable
 {
     private readonly LevelController _levelController;
     private readonly EnemyCounter _enemyCounter;
@@ -16,10 +16,10 @@ public class WaveManager : IDisposable, IInitializable, ITickable
     private Wave _wave;
     private bool _isPlayerDead;
     private bool _isSubscribedToDeadEnemy;
-    private bool _isDisposed; // Защита от двойного Dispose
+    private bool _isDisposed;
 
     private int _id;
-    private CancellationTokenSource _cancellationTokenSource; // Для отмены асинхронных задач
+    private CancellationTokenSource _cancellationTokenSource;
 
     public WaveManager(LevelController levelController, EnemyCounter enemyCounter, EnemyPool enemyPool,
         LevelEventManager levelEventManager)
@@ -33,7 +33,6 @@ public class WaveManager : IDisposable, IInitializable, ITickable
     public void Initialize()
     {
         _id = Time.frameCount;
-        //Debug.LogError($"Создан WaveManager, ID: {_id}");
 
         _levelEventManager.OnDeadPlayer += OnPlayerDead;
 
@@ -44,14 +43,9 @@ public class WaveManager : IDisposable, IInitializable, ITickable
     {
         if (_isDisposed) return;
 
-        //Debug.LogError($"Запуск волны, ID: {_id}");
-
-        // Гарантированно отписываемся от всех предыдущих событий
         UnsubscribeFromEvents();
 
-        // Теперь подписываемся заново
         _isSubscribedToDeadEnemy = true;
-        //Debug.Log("+1_isSubscribedToDeadEnemy = " + _isSubscribedToDeadEnemy + $" ID: {_id}");
 
         _wave = wave;
         _isPlayerDead = false;
@@ -65,13 +59,12 @@ public class WaveManager : IDisposable, IInitializable, ITickable
         }
         catch (OperationCanceledException)
         {
-            Debug.LogWarning("Волна отменена по токену отмены");
+            Debug.LogWarning("пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ");
         }
         finally
         {
             _levelEventManager.TriggerCancelWave(_wave);
-            UnsubscribeFromEvents(); // Ещё раз убеждаемся, что отписались
-            //Debug.Log($"Волна завершена, ID: {_id}");
+            UnsubscribeFromEvents();
         }
     }
 
@@ -83,11 +76,10 @@ public class WaveManager : IDisposable, IInitializable, ITickable
         {
             for (int i = 0; i < enemyInfo.CountEnemy; i++)
             {
-                // Заменяем UniTask.Delay с токеном на цикл с проверкой отмены
                 int delay = enemyInfo.SpawnCooldownInMilliseconds;
                 while (delay > 0 && !token.IsCancellationRequested)
                 {
-                    int sleep = Math.Min(delay, 100); // Спим порциями по 100 мс
+                    int sleep = Math.Min(delay, 100);
                     await UniTask.Delay(sleep);
                     delay -= sleep;
                 }
@@ -107,20 +99,17 @@ public class WaveManager : IDisposable, IInitializable, ITickable
 
     private void OnPlayerDead(Player player)
     {
-        //Debug.LogError($"Игрок погиб, ID: {_id}");
         _isPlayerDead = true;
         UnsubscribeFromEvents();
         _cancellationTokenSource.Cancel();
-        _levelEventManager.TriggerCancelWave(_wave); // Сразу прерываем волну
+        _levelEventManager.TriggerCancelWave(_wave);
     }
 
     private void UnsubscribeFromEvents()
     {
-        //Debug.LogError("+UnsubscribeFromEvents");
         if (_isSubscribedToDeadEnemy)
         {
             _isSubscribedToDeadEnemy = false;
-            //Debug.LogError($"----------Отписка от OnDeadEnemy, ID: {_id}");
         }
     }
 
@@ -128,7 +117,6 @@ public class WaveManager : IDisposable, IInitializable, ITickable
     {
         if (_isDisposed) return;
 
-        //Debug.LogError($"----------Dispose WaveManager, ID: {_id}");
         _isDisposed = true;
 
         UnsubscribeFromEvents();
@@ -136,10 +124,5 @@ public class WaveManager : IDisposable, IInitializable, ITickable
         _cancellationTokenSource.Cancel();
         _cancellationTokenSource.Dispose();
         _wave = null;
-    }
-
-    public void Tick()
-    {
-        //Debug.Log("+_isSubscribedToDeadEnemy = " + _isSubscribedToDeadEnemy + $" ID: {_id}");
     }
 }

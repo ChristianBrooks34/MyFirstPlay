@@ -14,10 +14,6 @@ public class DamageRules : ScriptableObject
     [Tooltip("Здесь ты задаёшь все правила: кто кого может бить")]
     public List<AttackRule> rules = new List<AttackRule>();
 
-    /// <summary>
-    /// Возвращает true, если атакующий может бить цель.
-    /// Вызывается в момент нанесения урона.
-    /// </summary>
     public bool CanDamage(EntityType attacker, EntityType target)
     {
         var rule = rules.Find(r => r.attackerType == attacker);
