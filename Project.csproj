@@ -184,6 +184,7 @@
     <Compile Include="Assets\Project\Scripts\Projectile\BaseProjectileMovement.cs" />
     <Compile Include="Assets\Project\Scripts\Effects\EffectManager.cs" />
     <Compile Include="Assets\Project\Scripts\DepthController.cs" />
+    <Compile Include="Assets\Project\Scripts\Container\EnemyPointerContainer.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\AttackHitChecker.cs" />
     <Compile Include="Assets\Project\Scripts\ProjectileTrigerChecker.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\Units\Enemy\Enemys\Sceleton.cs" />

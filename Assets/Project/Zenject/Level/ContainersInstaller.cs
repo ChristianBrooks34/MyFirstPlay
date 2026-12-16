@@ -8,12 +8,18 @@ public class ContainersInstaller : MonoInstaller
     [SerializeField] private DropContainer _dropContainer;
     [SerializeField] private EnemyMoveContainer _enemyMoveContainer;
     [SerializeField] private BuildingContainer _buildingContainer;
+    [SerializeField] private EnemyPointerContainer _enemyPointerContainer;
 
     public override void InstallBindings()
     {
         Container
             .Bind<BulletsContainer>()
             .FromInstance(_bulletContainer)
+            .AsSingle();
+
+        Container
+            .Bind<EnemyPointerContainer>()
+            .FromInstance(_enemyPointerContainer)
             .AsSingle();
 
         Container

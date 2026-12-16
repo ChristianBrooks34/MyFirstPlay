@@ -11,6 +11,7 @@ public class CoreLevelInstaller : MonoInstaller
     [SerializeField] private AnimationCurve _animationCurve;
     [SerializeField] private DamageRules _damageRules;
     [SerializeField] private ResultLevelMenuAudioProfile _resultLevelMenuAudioProfile;
+    [SerializeField] private GameObject _prefabEnemyPointer;
     
 
     private SpawnUnitEventManager _spawnUnitEventManager;
@@ -106,6 +107,24 @@ public class CoreLevelInstaller : MonoInstaller
 
         Container
             .Bind<SpawnPositionResolver>()
+            .AsSingle();
+
+        Container
+            .BindInterfacesAndSelfTo<OffScreenIndicatorSystem>()
+            .AsSingle()
+            .NonLazy();
+
+        Container
+            .Bind<EnemyPointerPool>()
+            .AsSingle();
+
+        Container
+            .Bind<EnemyPointerSpawner>()
+            .AsSingle();
+
+        Container
+            .Bind<GameObject>()
+            .FromInstance(_prefabEnemyPointer)
             .AsSingle();
     }
 

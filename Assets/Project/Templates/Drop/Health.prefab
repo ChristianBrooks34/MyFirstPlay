@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2315730831291721452}
   - component: {fileID: 2904110203161497218}
   - component: {fileID: -4374289419541554896}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Health
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 8352723787813468158}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.983824, y: -1.5922551, z: -0.014326696}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -59,72 +59,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c2acc28429fe33438b573ffc8ace889, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _waveVerticalAnimation:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0.000011444092
-      inSlope: 0.0999558
-      outSlope: 0.0999558
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.5
-      value: 0.049989343
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0.000011444092
-      inSlope: -0.20429535
-      outSlope: -0.20429535
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.9668939
-      outWeight: 0
-    m_PreInfinity: 1
-    m_PostInfinity: 1
-    m_RotationOrder: 4
-  _pulsateScaleAnimation:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0.000011444092
-      inSlope: 0.0999558
-      outSlope: 0.0999558
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.5
-      value: 0.049989343
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0.000011444092
-      inSlope: -0.20429535
-      outSlope: -0.20429535
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.9668939
-      outWeight: 0
-    m_PreInfinity: 1
-    m_PostInfinity: 1
-    m_RotationOrder: 4
 --- !u!212 &2904110203161497218
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -164,8 +98,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -967229473
-  m_SortingLayer: 5
-  m_SortingOrder: 0
+  m_SortingLayer: 6
+  m_SortingOrder: 10
   m_Sprite: {fileID: 21300040, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

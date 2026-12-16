@@ -10,14 +10,15 @@ using Zenject;
 public class EnemyPointerSpawner
 {
     private readonly GameObject _prefabEnemyPointer;
-    private readonly Transform _parentContainer;
     private readonly IInstantiator _instantiator;
+    private readonly EnemyPointerContainer _enemyPointerContainer;
 
-    public EnemyPointerSpawner(GameObject prefabEnemyPointer, Transform parentContainer, IInstantiator instantiator)
+    public EnemyPointerSpawner(GameObject prefabEnemyPointer, IInstantiator instantiator,
+        EnemyPointerContainer enemyPointerContainer)
     {
         _prefabEnemyPointer = prefabEnemyPointer;
-        _parentContainer = parentContainer;
         _instantiator = instantiator;
+        _enemyPointerContainer = enemyPointerContainer;
     }
 
     public GameObject Spawn(Vector2 position = default, Quaternion? rotation = null, bool isActive = false)
@@ -28,10 +29,10 @@ public class EnemyPointerSpawner
             _prefabEnemyPointer, 
             position, 
             spawnRotation, 
-            _parentContainer);
+            _enemyPointerContainer.transform);
 
         go.SetActive(isActive);
-        
+                
         return go;
     }
 }
