@@ -47,8 +47,8 @@ public class EnemyPool : IObjectPool, IDisposable
                     Debug.LogWarning("������� �������� ������������ ������!");
                     return null;
                 }
-
-                if (!_spawnPositionResolver.TryGetValidSpawnPosition(out _spawnPosition, enemy.Target.gameObject.transform.position))
+                
+                if (!_spawnPositionResolver.TryGetValidSpawnPosition(out _spawnPosition))
                 {
                     Debug.LogError("�� ������� ����� �������� ������� ��� ������!");
                     ReturnObject(enemy.gameObject);
@@ -85,26 +85,27 @@ public class EnemyPool : IObjectPool, IDisposable
             return null;
         }
 
-        if (enemy is IBuildingEnemy buildingEnemy)
+                if (enemy is IBuildingEnemy buildingEnemy)
         {
             if (!_spawnPositionResolver.TryGetValidBuildingSpawnPosition(buildingEnemy, out _spawnPosition, enemy.Target.gameObject.transform.position))
             {
-                Debug.LogError($"�� ������� ����� ������� ��� ������������� �����: {name}");
-                ReturnObject(enemy.gameObject);
+                Debug.LogError($"Не удалось найти позицию для стационарного врага: {name}");
+                _poolByName[name].Enqueue(enemy);
                 return null;
             }
             enemy.transform.position = _spawnPosition;
         }
         else
         {
-            if (!_spawnPositionResolver.TryGetValidSpawnPosition(out _spawnPosition, enemy.Target.gameObject.transform.position))
+            if (!_spawnPositionResolver.TryGetValidSpawnPosition(out _spawnPosition))
             {
-                Debug.LogError("�� ������� ����� �������� ������� ��� �������� �����!");
-                ReturnObject(enemy.gameObject);
+                Debug.LogError("Не удалось найти валидную позицию для обычного врага!");
+                _poolByName[name].Enqueue(enemy);
                 return null;
             }
             enemy.transform.position = _spawnPosition;
         }
+
 
         if (enemy.TriggerChecker != null)
             enemy.TriggerChecker.gameObject.transform.localPosition = Vector3.zero;

@@ -58,6 +58,7 @@
     <Compile Include="Assets\Project\Scripts\Event\TurretEventManager.cs" />
     <Compile Include="Assets\Project\Scripts\Projectile\ProjectileProfile.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\BaseData.cs" />
+    <Compile Include="Assets\Project\Scripts\UI\StartLevelMenu\StartLevelMenu.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\Units\Enemy\IBuildingEnemy.cs" />
     <Compile Include="Assets\Project\Scripts\Factorys\BuildingSpawnFactory.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\Units\Turret\Turret.cs" />
@@ -239,6 +240,7 @@
     <Compile Include="Assets\Project\Scripts\Event\SoundsEventManager.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\BaseAttack.cs" />
     <Compile Include="Assets\Project\Scripts\Weapon\Weapon.cs" />
+    <Compile Include="Assets\Project\Scripts\UI\StartLevelMenu\DisplayNumberLevel.cs" />
     <Compile Include="Assets\Project\Scripts\interfaces\IBuildableOnTilemap.cs" />
     <Compile Include="Assets\Project\Scripts\UI\Buttons\ExitInStartMenuButton.cs" />
     <Compile Include="Assets\Project\Scripts\StateMachine\EnemyStateMachine.cs" />

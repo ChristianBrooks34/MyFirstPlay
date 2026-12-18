@@ -3,45 +3,69 @@ using UnityEngine.Tilemaps;
 
 public class TileOccupancyMap
 {
-    private Tilemap _tilemap;
-    private bool[,] grid;
-    private int width, height;
-    private int xOffset, yOffset;
+    private readonly Tilemap _tilemap;
+    private bool[,] _grid;
+    private int _width, _height;
+    private int _xOffset, _yOffset;
 
     public TileOccupancyMap(Tilemap tilemap)
     {
         _tilemap = tilemap;
+        Rebuild();
+    }
 
+    public void Rebuild()
+    {
+        _tilemap.CompressBounds();
         BoundsInt bounds = _tilemap.cellBounds;
 
-        xOffset = bounds.xMin;
-        yOffset = bounds.yMin;
+        _xOffset = bounds.xMin;
+        _yOffset = bounds.yMin;
 
-        width = bounds.size.x;
-        height = bounds.size.y;
+        _width = Mathf.Max(0, bounds.size.x);
+        _height = Mathf.Max(0, bounds.size.y);
 
-        grid = new bool[width, height];
+        _grid = new bool[_width, _height];
 
-        InitializeFromTilemap();
+        for (int x = 0; x < _width; x++)
+        {
+            for (int y = 0; y < _height; y++)
+            {
+                _grid[x, y] = true;
+            }
+        }
+
+        for (int x = bounds.xMin; x < bounds.xMax; x++)
+        {
+            for (int y = bounds.yMin; y < bounds.yMax; y++)
+            {
+                Vector3Int cellPos = new Vector3Int(x, y, 0);
+
+                if (_tilemap.HasTile(cellPos))
+                {
+                    OccupyCell(cellPos, false);
+                }
+            }
+        }
     }
 
-    public bool IsCellFree(Vector3Int worldPos)
+    public bool IsCellFree(Vector3Int tilePos)
     {
-        Vector2Int gridPos = WorldToGrid(worldPos);
+        Vector2Int gridPos = WorldToGrid(tilePos);
 
-        if (gridPos.x < 0 || gridPos.x >= width || gridPos.y < 0 || gridPos.y >= height)
+        if (gridPos.x < 0 || gridPos.x >= _width || gridPos.y < 0 || gridPos.y >= _height)
             return false;
 
-        return !grid[gridPos.x, gridPos.y];
+        return !_grid[gridPos.x, gridPos.y];
     }
 
-    public void OccupyCell(Vector3Int worldPos, bool occupied = true)
+    public void OccupyCell(Vector3Int tilePos, bool occupied = true)
     {
-        Vector2Int gridPos = WorldToGrid(worldPos);
+        Vector2Int gridPos = WorldToGrid(tilePos);
 
-        if (gridPos.x > 0 && gridPos.x < width && gridPos.y > 0 && gridPos.y < height)
+        if (gridPos.x >= 0 && gridPos.x < _width && gridPos.y >= 0 && gridPos.y < _height)
         {
-            grid[gridPos.x, gridPos.y] = occupied;
+            _grid[gridPos.x, gridPos.y] = occupied;
         }
     }
 
@@ -60,9 +84,7 @@ public class TileOccupancyMap
                 );
 
                 if (!IsCellFree(checkPos))
-                {
                     return false;
-                }
             }
         }
         return true;
@@ -73,6 +95,17 @@ public class TileOccupancyMap
         if (!IsAreaFree(positionInTilemap, size))
             return false;
 
+        SetAreaOccupied(positionInTilemap, size, true);
+        return true;
+    }
+
+    public void FreeArea(Vector3Int positionInTilemap, Vector2Int size)
+    {
+        SetAreaOccupied(positionInTilemap, size, false);
+    }
+
+    private void SetAreaOccupied(Vector3Int positionInTilemap, Vector2Int size, bool occupied)
+    {
         for (int y = 0; y < size.y; y++)
         {
             for (int x = 0; x < size.x; x++)
@@ -83,45 +116,16 @@ public class TileOccupancyMap
                     0
                 );
 
-                OccupyCell(cellPos);
-            }
-        }
-
-        return true;
-    }
-
-    private void InitializeFromTilemap()
-    {
-        BoundsInt bounds = _tilemap.cellBounds;
-
-        for (int x = bounds.xMin; x < bounds.xMax; x++)
-        {
-            for (int y = bounds.yMin; y < bounds.yMax; y++)
-            {
-                Vector3Int cellPos = new Vector3Int(x, y, 0);
-
-                if (_tilemap.HasTile(cellPos))
-                {
-                    OccupyCell(cellPos, false);
-                }
+                OccupyCell(cellPos, occupied);
             }
         }
     }
 
-    private Vector2Int WorldToGrid(Vector3Int worldPos)
+    private Vector2Int WorldToGrid(Vector3Int tilePos)
     {
         return new Vector2Int(
-            worldPos.x - xOffset,
-            worldPos.y - yOffset
-        );
-    }
-
-    private Vector3Int GridToWorld(Vector2Int gridPos)
-    {
-        return new Vector3Int(
-            gridPos.x + xOffset,
-            gridPos.y + yOffset,
-            0
+            tilePos.x - _xOffset,
+            tilePos.y - _yOffset
         );
     }
 }

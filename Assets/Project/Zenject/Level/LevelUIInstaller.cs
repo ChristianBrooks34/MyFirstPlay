@@ -19,6 +19,13 @@ public class LevelUIInstaller : MonoInstaller
     [SerializeField] private Button _exitLevelMenuButton;
     [SerializeField] private Button _nextLevelButton;
 
+    [Header("StartLevelMenu")]
+    [SerializeField] private Text _numberLevel;
+    [SerializeField] private string _textFormatNumberLevel;
+    [SerializeField] private StartLevelMenu _startLevelMenu;
+    [SerializeField] private int _timeClouseCooldownInSeconds;
+
+
     public override void InstallBindings()
     {
         Container
@@ -30,6 +37,8 @@ public class LevelUIInstaller : MonoInstaller
         BindResultLevelMenu();
 
         BindLevelProgressBar();
+
+        BindStartLevelMenu();
     }
 
     private void BindLevelProgressBar()
@@ -94,6 +103,26 @@ public class LevelUIInstaller : MonoInstaller
             .WithId("lussLevelText")
             .FromInstance(_lussLevelText)
             .AsCached();
+    }
+
+    private void BindStartLevelMenu()
+    {
+        Container
+            .Bind<int>()
+            .WithId("startMenuCooldown")
+            .FromInstance(_timeClouseCooldownInSeconds)
+            .AsCached();
+
+        Container
+            .BindInterfacesAndSelfTo<StartLevelMenu>()
+            .FromInstance(_startLevelMenu)
+            .AsSingle();
+
+        Container
+            .BindInterfacesAndSelfTo<DisplayNumberLevel>()
+            .AsSingle()
+            .WithArguments(_numberLevel, _textFormatNumberLevel)
+            .NonLazy();
     }
 }
 

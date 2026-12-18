@@ -7,6 +7,7 @@ public class Player : Unit, IKnockbackable, IPicked, IDisposable, IDamageable
 {
     [NonSerialized] public GameObject PlayerContext;
     [NonSerialized] public HealthBar HealthBar;
+    [SerializeField] private GameObject _hitBox;
 
     public Transform PointDamageBloodSplash;
     public Weapon Weapon;
@@ -66,6 +67,7 @@ public class Player : Unit, IKnockbackable, IPicked, IDisposable, IDamageable
         GetComponent<Collider2D>().isTrigger = true;
         Destroy(GetComponent<BoxCollider2D>());
         Destroy(GetComponent<Rigidbody2D>());
+        Destroy(_hitBox);
 
         if (Weapon != null) Weapon.gameObject.SetActive(false);
 

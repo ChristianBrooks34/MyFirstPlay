@@ -64,11 +64,8 @@ public class Turret : Enemy, IBuildingEnemy
 
     public override void Dead()
     {
-        Debug.LogError($"Turret Dead 1");
         if (_turretStateMachine.CurrentState == TurretState.Dead || IsDead) return;
         IsDead = true;
-
-        Debug.LogError($"Turret Dead 2");
 
         DisableComponents();
 

@@ -18,7 +18,7 @@ public class BulletTurretAttack : BallAttack
 
     public override void Attack()
     {
-        if (!base.CanAttack()) return;
+        if (!CanAttack()) return;
 
         unit.CurrentAttack = this;
 
@@ -86,8 +86,8 @@ public class BulletTurretAttack : BallAttack
         }
     }
 
-    private bool CanAttack()
+    public override bool CanAttack()
     {
-        return _turret.Target != null && !unit.IsDead && unit.CanAttack;
+        return !_turret.Target.IsDead && !unit.IsDead && unit.CanAttack && base.CanAttack();
     }
 }

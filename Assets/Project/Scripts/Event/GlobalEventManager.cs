@@ -5,6 +5,7 @@ public class GlobalEventManager
 {
     public event Action<LevelData> OnWinLevel;
     public event Action<LevelData> OnOpenLevel;
+    public event Action OnClouseStartLevelMenu;
     public event Action OnExitLevel;
     public event Action OnStartGame;
     public event Action OnExitGame;
@@ -24,13 +25,16 @@ public class GlobalEventManager
 
     public void TriggerChangeScene(SceneType sceneType)
     {
-        Debug.LogError("TriggerChangeScene");
         OnChangeScene?.Invoke(sceneType);
     }
 
     public void TriggerDeadEnemy(Enemy enemy)
     {
         OnDeadEnemy?.Invoke(enemy);
+    }
+    public void TriggerClouseStartLevelMenu()
+    {
+        OnClouseStartLevelMenu?.Invoke();
     }
 
     public void TriggerStartGame()
@@ -41,7 +45,6 @@ public class GlobalEventManager
 
     public void TriggerOpenMainMenu()
     {
-        Debug.LogError("TriggerOpenMainMenu");
         TriggerChangeScene(SceneType.MainMenu);
         OnOpenMainMenu?.Invoke();
     }

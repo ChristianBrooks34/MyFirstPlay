@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: -8276889757135894819}
   - component: {fileID: 2892828844622188440}
   - component: {fileID: 5177288678175831242}
-  - component: {fileID: 171286580211237162}
   - component: {fileID: 6116589664772251351}
+  - component: {fileID: 171286580211237162}
   - component: {fileID: 6767647764560108067}
   - component: {fileID: 9084326138587419451}
   - component: {fileID: 5086389195740681081}
@@ -166,18 +166,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &171286580211237162
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 832561912644945298}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ab2f461e8d26de42973bca475032e00, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!95 &6116589664772251351
 Animator:
   serializedVersion: 5
@@ -199,6 +187,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &171286580211237162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 832561912644945298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ab2f461e8d26de42973bca475032e00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &6767647764560108067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213,6 +213,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PointDropSpawn: {fileID: 9176826351627176707}
   _type: 0
+  _hitBox: {fileID: 1330526699741897224}
   PointDamageBloodSplash: {fileID: 3013714102466800288}
   Weapon: {fileID: 1681835132382422613}
 --- !u!114 &9084326138587419451

@@ -17,8 +17,6 @@ public class WaveManager : IDisposable, IInitializable
     private bool _isPlayerDead;
     private bool _isSubscribedToDeadEnemy;
     private bool _isDisposed;
-
-    private int _id;
     private CancellationTokenSource _cancellationTokenSource;
 
     public WaveManager(LevelController levelController, EnemyCounter enemyCounter, EnemyPool enemyPool,
@@ -32,8 +30,6 @@ public class WaveManager : IDisposable, IInitializable
 
     public void Initialize()
     {
-        _id = Time.frameCount;
-
         _levelEventManager.OnDeadPlayer += OnPlayerDead;
 
         _cancellationTokenSource = new CancellationTokenSource();
@@ -87,7 +83,7 @@ public class WaveManager : IDisposable, IInitializable
                 if (token.IsCancellationRequested || _isDisposed || !_levelController.IsLevelOpen)
                     return;
 
-                Debug.Log($"Spawned: {_enemyPool.GetObjectByName(enemyInfo.EnemyProfile.Data.Name).name}");
+                _enemyPool.GetObjectByName(enemyInfo.EnemyProfile.Data.Name);
             }
         }
     }

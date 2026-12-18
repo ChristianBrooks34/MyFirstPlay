@@ -17,6 +17,14 @@ public class VolumeScrollbarController : MonoBehaviour
         _audioChannelRegistry = audioChannelRegistry;
 
         _mixerGroup = _audioChannelRegistry.GetMixerGroup(_channel);
+
+        var scrollbar = GetComponent<Scrollbar>();
+        
+        if (_mixerGroup.audioMixer.GetFloat(_mixerGroup.ToString(), out float dB))
+        {
+            float linearValue = dB <= -80f ? 0f : Mathf.Pow(10f, dB / 20f);
+            scrollbar.SetValueWithoutNotify(Mathf.Clamp01(linearValue));
+        }
     }
 
     public void SetFloat(float value)
@@ -27,15 +35,8 @@ public class VolumeScrollbarController : MonoBehaviour
             return;
         }
 
-        float dB;
-        if (value <= 0.0001f)
-        {
-            dB = -80f;
-        }
-        else
-        {
-            dB = Mathf.Lerp(-80f, 20f, value);
-        }
+        float clampedValue = Mathf.Clamp(value, 0.0001f, 1f);
+        float dB = Mathf.Log10(clampedValue) * 20f;
         
         _mixerGroup.audioMixer.SetFloat(_mixerGroup.ToString(), dB);
     }

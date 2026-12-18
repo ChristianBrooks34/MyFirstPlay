@@ -6,6 +6,7 @@ using Zenject;
 
 public class PlayerLevelBar : ValueBar, IInitializable, IDisposable
 {
+    [SerializeField] private Text _numberPlayerLevel;
     private DisplayPlayerLevelBar _displayValueBar;
     private Text _displayText;
     private GlobalEventManager _globalEventManager;
@@ -38,6 +39,8 @@ public class PlayerLevelBar : ValueBar, IInitializable, IDisposable
 
     private void UpdatePlayerLevelBar()
     {
+        _numberPlayerLevel.text = string.Format("Lvl {0}", _game.GameData.SelectedPlayer.Value.Data.CurrentLevel.ToString());
+        
         _displayValueBar.Display(_game.GameData.SelectedPlayer.Value.Data.Exp,
             _game.GameData.SelectedPlayer.Value.Data.LevelUpExp, 0.5f, true);
     }
@@ -54,7 +57,6 @@ public class PlayerLevelBar : ValueBar, IInitializable, IDisposable
 
         _game.GameData.SelectedPlayer.Value.Data.Exp += enemy.UnitProfile.BaseData.Exp;
 
-        // Проверка менеджера уровней
         if (_unitLevelManager != null)
         {
             _unitLevelManager.PlayerLevelUp();

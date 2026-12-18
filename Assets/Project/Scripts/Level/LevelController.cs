@@ -40,10 +40,15 @@ public class LevelController : MonoBehaviour
 
         _globalEventManager.OnExitLevel += () => IsLevelOpen = false;
 
-        StartLevel().Forget();
+        _globalEventManager.OnClouseStartLevelMenu += StartLevel;
     }
 
-    private async UniTask StartLevel()
+    private void StartLevel()
+    {
+        StartLevelAsync().Forget();
+    }
+
+    private async UniTask StartLevelAsync()
     {
         if (_levelData == null) return;
 
@@ -112,5 +117,10 @@ public class LevelController : MonoBehaviour
         _spawnUnitEventManager.TriggerPlayerSpawn(_player);
 
         return _player;
+    }
+
+    public void OnDestroy()
+    {
+        _globalEventManager.OnClouseStartLevelMenu -= StartLevel;
     }
 }

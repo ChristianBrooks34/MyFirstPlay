@@ -81,7 +81,7 @@ public class RandomPointGenerator
         _topRight = _center + new Vector2(width / 2, height / 2);
     }
 
-    public static Vector3 GetRandomPointOnTilemapAdaptive(Tilemap tilemap, Camera camera, Vector3 playerPosition)
+    public static bool TryGetRandomPointOnTilemapAdaptive(Tilemap tilemap, Camera camera, Vector3 playerPosition, out Vector3 worldPosition)
     {
         SpawnZone spawnZone = AdaptiveSpawnZoneAnalyzer.GetAdaptiveSpawnZone(tilemap, camera, playerPosition);
 
@@ -96,19 +96,16 @@ public class RandomPointGenerator
 
             if (tilemap.HasTile(tilePos))
             {
-                return tilemap.CellToWorld(tilePos);
+                worldPosition = tilemap.CellToWorld(tilePos);
+                return true;
             }
         }
 
-        BoundsInt bounds = tilemap.cellBounds;
-        Vector3Int centerTile = 
-            new Vector3Int((bounds.min.x + bounds.max.x) / 2,
-                        (bounds.min.y + bounds.max.y) / 2, 0);
-                        
-        return tilemap.CellToWorld(centerTile);
+        worldPosition = Vector3.zero;
+        return false;
     }
 
-    public static Vector3 GetRandomPointOutsideCameraOnTile(Tilemap tilemap, float distanceBorder = 5f)
+    public static bool TryGetRandomPointOutsideCameraOnTile(Tilemap tilemap, out Vector3 worldPosition, float distanceBorder = 5f)
     {
         CalculateCameraBounds();
 
@@ -120,17 +117,13 @@ public class RandomPointGenerator
 
             if (tilemap.HasTile(tilePos))
             {
-                return tilemap.CellToWorld(tilePos);
+                worldPosition = tilemap.CellToWorld(tilePos);
+                return true;
             }
         }
 
-        BoundsInt bounds = tilemap.cellBounds;
-        int randomX = Random.Range(bounds.min.x, bounds.max.x);
-        int randomY = Random.Range(bounds.min.y, bounds.max.y);
-        Vector3Int randomTilePos = new Vector3Int(randomX, randomY, 0);
-
-        return tilemap.HasTile(randomTilePos)
-            ? tilemap.CellToWorld(randomTilePos)
-            : Vector3.zero;
+        worldPosition = Vector3.zero;
+        return false;
     }
+
 }

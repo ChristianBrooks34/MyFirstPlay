@@ -18,7 +18,6 @@ public class OffScreenIndicatorSystem : IDisposable, ILateTickable
     public OffScreenIndicatorSystem(Camera camera, EnemyPointerPool enemyPointerPool, GlobalEventManager globalEventManager,
         SpawnUnitEventManager spawnUnitEventManager)
     {
-        Debug.LogError("OffScreenIndicatorSystem");
         _camera = camera;
         _enemyPointerPool = enemyPointerPool;
         _globalEventManager = globalEventManager;
@@ -67,12 +66,8 @@ public class OffScreenIndicatorSystem : IDisposable, ILateTickable
 
     public void LateTick()
     {
-        Debug.LogError(1);
-
         if (_player == null) return;
         
-        Debug.LogError(2);
-
         Vector2 playerPos = _player.transform.position;
 
         foreach (var pair in _activeIndicators)
@@ -80,16 +75,11 @@ public class OffScreenIndicatorSystem : IDisposable, ILateTickable
             Enemy enemy = pair.Key;
             Transform pointer = pair.Value;
 
-            Debug.LogError(3);
-
             if (enemy == null || !enemy.gameObject.activeInHierarchy)
             {
                 pointer.gameObject.SetActive(false);
                 continue;
             }
-
-            Debug.LogError(4);
-
 
             Vector3 viewportPos = _camera.WorldToViewportPoint(enemy.transform.position);
             bool isOffScreen = viewportPos.x < 0f || viewportPos.x > 1f ||
@@ -106,8 +96,6 @@ public class OffScreenIndicatorSystem : IDisposable, ILateTickable
                 float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
                 pointer.rotation = Quaternion.Euler(0f, 0f, angle + 90f);
             }
-
-            Debug.LogError(5);
         }
     }
 }
