@@ -2,7 +2,7 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
 
-public class BulletTurretAttack : BallAttack
+public class BulletTurretAttack : BallAttack<RangeAttackData>
 {
     private DiContainer _diContainer;
     private Turret _turret;
@@ -19,7 +19,7 @@ public class BulletTurretAttack : BallAttack
     public override void Attack()
     {
         if (!CanAttack()) return;
-
+        
         unit.CurrentAttack = this;
 
         TriggerAttack();
@@ -43,7 +43,7 @@ public class BulletTurretAttack : BallAttack
         Projectile.ActiveExplosive(gameObject);
     }
 
-    public override void SpawnProjectile(DiContainer diContainer = null, ProjectileContainer projectileContainer = null)
+    public override void SpawnProjectile(IInstantiator instantiator = null, ProjectileContainer projectileContainer = null)
     {
         if (pointSpawnBall == null || gameObject == null) return;
 

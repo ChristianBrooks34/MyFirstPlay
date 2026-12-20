@@ -4,22 +4,20 @@ using UnityEngine;
 using Zenject;
 
 
-public class PlayerCircleIceBallAttack : BallAttack
+public class PlayerCircleIceBallAttack : BallAttack<PlayerCircleRangeAttackData>
 {
-    [SerializeField] private int _countBall;
-
-    [Inject] private DiContainer _diContainer;
-
+    private IInstantiator _instantiator;
     private PlayerEventManager _playerEventManager;
     private ProjectileContainer _projectileContainer;
 
     private bool _isSubscribed;
 
     [Inject]
-    public void Construct(ProjectileContainer projectileContainer, PlayerEventManager playerEventManager)
+    public void Construct(ProjectileContainer projectileContainer, PlayerEventManager playerEventManager, IInstantiator instantiator)
     {
         _projectileContainer = projectileContainer;
         _playerEventManager = playerEventManager;
+        _instantiator = instantiator;
     }
 
     private void OnEnable() => ToggleSubscription(true);
@@ -56,13 +54,15 @@ public class PlayerCircleIceBallAttack : BallAttack
         AttackLoop(unit.CurrentAttack.AttackData.Cooldown, unit.GetCancellationTokenOnDestroy(), unit).Forget();
     }
 
-    public override void SpawnProjectile(DiContainer diContainer = null, ProjectileContainer projectileContainer = null)
+    public override void SpawnProjectile(IInstantiator instantiator = null, ProjectileContainer projectileContainer = null)
     {
-        List<Vector3> positions = PositionGenerator.GetPointInCircle(_countBall, 0.1f, pointSpawnBall.position);
+        List<Vector3> positions = PositionGenerator.GetPointInCircle(AttackData.ProjectilesCount, 0.1f, pointSpawnBall.position);
 
         foreach (var position in positions)
-        {
-            var ball = _diContainer.InstantiatePrefab(ballPrefab, position, Quaternion.identity, _projectileContainer.transform);
+        {        
+            if (instantiator == null) instantiator = _instantiator;
+
+            var ball = instantiator.InstantiatePrefab(ballPrefab, position, Quaternion.identity, _projectileContainer.transform);
 
             ball.name = "Projectile " + Time.frameCount;
 

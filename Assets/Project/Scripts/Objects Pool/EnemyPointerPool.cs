@@ -49,6 +49,8 @@ public class EnemyPointerPool : IObjectPool
         {
             _enemyPointerContainer.Remove(go);
 
+            go.SetActive(false);
+
             _disabledObjects.Push(go);
         }
     }

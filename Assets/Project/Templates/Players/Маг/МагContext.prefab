@@ -88,7 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d610e632770b5504b9d2dda38dcb8ac9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AttackData: {fileID: 11400000, guid: cf4d980a1627fc14aafafa988a9d433e, type: 2}
+  AttackData: {fileID: 11400000, guid: 98a18001e86199947aeb16095ada3417, type: 2}
   DistanceAttack: 0
   ballPrefab: {fileID: 55399008090704744, guid: 47b667e5319e33f418231d725c5706e4,
     type: 3}
@@ -111,7 +111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 089f00ed0b4016e48b5db57415edaabf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AttackData: {fileID: 11400000, guid: 06342187d17cbe64cbb2f77be1319bae, type: 2}
+  AttackData: {fileID: 11400000, guid: 0272d171a8cfeeb4ca31cd4a4c5792b8, type: 2}
   DistanceAttack: 0
   ballPrefab: {fileID: 55399008090704744, guid: 47b667e5319e33f418231d725c5706e4,
     type: 3}
@@ -122,7 +122,6 @@ MonoBehaviour:
   layerMask:
     serializedVersion: 2
     m_Bits: 8256
-  _countBall: 5
 --- !u!1001 &8350824046610517036
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -135,6 +134,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: "\u041C\u0430\u0433"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6767647764560108067, guid: a7dcef2f9b487ae42a4530d4ffe75d46,
+        type: 3}
+      propertyPath: _type
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6852926174369424031, guid: a7dcef2f9b487ae42a4530d4ffe75d46,
         type: 3}

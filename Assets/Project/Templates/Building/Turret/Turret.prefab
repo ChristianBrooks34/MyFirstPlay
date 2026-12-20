@@ -97,10 +97,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 152ac0000af0adf48a164a80f4ad7b30, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Profile: {fileID: 11400000, guid: ac00babc82c263e40a2580714cf003e3, type: 2}
   _type: 2
+  Profile: {fileID: 11400000, guid: ac00babc82c263e40a2580714cf003e3, type: 2}
   PlacementAllowedPanel: {fileID: 5633137568938321744}
   CollisionFreePanel: {fileID: 2562171911521167730}
+  HitBox: {fileID: 6770613026304184813}
   _centerRotate: {fileID: 2215549160835826050}
   HealthBarDisplayPoint: {fileID: 5844892667326748633}
   TurretProfile: {fileID: 0}
@@ -117,16 +118,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AttackData: {fileID: 11400000, guid: bc06c2b8d592c284bb724ba3395ad679, type: 2}
-  DistantsAttack: 3
+  DistanceAttack: 0
   ballPrefab: {fileID: 2861043915991776426, guid: 1dd78e51c82cd024e94121c11307ca0c,
     type: 3}
-  pushForse: 100
+  pushForce: 0
   explosionRadius: 3
   pointSpawnBall: {fileID: 3066691231193411241}
   unit: {fileID: 0}
   layerMask:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 8192
   _pointBulletSpawn: {fileID: 3066691231193411241}
   _bulletPrefab: {fileID: 2861043915991776426, guid: 1dd78e51c82cd024e94121c11307ca0c,
     type: 3}

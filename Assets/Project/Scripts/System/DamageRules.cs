@@ -10,8 +10,6 @@ public class DamageRules : ScriptableObject
         public EntityType attackerType;
         public List<EntityType> allowedTargets = new List<EntityType>();
     }
-
-    [Tooltip("Здесь ты задаёшь все правила: кто кого может бить")]
     public List<AttackRule> rules = new List<AttackRule>();
 
     public bool CanDamage(EntityType attacker, EntityType target)

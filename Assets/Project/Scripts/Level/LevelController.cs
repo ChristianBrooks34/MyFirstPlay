@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
@@ -8,6 +9,8 @@ public class LevelController : MonoBehaviour
     public Transform ParentPlayer;
     public Transform ParentEnemyHealthBar;
     public Transform ParentEnemy;
+    public int CountAliveEnemy;
+    public bool IsLevelOpen { get; private set; }
 
     private SpawnUnitEventManager _spawnUnitEventManager;
     private GlobalEventManager _globalEventManager;
@@ -17,9 +20,6 @@ public class LevelController : MonoBehaviour
     private Player _player;
     private Game _game;
 
-    public int CountAliveEnemy;
-
-    public bool IsLevelOpen { get; private set; }
 
     [Inject]
     public void Construct(SpawnUnitFactory spawnUnitFactory, Game game, WaveManager waveManager,
@@ -37,6 +37,8 @@ public class LevelController : MonoBehaviour
             return;
         }
         _levelData = _game.GameData.CurrentLevel;
+
+        WaveNumberInitialize(_levelData.Waves);
 
         _globalEventManager.OnExitLevel += () => IsLevelOpen = false;
 
@@ -117,6 +119,14 @@ public class LevelController : MonoBehaviour
         _spawnUnitEventManager.TriggerPlayerSpawn(_player);
 
         return _player;
+    }
+
+    private void WaveNumberInitialize(List<Wave> waves)
+    {
+        for (int i = 0; i < waves.Count; i++)
+        {
+            waves[i].NumberWave = i + 1;
+        }
     }
 
     public void OnDestroy()

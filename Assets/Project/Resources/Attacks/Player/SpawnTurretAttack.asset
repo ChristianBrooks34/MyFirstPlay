@@ -9,11 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3be15098d4aa1b4faf86bfb08db0514, type: 3}
+  m_Script: {fileID: 11500000, guid: 782e36f1ad7e521499ef24e7269439f9, type: 3}
   m_Name: SpawnTurretAttack
   m_EditorClassIdentifier: 
   Name: SpawnTurretAttack
-  Damage: 5
   Cooldown: 2
-  AttackRadius: 5
-  Icon: {fileID: 21300000, guid: f2997571bf86eb34f868b94c6c9c8c79, type: 3}
+  AttackSoundProfile: {fileID: 11400000, guid: 1bbc9da7103677a4daefce7008398e70, type: 2}
+  _icon: {fileID: 21300000, guid: 298abc38591a64e45a0eb42aa1a01038, type: 3}

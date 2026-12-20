@@ -2,7 +2,7 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
 
-public class RedirectingProjectileAttack : BallAttack
+public class RedirectingProjectileAttack : BallAttack<RangeAttackData>
 {
     private ProjectileContainer _projectileContainer;
     private DiContainer _diContainer;

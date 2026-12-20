@@ -43,7 +43,7 @@
     <UnityVersion>2022.3.62f2</UnityVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Analyzer Include="C:\Users\USER-PC\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.2\Analyzers\Microsoft.Unity.Analyzers.dll" />
+    <Analyzer Include="C:\Users\USER-PC\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.3\Analyzers\Microsoft.Unity.Analyzers.dll" />
     <Analyzer Include="D:\Unity\Hub\Editor\2022.3.62f2\Editor\Data\Tools\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
     <Analyzer Include="D:\Unity\Hub\Editor\2022.3.62f2\Editor\Data\Tools\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
   </ItemGroup>
@@ -81,7 +81,6 @@
     <None Include="Assets\Packages\System.Security.Principal.Windows.4.7.0\version.txt" />
     <None Include="Assets\Cainos\Pixel Art Top Down - Basic\Changelog.txt" />
     <None Include="Assets\Packages\Castle.Core.5.1.1\lib\netstandard2.1\Castle.Core.dll" />
-    <None Include="Assets\PixelBattleText\Resources\PixelBorder.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
     <None Include="Assets\Packages\Moq.4.20.72\lib\netstandard2.1\Moq.dll" />
@@ -1042,10 +1041,8 @@
   <ItemGroup>
     <ProjectReference Include="UniRx.csproj" />
     <ProjectReference Include="Zenject-Editor.csproj" />
-    <ProjectReference Include="AnimatedBattleText.Example.Damage.csproj" />
     <ProjectReference Include="Zenject.csproj" />
     <ProjectReference Include="Project.csproj" />
-    <ProjectReference Include="BattleText.csproj" />
     <ProjectReference Include="Zenject-PoolMonitor-Editor.csproj" />
     <ProjectReference Include="Zenject-ReflectionBaking-Editor.csproj" />
   </ItemGroup>

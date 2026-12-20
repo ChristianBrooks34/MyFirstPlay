@@ -1,9 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Zenject;
 
-public class Explosion : MonoBehaviour // редактировал
+public class Explosion : MonoBehaviour
 {
     private Animator _animator;
     private DamageRules _damageRules;
@@ -115,27 +116,38 @@ public class Explosion : MonoBehaviour // редактировал
     {
         List<GameObject> targets = new List<GameObject>();
 
+        Debug.LogError("GetTargetList 1");
+
         foreach (var collider in allTargetsColliders)
         {
-            var targetGo = collider.transform.parent.gameObject;
+            var targetGo = collider;
             if (targetGo == null) continue;
 
-            var unit = targetGo.GetComponent<ITargetInfo>();
-            if (unit == null || unit.Type == default)
-                continue;
+            Debug.LogError("GetTargetList 2");
+            Debug.LogError($"targetGo.name = {targetGo.name}");
 
-            if (_damageRules.CanDamage(projectile.Profile.BaseData.SourceUnit.Type, unit.Type))
+            var unit = targetGo.GetComponent<ITargetInfo>();
+
+            Debug.LogError($"unit = {unit}; unit.Type = {unit.Type}");
+            if (unit == null || unit.Type == default) continue;
+
+            Debug.LogError("GetTargetList 3");
+
+            if (!_damageRules.CanDamage(projectile.Profile.BaseData.SourceUnit.Type, unit.Type))
                 continue;
+            Debug.LogError("GetTargetList 4");
 
             if (!targets.Contains(targetGo))
             {
                 if (directHitGameObject != null && directHitGameObject != targetGo)
                     continue;
 
+                Debug.LogError("GetTargetList 5");
+
                 targets.Add(targetGo);
             }
         }
-
+        Debug.LogError($"GetTargetList targets: {targets.FirstOrDefault().name}");
         return targets;
     }
 
@@ -143,7 +155,8 @@ public class Explosion : MonoBehaviour // редактировал
     {
         return AttackHitChecker.GetAllTargetsInRange(
             projectile.transform,
-            LayerMask.GetMask("HitBox"),
+            _damageRules,
+            projectile.Profile.BaseData.SourceUnit.Type,
             projectile.Profile.BaseData.ExplosiveRange);
     }
 

@@ -3,7 +3,7 @@ using System.Threading;
 using UnityEngine;
 using Zenject;
 
-public class BallAttack : RangedAttack
+public class BallAttack<TData> : RangedAttack<TData> where TData : RangeAttackData
 {
     [SerializeField] protected GameObject ballPrefab;
     [SerializeField] protected float pushForce;
@@ -14,7 +14,6 @@ public class BallAttack : RangedAttack
 
     public override void Attack()
     {
-        Debug.LogError($"unit.CurrentAttack != null = {unit.CurrentAttack != null}; !CanAttack() = {!CanAttack()}");
         if (unit.CurrentAttack == this || !CanAttack()) return;
 
         unit.CurrentAttack = this;
@@ -37,7 +36,7 @@ public class BallAttack : RangedAttack
         {
             if (Projectile.Profile.BaseData.SourceUnit == targetUnit)
             {
-                Debug.LogWarning("Source and target are the same unit — skipping damage.");
+                Debug.LogWarning("Source and target are the same unit ï¿½ skipping damage.");
                 return;
             }
         }
@@ -51,11 +50,11 @@ public class BallAttack : RangedAttack
         Projectile.ActiveExplosive(gameObject);
     }
 
-    public virtual void SpawnProjectile(DiContainer diContainer = null, ProjectileContainer projectileContainer = null)
+    public virtual void SpawnProjectile(IInstantiator instantiator = null, ProjectileContainer projectileContainer = null)
     {
         if (pointSpawnBall == null || ballPrefab == null || projectileContainer == null) return;
 
-        var ball = InstantiateProjectile(diContainer, projectileContainer);
+        var ball = InstantiateProjectile(instantiator, projectileContainer);
 
         var projectile = ball.GetComponent<Projectile>();
 
@@ -77,9 +76,9 @@ public class BallAttack : RangedAttack
         }
     }
 
-    protected virtual GameObject InstantiateProjectile(DiContainer diContainer, ProjectileContainer projectileContainer)
+    protected virtual GameObject InstantiateProjectile(IInstantiator instantiator, ProjectileContainer projectileContainer)
     {
-        var ball = diContainer.InstantiatePrefab(
+        var ball = instantiator.InstantiatePrefab(
                 ballPrefab, pointSpawnBall.position, Quaternion.identity, projectileContainer.transform);
 
         ball.name = "Projectile " + Time.frameCount;
@@ -87,9 +86,9 @@ public class BallAttack : RangedAttack
         return ball;
     }
 
-    protected virtual GameObject InstantiateProjectile(DiContainer diContainer, ProjectileContainer projectileContainer, Vector3 spawnPosition)
+    protected virtual GameObject InstantiateProjectile(IInstantiator instantiator, ProjectileContainer projectileContainer, Vector3 spawnPosition)
     {
-        var ball = diContainer.InstantiatePrefab(
+        var ball = instantiator.InstantiatePrefab(
                 ballPrefab, spawnPosition, Quaternion.identity, projectileContainer.transform);
 
         ball.name = "Projectile " + Time.frameCount;

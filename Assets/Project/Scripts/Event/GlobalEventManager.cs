@@ -14,13 +14,9 @@ public class GlobalEventManager
     public event Action OnDevelopPlayer;
     public event Action<SceneType> OnChangeScene;
     public event Action OnOpenMainMenu;
-
     public event Action<int> OnCangeMoneyInWallet;
-
     public event Action<PlayerProfile> OnCangeSelectedPlayer;
-
     public event Action OnOpenPlayerPanel;
-
     public event Action<Enemy> OnDeadEnemy;
 
     public void TriggerChangeScene(SceneType sceneType)

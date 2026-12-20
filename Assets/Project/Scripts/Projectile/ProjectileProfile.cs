@@ -21,7 +21,7 @@ public class ProjectileProfile : BaseProfile<ProjectileData>
 }
 
 [Serializable]
-public class ProjectileData : ProgressableData
+public class ProjectileData : BaseData
 {
     public float MaxDamage;
     public float MinDamage;

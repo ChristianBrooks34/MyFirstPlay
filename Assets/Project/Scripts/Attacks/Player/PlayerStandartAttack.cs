@@ -2,17 +2,17 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
 
-public class PlayerStandardAttack : BaseAttack
+public class PlayerStandardAttack : BaseAttack<PlayerMeleeAttackData>
 {
     private Player _player;
-    private LayerMask _layerMask;
+    private DamageRules _damageRules;
     private WeaponUpDownAnimationController _swordAnimationController;
 
     [Inject]
-    public void Construct(Player player, WeaponUpDownAnimationController swordAnimationController)
+    public void Construct(Player player, DamageRules damageRules, WeaponUpDownAnimationController swordAnimationController)
     {
-        _layerMask = LayerMask.GetMask("Enemy");
         _player = player;
+        _damageRules = damageRules;
         _swordAnimationController = swordAnimationController;
 
         _player.CurrentAttack = this;
@@ -41,7 +41,7 @@ public class PlayerStandardAttack : BaseAttack
         TriggerAttack();
 
         var colliders = AttackHitChecker.GetFrontTargetsInAttackRange(
-            _player.transform, _layerMask, AttackData.AttackRadius);
+            _player.transform, _damageRules, _player.Type, AttackData.AttackRadius);
 
         foreach (var collider in colliders)
         {

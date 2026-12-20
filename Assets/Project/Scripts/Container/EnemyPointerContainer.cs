@@ -9,14 +9,17 @@ public class EnemyPointerContainer : Container<GameObject>
 
     public override void Add(GameObject go)
     {
-        go.transform.SetParent(gameObject.transform);
+        if (!EnemyPointers.Contains(go)) return;
+        
+        EnemyPointers.Add(go);
+        go.SetActive(true);
     }
 
     public override void Remove(GameObject go)
     {
-        if(EnemyPointers.Contains(go))
+        if(EnemyPointers.Remove(go))
         {
-            go.transform.SetParent(null);
+            go.SetActive(false);
         }
     }
 }

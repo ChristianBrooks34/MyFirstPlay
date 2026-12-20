@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rules:
   - attackerType: 0
-    allowedTargets: 0100000003000000
+    allowedTargets: 
   - attackerType: 1
-    allowedTargets: 0000000002000000
+    allowedTargets: 0400000002000000
   - attackerType: 2
     allowedTargets: 0100000003000000
   - attackerType: 3
-    allowedTargets: 0200000000000000
+    allowedTargets: 0200000004000000
   - attackerType: 4
-    allowedTargets: 
+    allowedTargets: 0100000003000000

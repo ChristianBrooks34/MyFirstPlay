@@ -2,23 +2,21 @@
 using UnityEngine;
 using Zenject;
 
-public class CircleProjectileBossAttack : BallAttack
+public class CircleProjectileBossAttack : BallAttack<CircleRangeAttackData>
 {
-    [SerializeField] private int CountSpawnProjectile;
     [SerializeField] private bool _isRandomSpawn;
 
     private ProjectileContainer _projectileContainer;
-    private DiContainer _diContainer;
+    private IInstantiator _instantiator;
     private Player _player;
     private Vector3 spawnPosition;
     private Vector3 _centerCircle;
-    private Unit _target;
 
     [Inject]
-    public void Construct(DiContainer diContainer, ProjectileContainer projectileContainer, Player player)
+    public void Construct(IInstantiator instantiator, ProjectileContainer projectileContainer, Player player)
     {
         _projectileContainer = projectileContainer;
-        _diContainer = diContainer;
+        _instantiator = instantiator;
         _player = player;
     }
 
@@ -36,24 +34,24 @@ public class CircleProjectileBossAttack : BallAttack
 
         if (_isRandomSpawn)
         {
-            positions = RandomPointGenerator.GetRandomPointOnCircle(CountSpawnProjectile, 1f, _centerCircle);
+            positions = RandomPointGenerator.GetRandomPointOnCircle(AttackData.ProjectilesCount, 1f, _centerCircle);
         }
         else
         {
-            positions = PositionGenerator.GetPointInCircle(CountSpawnProjectile, 1f, _centerCircle);
+            positions = PositionGenerator.GetPointInCircle(AttackData.ProjectilesCount, 1f, _centerCircle);
         }
 
         for (var i = 0; i < positions.Count; i++)
         {
-            SpawnProjectileAtPosition(_diContainer, _projectileContainer, positions[i]);
+            SpawnProjectileAtPosition(_instantiator, _projectileContainer, positions[i]);
         }
     }
 
-    private void SpawnProjectileAtPosition(DiContainer diContainer, ProjectileContainer projectileContainer, Vector3 position)
+    private void SpawnProjectileAtPosition(IInstantiator instantiator, ProjectileContainer projectileContainer, Vector3 position)
     {
         if (ballPrefab == null) return;
 
-        var ball = InstantiateProjectile(diContainer, projectileContainer, position);
+        var ball = InstantiateProjectile(instantiator, projectileContainer, position);
         var projectile = ball.GetComponent<Projectile>();
 
         InitializeProjectile(projectile, _player);
@@ -72,16 +70,14 @@ public class CircleProjectileBossAttack : BallAttack
         if (unit != null) unit.CurrentAttack = null;
     }
 
-    protected override GameObject InstantiateProjectile(DiContainer diContainer, ProjectileContainer projectileContainer)
+    protected override GameObject InstantiateProjectile(IInstantiator instantiator, ProjectileContainer projectileContainer, Vector3 spawnPosition)
     {
-        return InstantiateProjectile(diContainer, _projectileContainer, spawnPosition);
+        return InstantiateProjectile(instantiator, projectileContainer, spawnPosition);
     }
 
     protected override void InitializeProjectile(Projectile projectile, Unit target)
     {
         var startDirection = unit.transform.position - projectile.transform.position;
-
-        _target = target;
 
         projectile.Initialized(startDirection, unit);
         projectile.SetTarget(target);

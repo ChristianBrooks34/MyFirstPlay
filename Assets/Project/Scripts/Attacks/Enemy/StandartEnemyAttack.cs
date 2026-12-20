@@ -1,7 +1,7 @@
 using UnityEngine;
 using Zenject;
 
-public class StandartEnemyAttack : BaseAttack
+public class StandartEnemyAttack : BaseAttack<MeleeAttackData>
 {
     private Enemy _enemy;
     private EnemyEventManager _enemyEventManager;

@@ -25,6 +25,10 @@ public class LevelUIInstaller : MonoInstaller
     [SerializeField] private StartLevelMenu _startLevelMenu;
     [SerializeField] private int _timeClouseCooldownInSeconds;
 
+    [Header("StartWaveMenu")]
+    [SerializeField] private Text _numberWave;
+    [SerializeField] private string _textFormatNumberWave;
+    [SerializeField] private StartWaveMenu _startWaveMenu;
 
     public override void InstallBindings()
     {
@@ -39,6 +43,8 @@ public class LevelUIInstaller : MonoInstaller
         BindLevelProgressBar();
 
         BindStartLevelMenu();
+
+        BindStartWaveMenu();
     }
 
     private void BindLevelProgressBar()
@@ -123,6 +129,21 @@ public class LevelUIInstaller : MonoInstaller
             .AsSingle()
             .WithArguments(_numberLevel, _textFormatNumberLevel)
             .NonLazy();
+    }
+
+    private void BindStartWaveMenu()
+    {
+        Container
+            .BindInterfacesAndSelfTo<StartWaveMenu>()
+            .FromInstance(_startWaveMenu)
+            .AsSingle();
+
+        Container
+            .BindInterfacesAndSelfTo<DisplayNumberWave>()
+            .AsSingle()
+            .WithArguments(_numberWave, _textFormatNumberWave)
+            .NonLazy();
+
     }
 }
 

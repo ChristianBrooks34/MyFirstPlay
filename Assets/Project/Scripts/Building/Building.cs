@@ -2,19 +2,18 @@ using UnityEngine;
 
 public class Building : MonoBehaviour, ITargetInfo, IDamageable
 {
-    public BuildingProfile Profile;
-
     [SerializeField] private EntityType _type = EntityType.Building;
-    public EntityType Type => _type;
 
+    public BuildingProfile Profile;
+    public EntityType Type => _type;
     public bool IsDead { get; private set; }
     public BuildingState CurrentState { get; set; }
     public Unit SourceUnit { get; set; }
     public bool CanBeAttacked { get; set; } = true;
     public Health Health { get; set; }
-
     public GameObject PlacementAllowedPanel;
     public GameObject CollisionFreePanel;
+    public GameObject HitBox;
 
     public virtual void Initialize()
     {
@@ -42,7 +41,6 @@ public class Building : MonoBehaviour, ITargetInfo, IDamageable
     {
         IsDead = true;
     }
-
 
     public virtual bool TryApplyDamage(float damage)
     {

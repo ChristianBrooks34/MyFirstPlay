@@ -52,6 +52,7 @@ public class BuildingPreviewSystem
         building.CurrentState = BuildingState.Planned;
 
         building.GetComponent<BoxCollider2D>().enabled = false;
+        building.HitBox.GetComponent<BoxCollider2D>().enabled = false;
 
         UpdatePreviewVisuals(building);
     }
@@ -64,5 +65,6 @@ public class BuildingPreviewSystem
         building.CollisionFreePanel.SetActive(false);
 
         building.GetComponent<BoxCollider2D>().enabled = true;
+        building.HitBox.GetComponent<BoxCollider2D>().enabled = true;
     }
 }

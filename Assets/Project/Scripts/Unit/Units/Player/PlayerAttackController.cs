@@ -5,7 +5,7 @@ using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerAttackController
+public class PlayerAttackController : IDisposable
 {
     public bool IsButtonHeld { get; private set; }
 
@@ -75,15 +75,17 @@ public class PlayerAttackController
 
                 _playerEventManager.TriggerAttackChangeHoldTime(ButtonHoldTime);
 
-                await UniTask.DelayFrame(1);
+                await UniTask.Yield(PlayerLoopTiming.Update, token);
             }
         }
         catch (OperationCanceledException)
         {
 
         }
-
-        IsButtonHeld = false;
+        finally
+        {
+            IsButtonHeld = false;
+        }
     }
 
     private void Cancel()
@@ -91,5 +93,29 @@ public class PlayerAttackController
         _cts.Cancel();
 
         _playerEventManager.TriggerAttackCancel();
+    }
+
+    private void StopTimer()
+    {
+        if (_cts == null) return;
+
+        _cts.Cancel();
+        _cts.Dispose();
+        _cts = null;
+    }
+
+    public void Dispose()
+    {
+        StopTimer();
+
+        if (_playerInput != null)
+        {
+            _playerInput.Player.Attack.started -= OnAttackStarted;
+            _playerInput.Player.Attack.canceled -= OnAttackCanceled;
+
+            _playerInput.Player.RangeAttack.started -= OnRangeAttackStarted;
+            _playerInput.Player.SpawnBuildingAttack.started -= OnBuildingAttack;
+            _playerInput.Player.CircleBallAttack.started -= OnCircleBallAttack;
+        }
     }
 }

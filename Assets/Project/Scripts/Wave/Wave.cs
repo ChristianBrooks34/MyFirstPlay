@@ -5,6 +5,7 @@ using System.Collections.Generic;
 public class Wave
 {
     public int WaveSpawnDelayInMilliseconds;
+    public int NumberWave;
     public List<WaveEnemy> Enemies = new List<WaveEnemy>();
 
     public bool IsWaveActive { get; set; }

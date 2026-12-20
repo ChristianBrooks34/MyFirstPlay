@@ -88,7 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ebe2757a60610e4e95db37e2544ea35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AttackData: {fileID: 11400000, guid: 1362867d8f981954aa6e4365a7bf6bb9, type: 2}
+  AttackData: {fileID: 11400000, guid: 77f01dc77a1fd6c419d6fbf32ed5e5bf, type: 2}
   DistanceAttack: 0
   ballPrefab: {fileID: 6413501411265581784, guid: 327c739645fdef146a8c0653f809c823,
     type: 3}

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 public enum EntityType
 {
+    None,
     Player,
     Enemy,
     Building,

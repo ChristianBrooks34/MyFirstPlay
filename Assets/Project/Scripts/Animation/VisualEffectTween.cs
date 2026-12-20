@@ -4,5 +4,5 @@ using UnityEngine;
 
 public abstract class VisualEffectTween : ScriptableObject
 {
-    public abstract UniTask PlayAsync(GameObject target, AnimationCurvesConfig config, CancellationToken token);
+    public abstract UniTask PlayAsync(CancellationToken token, GameObject target = null, AnimationCurvesConfig config = null);
 }

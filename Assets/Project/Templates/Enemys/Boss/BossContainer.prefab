@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 6297089292453665255}
   - component: {fileID: 3655223312547740}
   - component: {fileID: 17291266905692613}
-  - component: {fileID: 3248792442327123794}
   m_Layer: 6
   m_Name: BossContainer
   m_TagString: Untagged
@@ -73,7 +72,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4224
   _baseMove: {fileID: 17291266905692613}
-  _standartEnemyAttack: {fileID: 3248792442327123794}
+  _standartEnemyAttack: {fileID: 0}
 --- !u!114 &17291266905692613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86,19 +85,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b456165e5f10eb44eb01de30a934c04a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &3248792442327123794
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8491094935979761762}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8dedc9a7167a9494a87076c2210d3b72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  AttackData: {fileID: 11400000, guid: 2d6efc81119e6624b9c68c9004bbf950, type: 2}
 --- !u!1001 &4983232284193561534
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -107,6 +93,12 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9055847007421062660}
     m_Modifications:
+    - target: {fileID: -6584551917201132005, guid: 486da2de52f741643ae3b8921139c371,
+        type: 3}
+      propertyPath: AttackData
+      value: 
+      objectReference: {fileID: 11400000, guid: 9c42c7eeeec8b6047ba08ad687aa112d,
+        type: 2}
     - target: {fileID: -6584551917201132005, guid: 486da2de52f741643ae3b8921139c371,
         type: 3}
       propertyPath: layerMask.m_Bits
@@ -122,6 +114,12 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 1355245305418082431, guid: 486da2de52f741643ae3b8921139c371,
+        type: 3}
+      propertyPath: AttackData
+      value: 
+      objectReference: {fileID: 11400000, guid: e9327445c80e5f940a4dccf1df5c2787,
+        type: 2}
     - target: {fileID: 2889679431475463496, guid: 486da2de52f741643ae3b8921139c371,
         type: 3}
       propertyPath: m_Layer
@@ -149,6 +147,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4711333878745089340, guid: 486da2de52f741643ae3b8921139c371,
         type: 3}
+      propertyPath: AttackData
+      value: 
+      objectReference: {fileID: 11400000, guid: 9c42c7eeeec8b6047ba08ad687aa112d,
+        type: 2}
+    - target: {fileID: 4711333878745089340, guid: 486da2de52f741643ae3b8921139c371,
+        type: 3}
       propertyPath: _isRandomSpawn
       value: 1
       objectReference: {fileID: 0}
@@ -162,6 +166,12 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 5843981028518077230, guid: 486da2de52f741643ae3b8921139c371,
+        type: 3}
+      propertyPath: AttackData
+      value: 
+      objectReference: {fileID: 11400000, guid: 73d8e85555cfa9d4487ab8dcf1466317,
+        type: 2}
     - target: {fileID: 5843981028518077230, guid: 486da2de52f741643ae3b8921139c371,
         type: 3}
       propertyPath: layerMask.m_Bits

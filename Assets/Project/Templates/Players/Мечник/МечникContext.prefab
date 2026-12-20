@@ -89,7 +89,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf1369e2edc273b458b310b469d160be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AttackData: {fileID: 11400000, guid: 2d6efc81119e6624b9c68c9004bbf950, type: 2}
+  AttackData: {fileID: 11400000, guid: f9ad4de0814738646b624b7be26ae06f, type: 2}
 --- !u!114 &8070168881701664216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -102,12 +102,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c827036887221a4c8709b8f4bfaef41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AttackData: {fileID: 11400000, guid: 958e679e2af80d245992249b9763acb4, type: 2}
-  _minDamage: 5
-  _maxDamage: 15
-  _endScale: 0.4
-  _maxHoldTime: 2
-  _mixHoldTime: 0.17
+  AttackData: {fileID: 11400000, guid: ffaf071c77a567f4e969a995221a5c3a, type: 2}
 --- !u!1001 &2475157596628924352
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -150,6 +145,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_IsTrigger
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3003456117712788854, guid: 8fcbe946a48bd1e4aa8f8136aa94508f,
+        type: 3}
+      propertyPath: _type
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6852926174369424031, guid: 8fcbe946a48bd1e4aa8f8136aa94508f,
         type: 3}

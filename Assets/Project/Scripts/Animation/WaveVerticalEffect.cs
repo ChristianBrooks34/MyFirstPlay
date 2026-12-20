@@ -5,7 +5,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Effects/Wave Vertical", fileName = "NewWaveVerticalEffect")]
 public class WaveVerticalEffect : VisualEffectTween
 {
-    public override async UniTask PlayAsync(GameObject target, AnimationCurvesConfig config, CancellationToken token)
+    public override async UniTask PlayAsync(CancellationToken token, GameObject target, AnimationCurvesConfig config)
     {
         if (target == null || config == null) return;
 
@@ -26,7 +26,6 @@ public class WaveVerticalEffect : VisualEffectTween
                 startPosition.z
             );
 
-            // ћ€гко ждем один кадр Update
             await UniTask.Yield(PlayerLoopTiming.Update, token);
         }
     }

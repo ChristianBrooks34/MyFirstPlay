@@ -1,34 +1,45 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using Zenject;
 
-public class SpawnerAttackSlot
+public class SpawnerAttackSlot : IDisposable
 {
-    private readonly GameObject _attackSlotProfab;
+    private readonly GameObject _attackSlotPrefab;
     private readonly Transform _parentForAttackSlots;
+    private readonly SpawnUnitEventManager _spawnUnitEventManager;
     private DiContainer _container;
 
     public SpawnerAttackSlot(SpawnUnitEventManager spawnUnitEventManager, GameObject attackSlotProfab,
         DiContainer container, Transform parentForAttackSlots)
     {
         _container = container;
-        _attackSlotProfab = attackSlotProfab;
+        _attackSlotPrefab = attackSlotProfab;
         _parentForAttackSlots = parentForAttackSlots;
+        _spawnUnitEventManager = spawnUnitEventManager;
 
-        if (spawnUnitEventManager != null)
+        if (_spawnUnitEventManager != null)
         {
-            spawnUnitEventManager.OnPlayerSpawn += Spawn;
+            _spawnUnitEventManager.OnPlayerSpawn += Spawn;
         }
+    }
+
+    public void Dispose()
+    {
+        _spawnUnitEventManager.OnPlayerSpawn -= Spawn;
     }
 
     private void Spawn(Player player)
     {
         foreach (var baseAttack in player.BaseAttacks)
         {
-            var go = _container.InstantiatePrefab(_attackSlotProfab, _parentForAttackSlots);
-
+            var go = _container.InstantiatePrefab(_attackSlotPrefab, _parentForAttackSlots);
             var attackSlot = go.GetComponent<AttackSlot>();
 
-            attackSlot.ImageAttack.sprite = baseAttack.AttackData.Icon;
+            if (baseAttack.AttackData is IHasAttackIcon iconData)
+            {
+                attackSlot.ImageAttack.sprite = iconData.Icon;
+            }
+
             attackSlot.BaseAttack = baseAttack;
         }
     }

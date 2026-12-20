@@ -88,7 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6ea84140b748b54fba6e91abb43c6e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AttackData: {fileID: 11400000, guid: 1362867d8f981954aa6e4365a7bf6bb9, type: 2}
+  AttackData: {fileID: 11400000, guid: 4fad45e0e54e2184bbbd2f47cbf18132, type: 2}
   buildingProfile: {fileID: 11400000, guid: ac00babc82c263e40a2580714cf003e3, type: 2}
 --- !u!114 &3710538777590823707
 MonoBehaviour:
@@ -102,7 +102,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf1369e2edc273b458b310b469d160be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AttackData: {fileID: 11400000, guid: 2d6efc81119e6624b9c68c9004bbf950, type: 2}
+  AttackData: {fileID: 11400000, guid: f9ad4de0814738646b624b7be26ae06f, type: 2}
 --- !u!1001 &4904383975705218482
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -165,6 +165,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8529916781367429696, guid: ebdcd73bc8323c1459a831098e14bb33,
+        type: 3}
+      propertyPath: _type
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

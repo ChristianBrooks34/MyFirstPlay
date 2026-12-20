@@ -4,49 +4,33 @@ using System.Threading;
 using UnityEngine;
 using Zenject;
 
-public class PlayerChargeAttack : BaseAttack, IAnimation
+public class PlayerChargeAttack : BaseAttack<PlayerChargedMeleeAttackData>, IAnimation
 {
-    [SerializeField] private float _minDamage;
-    [SerializeField] private float _maxDamage;
-    [SerializeField] private float _endScale;
-
     private Player _player;
-    private LayerMask _layerMask;
+    private DamageRules _damageRules;
     private Vector3 _startLocalScale;
-    private float _currentHoldTime = 0;
     private CancellationTokenSource _cts;
-    private AnimationCurve _animationCurve;
     private SpriteRenderer _weaponSpriteRenderer;
     private PlayerEventManager _playerEventManager;
+    private AnimationCurvesConfig _animationCurvesConfig;
     private PlayerAttackController _playerAttackController;
     private WeaponUpDownAnimationController _swordAnimationController;
 
-    [SerializeField] private float _maxHoldTime;
-    public float MaxHoldTime
-    {
-        get => _maxHoldTime;
-        private set => _maxHoldTime = value;
-    }
-
-    [SerializeField] private float _mixHoldTime;
-    public float MixHoldTime
-    {
-        get => _mixHoldTime;
-        private set => _mixHoldTime = value;
-    }
+    private float _currentHoldTime;
+    private float _chargedDamage;
 
     public event Action OnStartedCharge;
     public event Action OnCanceledCharge;
     public event Action<float> OnChangeCharge;
 
     [Inject]
-    public void Construct(Player player, AnimationCurve animationCurve, PlayerAttackController playerAttackController,
-        WeaponUpDownAnimationController swordAnimationController, PlayerEventManager playerEventManager)
+    public void Construct(Player player, PlayerAttackController playerAttackController, WeaponUpDownAnimationController swordAnimationController,
+            PlayerEventManager playerEventManager, DamageRules damageRules, AnimationCurvesConfig animationCurvesConfig)
     {
         _player = player;
-        _animationCurve = animationCurve;
+        _damageRules = damageRules;
         _playerEventManager = playerEventManager;
-        _layerMask = LayerMask.GetMask("Enemy"); // ??
+        _animationCurvesConfig = animationCurvesConfig;
         _playerAttackController = playerAttackController;
         _swordAnimationController = swordAnimationController;
 
@@ -66,34 +50,34 @@ public class PlayerChargeAttack : BaseAttack, IAnimation
         if (!(_player.CurrentAttack is PlayerChargeAttack)) return;
         if (!CanAttack()) return;
 
+        StopChargeEffect();
+
         _player.CurrentAttack = this;
         TriggerAttack();
-        AttackLoop(_player.CurrentAttack.AttackData.Cooldown, _player.GetCancellationTokenOnDestroy()).Forget();
+
+        AttackLoop(AttackData.Cooldown, _player.GetCancellationTokenOnDestroy()).Forget();
 
         var colliders = AttackHitChecker.GetFrontTargetsInAttackRange(
-            _player.transform, _layerMask, AttackData.AttackRadius);
+            _player.transform, _damageRules, _player.Type, AttackData.AttackRadius);
 
         foreach (var collider in colliders)
         {
             if (collider.GetComponent<Enemy>() != null)
             {
-                OnHit(collider);
+                ApplyHit(collider, _chargedDamage);
             }
         }
     }
 
-    public override void OnHit(GameObject gameObject)
+    private void ApplyHit(GameObject target, float attackDamage)
     {
-        var enemy = gameObject.GetComponent<Enemy>();
+        var enemy = target.GetComponent<Enemy>();
+        if (enemy == null) return;
 
-        CalculateDamage();
+        float totalDamage = _player.UnitProfile.BaseData.Damage.StartValue + attackDamage;
+        enemy.ApplyDamage(totalDamage);
 
-        enemy.ApplyDamage(_player.CalculateTotalDamage());
-
-        ReturnStartDamage();
-
-        KnockbackControoller.Knockback
-        (
+        KnockbackControoller.Knockback(
             enemy,
             enemy.transform.position - _player.transform.position
         );
@@ -106,73 +90,105 @@ public class PlayerChargeAttack : BaseAttack, IAnimation
             _swordAnimationController.StartAnimationSwordDown();
             return;
         }
-        if (_playerAttackController.ButtonHoldTime < MixHoldTime) return;
+        if (_playerAttackController.ButtonHoldTime < AttackData.MinHoldTime) return;
         if (_player.CurrentAttack == this) return;
 
         _player.CurrentAttack = this;
 
         OnStartedCharge?.Invoke();
 
+        StopChargeEffect();
         _cts = new CancellationTokenSource();
-        AnimateDiagonalWaveScale(_cts.Token).Forget();
-    }
 
+        ChargeRoutineAsync(_cts.Token).Forget();
+
+        if (AttackData.ChargeScaleEffect != null)
+        {
+            AttackData.ChargeScaleEffect.PlayWithDurationAsync(
+                _cts.Token,
+                _weaponSpriteRenderer.gameObject,
+                _animationCurvesConfig,
+                AttackData.MaxHoldTime
+            ).Forget();
+        }
+    }
+    
     private void CancelAnimation()
     {
         if (_player.CurrentAttack != this) return;
-
-        _weaponSpriteRenderer.transform.localScale = new Vector3(_startLocalScale.x, _startLocalScale.y, _startLocalScale.z);
+        ResetWeaponScale();
     }
 
     public void CancelAnimateDiagonalWaveScale()
     {
         if (_cts == null) return;
 
+        _chargedDamage = CalculateDamage();
+
         OnCanceledCharge?.Invoke();
         _swordAnimationController.CancelSwordUpAnimation();
 
-        _cts.Cancel();
+        StopChargeEffect();
     }
 
-    private async UniTaskVoid AnimateDiagonalWaveScale(CancellationToken token)
+    private float CalculateDamage()
     {
+        float normalizeHoldTime = Mathf.Clamp01(_currentHoldTime / AttackData.MaxHoldTime);
+        return Mathf.Lerp(AttackData.Damage, AttackData.MaxChargeDamage, normalizeHoldTime);
+    }
+
+    private void StopChargeEffect()
+    {
+        if (_cts == null) return;
+
+        _cts.Cancel();
+        _cts.Dispose();
+        _cts = null;
+    }
+
+    private void ResetWeaponScale()
+    {
+        if (_weaponSpriteRenderer != null)
+        {
+            _weaponSpriteRenderer.transform.localScale = _startLocalScale;
+        }
+    }
+
+    private async UniTaskVoid ChargeRoutineAsync(CancellationToken token)
+    {
+        _currentHoldTime = 0f;
+
         try
         {
-            _currentHoldTime = 0f;
-
-            while (_currentHoldTime < MaxHoldTime)
+            while (_currentHoldTime < AttackData.MaxHoldTime)
             {
                 token.ThrowIfCancellationRequested();
 
-                var normalizeHoldTime = _currentHoldTime / MaxHoldTime;
-
-                _weaponSpriteRenderer.transform.localScale = new Vector3(
-                    Mathf.Lerp(_startLocalScale.x, _endScale, _animationCurve.Evaluate(normalizeHoldTime)),
-                    Mathf.Lerp(_startLocalScale.x, _endScale, _animationCurve.Evaluate(normalizeHoldTime)),
-                    0);
-
-                _currentHoldTime += Time.deltaTime;
-
+                _currentHoldTime = Mathf.Min(_currentHoldTime + Time.deltaTime, AttackData.MaxHoldTime);
                 OnChangeCharge?.Invoke(_currentHoldTime);
 
-                await UniTask.DelayFrame(1);
+                await UniTask.Yield(PlayerLoopTiming.Update, token);
             }
-
         }
         catch (OperationCanceledException)
         {
-
         }
     }
 
-    private void CalculateDamage()
+    private void OnDestroy()
     {
-        var normalizeHoldTime = _currentHoldTime / MaxHoldTime;
-        AttackData.Damage = Mathf.Lerp(_minDamage, _maxDamage, normalizeHoldTime);
-    }
+        StopChargeEffect();
 
-    private void ReturnStartDamage()
-    {
-        AttackData.Damage = _minDamage;
+        if (_swordAnimationController != null)
+        {
+            _swordAnimationController.Attack -= Attack;
+            _swordAnimationController.OnAttackButtonHeld -= StartAnimation;
+            _swordAnimationController.OnCancelSwordDownAnimation -= CancelAnimation;
+        }
+
+        if (_playerEventManager != null)
+        {
+            _playerEventManager.OnCanseledAttack -= CancelAnimateDiagonalWaveScale;
+        }
     }
 }

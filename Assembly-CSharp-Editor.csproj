@@ -43,7 +43,7 @@
     <UnityVersion>2022.3.62f2</UnityVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Analyzer Include="C:\Users\USER-PC\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.2\Analyzers\Microsoft.Unity.Analyzers.dll" />
+    <Analyzer Include="C:\Users\USER-PC\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.3\Analyzers\Microsoft.Unity.Analyzers.dll" />
     <Analyzer Include="D:\Unity\Hub\Editor\2022.3.62f2\Editor\Data\Tools\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
     <Analyzer Include="D:\Unity\Hub\Editor\2022.3.62f2\Editor\Data\Tools\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
   </ItemGroup>
@@ -1004,10 +1004,8 @@
     <ProjectReference Include="Assembly-CSharp.csproj" />
     <ProjectReference Include="UniRx.csproj" />
     <ProjectReference Include="Zenject-Editor.csproj" />
-    <ProjectReference Include="AnimatedBattleText.Example.Damage.csproj" />
     <ProjectReference Include="Zenject.csproj" />
     <ProjectReference Include="Project.csproj" />
-    <ProjectReference Include="BattleText.csproj" />
     <ProjectReference Include="Zenject-PoolMonitor-Editor.csproj" />
     <ProjectReference Include="Zenject-ReflectionBaking-Editor.csproj" />
   </ItemGroup>

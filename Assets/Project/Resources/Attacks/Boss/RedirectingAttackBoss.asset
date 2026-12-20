@@ -9,11 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3be15098d4aa1b4faf86bfb08db0514, type: 3}
+  m_Script: {fileID: 11500000, guid: 6fb358e8763b74748acb1f979c245841, type: 3}
   m_Name: RedirectingAttackBoss
   m_EditorClassIdentifier: 
-  Name: 
-  Damage: 5
+  Name: RedirectingAttackBoss
   Cooldown: 2
-  AttackRadius: 5
-  Icon: {fileID: 0}
+  AttackSoundProfile: {fileID: 0}
+  Damage: 10
+  DistanceAttack: 5
+  ProjectileProfile: {fileID: 0}

@@ -9,7 +9,6 @@ public abstract class BaseAttack : MonoBehaviour
     public AttackData AttackData;
 
     public event Action<BaseAttack> OnAttack;
-
     public event Action<BaseAttack> OnAttackStarted;
     public event Action<BaseAttack> OnAttackPerformed;
 
@@ -27,7 +26,8 @@ public abstract class BaseAttack : MonoBehaviour
 
         canAttack = false;
 
-        bool isCancelled = await UniTask.Delay((int)(seconds * 1000), cancellationToken: cancellationToken).SuppressCancellationThrow();
+        bool isCancelled = await UniTask.Delay
+                ((int)(seconds * 1000),cancellationToken: cancellationToken).SuppressCancellationThrow();
 
         if (!isCancelled)
         {
@@ -39,8 +39,6 @@ public abstract class BaseAttack : MonoBehaviour
                     Debug.LogError("unit.CurrentAttack = null");
                     return;
                 }
-
-                Debug.LogError($"3) {Time.frameCount} Cancel AttackLoop {unit.CurrentAttack.AttackData.Name}");
 
                 if (unit.CurrentAttack == this)
                 {
@@ -63,5 +61,23 @@ public abstract class BaseAttack : MonoBehaviour
     public void TriggerAttackPerformed()
     {
         OnAttackPerformed?.Invoke(this);
+    }
+}
+
+public abstract class BaseAttack<TData> : BaseAttack where TData : AttackData
+{
+    public new TData AttackData
+    {
+        get => base.AttackData as TData;
+        set => base.AttackData = value;
+    }
+
+    protected virtual void OnValidate()
+    {
+        if (base.AttackData != null && base.AttackData is not TData)
+        {
+            Debug.LogError($"[{name}] Ожидается конфиг типа {typeof(TData).Name}, но передан {base.AttackData.GetType().Name}!", this);
+            base.AttackData = null;
+        }
     }
 }

@@ -13,7 +13,7 @@ public class RedirectingProjectileEnemyAttack : RedirectingProjectileAttack
         _diContainer = diContainer;
         _player = player;
     }
-
+    
     private void Start()
     {
         AttackCooldown().Forget();

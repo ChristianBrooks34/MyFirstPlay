@@ -4,7 +4,7 @@ using System.Threading;
 using UnityEngine;
 using Zenject;
 
-public class BuildingTurretAttack : BallAttack // нужен рефакторинг
+public class BuildingTurretAttack : BallAttack<PlayerRangeAttackData>
 {
     [SerializeField] private Transform _pointBulletSpawn;
     [SerializeField] private GameObject _bulletPrefab;
@@ -106,7 +106,7 @@ public class BuildingTurretAttack : BallAttack // нужен рефакторинг
         {
             if (!_isDestroyed)
             {
-                Debug.LogError($"Ошибка в боевом цикле: {ex.Message}");
+                Debug.LogError($"пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ: {ex.Message}");
             }
         }
     }
@@ -173,7 +173,7 @@ public class BuildingTurretAttack : BallAttack // нужен рефакторинг
 
         if (ball == null)
         {
-            Debug.LogError("Не удалось создать снаряд!");
+            Debug.LogError("пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ!");
             return;
         }
 
@@ -181,7 +181,7 @@ public class BuildingTurretAttack : BallAttack // нужен рефакторинг
         var projectile = ball.GetComponent<Projectile>();
         if (projectile == null)
         {
-            Debug.LogError("На снаряде отсутствует компонент Projectile!");
+            Debug.LogError("пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ Projectile!");
             return;
         }
 
@@ -202,7 +202,6 @@ public class BuildingTurretAttack : BallAttack // нужен рефакторинг
     protected override void HandleProjectileHit(Projectile projectile, GameObject gameObject)
     {
         if (_isDestroyed) return;
-        Debug.LogError("HandleProjectileHit");
 
         projectile.ActiveExplosive(gameObject);
     }

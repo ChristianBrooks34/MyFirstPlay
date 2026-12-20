@@ -12,7 +12,5 @@
   <Project Path="Zenject-Editor.csproj" />
   <Project Path="UniRx.Examples.csproj" />
   <Project Path="Zenject-TestFramework.csproj" />
-  <Project Path="BattleText.csproj" />
-  <Project Path="AnimatedBattleText.Example.Damage.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
 </Solution>

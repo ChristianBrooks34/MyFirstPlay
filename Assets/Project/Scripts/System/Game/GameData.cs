@@ -12,7 +12,6 @@ public class GameData
     [NonSerialized] public List<PlayerProfile> AllPlayers = new List<PlayerProfile>();
     [NonSerialized] public List<LevelProfile> AllLevels = new List<LevelProfile>();
 
-    // Поля для сериализации
     public LevelData SerializedCurrentLevel;
 
     [SerializeField] private PlayerData _serializedSelectedPlayer;

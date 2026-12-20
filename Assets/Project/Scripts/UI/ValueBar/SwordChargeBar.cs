@@ -42,7 +42,7 @@ public class SwordChargeBar : ValueBar
 
     private void HealthChangedHandler(float currentCharge)
     {
-        _displayValueBar.Display(currentCharge, _playerChargeAttack.MaxHoldTime);
+        _displayValueBar.Display(currentCharge, _playerChargeAttack.AttackData.MaxHoldTime);
     }
 
     private void OnStartHold()

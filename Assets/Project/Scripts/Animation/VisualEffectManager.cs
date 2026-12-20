@@ -7,7 +7,6 @@ public class VisualEffectManager
 {
     private readonly AnimationCurvesConfig _curvesConfig;
 
-    // Конфиг автоматически придет из Zenject
     public VisualEffectManager(AnimationCurvesConfig curvesConfig)
     {
         _curvesConfig = curvesConfig;
@@ -19,11 +18,11 @@ public class VisualEffectManager
 
         try
         {
-            await effect.PlayAsync(target, _curvesConfig, token);
+            await effect.PlayAsync(token, target, _curvesConfig);
         }
         catch (OperationCanceledException)
         {
-            // Ожидаемый выход, когда объект уничтожается или подбирается
+            
         }
     }
 }

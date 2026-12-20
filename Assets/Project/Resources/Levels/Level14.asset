@@ -15,13 +15,15 @@ MonoBehaviour:
   _levelData:
     Name: 
     Information: 
-    Exp: 0
-    StartLevel: 0
-    MaxLevel: 0
-    Prefab: {fileID: 0}
     NumberLevel: 14
     NumberMap: 1
     LevelType: 0
     LevelState: 0
     PointSpawnPlayer: {x: 0, y: 0}
-    Waves: []
+    Waves:
+    - WaveSpawnDelayInMilliseconds: 0
+      NumberWave: 1
+      Enemies:
+      - SpawnCooldownInMilliseconds: 0
+        CountEnemy: 1
+        EnemyProfile: {fileID: 11400000, guid: aa5fd6ea0521fcf4ab5cac02756c1932, type: 2}

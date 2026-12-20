@@ -5,7 +5,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Effects/Pulsate Scale", fileName = "NewPulsateScaleEffect")]
 public class PulsateScaleEffect : VisualEffectTween
 {
-    public override async UniTask PlayAsync(GameObject target, AnimationCurvesConfig config, CancellationToken token)
+    public override async UniTask PlayAsync(CancellationToken token, GameObject target, AnimationCurvesConfig config)
     {
         if (target == null || config == null) return;
 
@@ -25,7 +25,7 @@ public class PulsateScaleEffect : VisualEffectTween
                 startScale.y + offset,
                 startScale.z + offset
             );
-
+            
             await UniTask.Yield(PlayerLoopTiming.Update, token);
         }
     }

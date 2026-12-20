@@ -30,15 +30,23 @@ public class AttackAudio : IDisposable
 
     private void PlayAttackStartSound(BaseAttack baseAttack)
     { 
+        if (baseAttack.AttackData.AttackSoundProfile == null) return;
+
         var baseSoundType = baseAttack.AttackData.AttackSoundProfile.GetRandomChargeClip();
+
         if (baseSoundType == null) return;
+
         _soundManager.Play(baseSoundType.Clip, _audioSource, baseSoundType.Value);
     }
 
     private void PlayAttackSound(BaseAttack baseAttack)
     {
+        if (baseAttack.AttackData.AttackSoundProfile == null) return;
+
         var baseSoundType = baseAttack.AttackData.AttackSoundProfile.GetRandomReleaseClip();
+
         if (baseSoundType == null) return;
+
         _soundManager.Play(baseSoundType.Clip, _audioSource, baseSoundType.Value);
     }
 

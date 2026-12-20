@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4037195200603371724}
-  - component: {fileID: 293223301212588264}
   - component: {fileID: 8921905801584151520}
+  - component: {fileID: 293223301212588264}
   m_Layer: 6
   m_Name: Turret_red
   m_TagString: Untagged
@@ -37,28 +37,6 @@ Transform:
   - {fileID: 8249769155052976295}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &293223301212588264
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2166476847226267731}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ffd58ae8adb4eda49a35edd9f796559c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  PointDropSpawn: {fileID: 4037195200603371724}
-  _type: 3
-  IsStaticEnemy: 1
-  HealthBarDisplayPoint: {fileID: 5844892667326748633}
-  PointDamageBloodSplash: {fileID: 0}
-  PointDeadBloodSplash: {fileID: 0}
-  TriggerChecker: {fileID: 0}
-  _size: {x: 2, y: 2}
-  PointBulletSpawn: {fileID: 3066691231193411241}
-  CenterRotateHead: {fileID: 1331513357743916241}
 --- !u!61 &8921905801584151520
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -104,6 +82,28 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.2148858, y: 1.2181917}
   m_EdgeRadius: 0
+--- !u!114 &293223301212588264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2166476847226267731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffd58ae8adb4eda49a35edd9f796559c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PointDropSpawn: {fileID: 4037195200603371724}
+  _type: 3
+  IsStaticEnemy: 1
+  HealthBarDisplayPoint: {fileID: 5844892667326748633}
+  PointDamageBloodSplash: {fileID: 0}
+  PointDeadBloodSplash: {fileID: 0}
+  TriggerChecker: {fileID: 0}
+  _size: {x: 2, y: 2}
+  PointBulletSpawn: {fileID: 3066691231193411241}
+  CenterRotateHead: {fileID: 1331513357743916241}
 --- !u!1 &2215549160835826050
 GameObject:
   m_ObjectHideFlags: 0

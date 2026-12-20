@@ -20,9 +20,14 @@ public class Player : Unit, IKnockbackable, IPicked, IDisposable, IDamageable
 
     public override float CalculateTotalDamage()
     {
-        if (CurrentAttack == null) return UnitProfile.BaseData.Damage.StartValue;
+        float baseUnitDamage = UnitProfile.BaseData.Damage.StartValue;
 
-        return UnitProfile.BaseData.Damage.StartValue + CurrentAttack.AttackData.Damage;
+        if (CurrentAttack?.AttackData is DamagingAttackData damagingAttack)
+        {
+            return baseUnitDamage + damagingAttack.Damage;
+        }
+
+        return baseUnitDamage;
     }
 
     public virtual void Initialize(PlayerProfile playerProfile)

@@ -3,10 +3,9 @@ using System.Threading;
 using UnityEngine;
 using Zenject;
 
-public class PlayerIceBallAttack : BallAttack
+public class PlayerIceBallAttack : BallAttack<PlayerRangeAttackData>
 {
-    [Inject] private DiContainer _diContainer;
-
+    private IInstantiator _instantiator;
     private WeaponUpDownAnimationController _weaponUpDownAnimationController;
     private ProjectileContainer _projectileContainer;
     private Camera _mainCamera;
@@ -16,11 +15,12 @@ public class PlayerIceBallAttack : BallAttack
 
     [Inject]
     public void Construct(ProjectileContainer projectileContainer, WeaponUpDownAnimationController weaponUpDownAnimationController,
-        PlayerEventManager playerEventManager)
+        PlayerEventManager playerEventManager, IInstantiator instantiator)
     {
         _playerEventManager = playerEventManager;
         _projectileContainer = projectileContainer;
         _weaponUpDownAnimationController = weaponUpDownAnimationController;
+        _instantiator = instantiator;
     }
 
     private void Start()
@@ -73,11 +73,13 @@ public class PlayerIceBallAttack : BallAttack
         return _mainCamera.ScreenToWorldPoint(Input.mousePosition);
     }
 
-    public override void SpawnProjectile(DiContainer diContainer = null, ProjectileContainer projectileContainer = null)
+    public override void SpawnProjectile(IInstantiator instantiator = null, ProjectileContainer projectileContainer = null)
     {
         if (pointSpawnBall == null || ballPrefab == null || _projectileContainer == null) return;
 
-        var ball = _diContainer.InstantiatePrefab(ballPrefab, pointSpawnBall.position, Quaternion.identity, _projectileContainer.transform);
+        if (instantiator == null) instantiator = _instantiator;
+        
+        var ball = instantiator.InstantiatePrefab(ballPrefab, pointSpawnBall.position, Quaternion.identity, _projectileContainer.transform);
 
         ball.name = "Projectile " + Time.frameCount;
 

@@ -78,3 +78,63 @@ MonoBehaviour:
     m_PreInfinity: 1
     m_PostInfinity: 1
     m_RotationOrder: 4
+  _changeScaleCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 1.013974
+      outSlope: 1.013974
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.19873393
+      value: 0.20151103
+      inSlope: -1.808409
+      outSlope: -1.808409
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.24341096
+    - serializedVersion: 3
+      time: 0.4009487
+      value: 0.4009487
+      inSlope: -2.0070715
+      outSlope: -2.0070715
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.29067805
+    - serializedVersion: 3
+      time: 0.6033145
+      value: 0.6010562
+      inSlope: -1.5773202
+      outSlope: -1.5773202
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.28681627
+    - serializedVersion: 3
+      time: 0.80172044
+      value: 0.80172044
+      inSlope: -1.3727325
+      outSlope: -1.3727325
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33442044
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
