@@ -33,6 +33,7 @@ public class SpawnTurretAttack : SpawnBuildingAttack
 
     public override void Attack()
     {
+        if (_building != null) return;
         if (_player.CurrentAttack == this || CanAttack() == false) return;
         if (_player.IsDead) return;
 
@@ -47,7 +48,7 @@ public class SpawnTurretAttack : SpawnBuildingAttack
 
         if (!tilePosition.HasValue)
         {
-            Debug.Log(" урсор не над тайлом Ч спавн отменЄн.");
+            Debug.LogWarning($"[{nameof(SpawnTurretAttack)}] Cursor is outside valid placement tilemap.");
             return;
         }
 
@@ -58,36 +59,39 @@ public class SpawnTurretAttack : SpawnBuildingAttack
 
         if (_building == null)
         {
-            Debug.LogWarning("Ќе получилось заспавнить здание");
-        }
-        else
-        {
-            _buildingPreviewSystem.StartPreview(_building);
+            _player.CurrentAttack = null;
 
-            PlaceBuildingCoroutine().Forget();
+            Debug.LogWarning($"[{nameof(SpawnTurretAttack)}] Failed to instantiate turret building.");
+
+            return;
         }
 
         _building.SourceUnit = _player;
+        _buildingPreviewSystem.StartPreview(_building);
+
+        PlaceBuildingCoroutine(_building).Forget();
     }
 
-    protected async UniTaskVoid PlaceBuildingCoroutine()
+    protected async UniTaskVoid PlaceBuildingCoroutine(Building building)
     {
-        if (_building.CurrentState == BuildingState.Completed)
+        if (building.CurrentState == BuildingState.Completed)
         {
-            _buildingPreviewSystem.StopPreview(_building);
+            _buildingPreviewSystem.StopPreview(building);
             TriggerAttack();
+            AttackLoop(AttackData.Cooldown, _player.GetCancellationTokenOnDestroy()).Forget();
             _player.CurrentAttack = null;
             return;
         }
 
-        while (_building.CurrentState != BuildingState.Completed)
+        while (building.CurrentState != BuildingState.Completed)
         {
             await UniTask.DelayFrame(2);
-            _buildingPreviewSystem.UpdatePreviewPosition(_building);
+            _buildingPreviewSystem.UpdatePreviewPosition(building);
         }
 
-        _buildingPreviewSystem.StopPreview(_building);
+        _buildingPreviewSystem.StopPreview(building);
         TriggerAttack();
+        AttackLoop(AttackData.Cooldown, _player.GetCancellationTokenOnDestroy()).Forget();
         _player.CurrentAttack = null;
     }
 
@@ -99,18 +103,28 @@ public class SpawnTurretAttack : SpawnBuildingAttack
 
         if (!tilePosition.HasValue)
         {
-            Debug.Log(" урсор не над тайлом Ч спавн отменЄн.");
+            Debug.LogWarning($"[{nameof(SpawnTurretAttack)}] Cannot place building: cursor is outside tilemap.");
             return;
         }
 
         Vector3Int resultPos = new Vector3Int(tilePosition.Value.x, tilePosition.Value.y, 0);
 
         var isPlacement = _buildingSpawnFactory.ConfirmBuildingPlacement(_building, resultPos);
-
         if (!isPlacement) return;
 
-        _building.CurrentState = BuildingState.Completed;
+        var placedBuilding = _building;
+        _building = null;
 
-        _buildingPreviewSystem.StopPreview(_building);
+        placedBuilding.CurrentState = BuildingState.Completed;
+        _buildingPreviewSystem.StopPreview(placedBuilding);
+    }
+
+    private void OnDestroy()
+    {
+        if (_playerEventManager != null)
+        {
+            _playerEventManager.OnBuildingAttackStart -= Attack;
+            _playerEventManager.OnStartedAttack -= OnClickPlaceBuildingButton;
+        }
     }
 }

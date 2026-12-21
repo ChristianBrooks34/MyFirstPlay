@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6fb358e8763b74748acb1f979c245841, type: 3}
-  m_Name: RangeAttackData
+  m_Name: EnemyTurretBulletAttack
   m_EditorClassIdentifier: 
-  Name: RangeAttackData
+  Name: EnemyTurretBulletAttack
   Cooldown: 2
   AttackSoundProfile: {fileID: 0}
-  Damage: 6
+  Damage: 5
   DistanceAttack: 3
-  ProjectileProfile: {fileID: 0}
+  ProjectileProfile: {fileID: 11400000, guid: 51b0455364428594a96ede1865f39792, type: 2}

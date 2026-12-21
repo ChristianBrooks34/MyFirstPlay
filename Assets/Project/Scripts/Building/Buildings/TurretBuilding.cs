@@ -2,7 +2,7 @@
 using UnityEngine;
 using Zenject;
 
-public class TurretBuilding : Building, IDamageable // нужен рефакторинг
+public class TurretBuilding : Building, IDamageable
 {
     [NonSerialized] public GameObject EnemyContext;
     [NonSerialized] public bool CanAttack;

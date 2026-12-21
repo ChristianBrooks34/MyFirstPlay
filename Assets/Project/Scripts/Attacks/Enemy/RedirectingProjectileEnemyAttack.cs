@@ -1,43 +1,47 @@
-﻿using Zenject;
+﻿using System.Threading;
+using Zenject;
 
-public class RedirectingProjectileEnemyAttack : RedirectingProjectileAttack
+public class RedirectingProjectileEnemyAttack : RedirectingProjectileAttack<RangeAttackData>
 {
-    private ProjectileContainer _projectileContainer;
-    private DiContainer _diContainer;
-    private Player _player;
+    private CancellationTokenSource _cts;
 
-    [Inject]
-    public void Construct(DiContainer diContainer, ProjectileContainer projectileContainer, Player player)
+    private void OnEnable()
     {
-        _projectileContainer = projectileContainer;
-        _diContainer = diContainer;
-        _player = player;
+        StopAttackRoutine();
+        _cts = new CancellationTokenSource();
+        AttackCooldown(_cts.Token).Forget();
     }
-    
-    private void Start()
+
+    private void OnDisable()
     {
-        AttackCooldown().Forget();
+        StopAttackRoutine();
     }
 
     protected override void InitializeProjectile(Projectile projectile, Unit target)
     {
         if (projectile == null) return;
 
-        if (target is Enemy)
+        var startDirection = GetProjectileStartDirection();
+
+        if (target is Enemy enemy)
         {
-            var enemy = (Enemy)target;
-
-            var startDirection = GetProjectileStartDirection();
-
             projectile.Initialized(startDirection, enemy);
             projectile.SetTarget(enemy.Target);
         }
         else
         {
-            var startDirection = GetProjectileStartDirection();
             if (unit != null) projectile.Initialized(startDirection, unit);
             if (target != null) projectile.SetTarget(target);
         }
+    }
+
+    private void StopAttackRoutine()
+    {
+        if (_cts == null) return;
+
+        _cts.Cancel();
+        _cts.Dispose();
+        _cts = null;
     }
 }
 

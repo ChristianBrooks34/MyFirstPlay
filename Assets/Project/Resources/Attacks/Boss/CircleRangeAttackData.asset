@@ -17,6 +17,6 @@ MonoBehaviour:
   AttackSoundProfile: {fileID: 0}
   Damage: 10
   DistanceAttack: 5
-  ProjectileProfile: {fileID: 0}
+  ProjectileProfile: {fileID: 11400000, guid: 8d5f8d80b5b16074daf2694112014eb1, type: 2}
   ProjectilesCount: 8
   SpawnOffsetRadius: 0.5

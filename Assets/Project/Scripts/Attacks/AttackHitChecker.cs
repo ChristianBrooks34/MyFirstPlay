@@ -31,7 +31,6 @@ public static class AttackHitChecker
         List<GameObject> targets = new List<GameObject>();
         var colliders = Physics2D.OverlapCircleAll(center.position, radiusAttack);
 
-        Debug.LogError($"colliders.Count = {colliders.Length}");
         foreach (var collider in colliders)
         {
             if (CanDamageCollider(collider, damageRules, attackerType))
@@ -47,7 +46,6 @@ public static class AttackHitChecker
     {
         if (collider.TryGetComponent<ITargetInfo>(out var targetEntity))
         {
-            Debug.LogError($"CanDamageCollider: attackerType = {attackerType} -> targetEntity.Type = {targetEntity.Type}");
             return damageRules.CanDamage(attackerType, targetEntity.Type);
         }
 

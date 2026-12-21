@@ -4,13 +4,13 @@ using Zenject;
 
 public class BulletTurretAttack : BallAttack<RangeAttackData>
 {
-    private DiContainer _diContainer;
+    private IInstantiator _instantiator;
     private Turret _turret;
 
     [Inject]
-    public void Construct(Turret turret, DiContainer diContainer)
+    public void Construct(Turret turret, IInstantiator instantiator)
     {
-        _diContainer = diContainer;
+        _instantiator = instantiator;
         _turret = turret;
 
         AttackCooldown().Forget();
@@ -34,12 +34,6 @@ public class BulletTurretAttack : BallAttack<RangeAttackData>
             return;
         }
 
-        //if (!IsLayerInMask(_gameObject.layer, layerMask))
-        //{
-        //    Debug.LogWarning($"Layer {_gameObject.layer} not in mask {layerMask}");
-        //    return;
-        //}
-
         Projectile.ActiveExplosive(gameObject);
     }
 
@@ -47,7 +41,8 @@ public class BulletTurretAttack : BallAttack<RangeAttackData>
     {
         if (pointSpawnBall == null || gameObject == null) return;
 
-        var ball = _diContainer.InstantiatePrefab(ballPrefab, pointSpawnBall.position, Quaternion.identity, null);
+        var ball = _instantiator.InstantiatePrefab
+            (AttackData.ProjectileProfile.Prefab, pointSpawnBall.position, Quaternion.identity, null);
 
         ball.name = "Projectile " + Time.frameCount;
 
@@ -67,17 +62,19 @@ public class BulletTurretAttack : BallAttack<RangeAttackData>
         }
 
         projectile.OnExplosion += () => unit.CurrentAttack = null;
-
-        //AttackLoop(AttackData.Cooldown).Forget();
     }
 
     private async UniTaskVoid AttackCooldown()
     {
-        await UniTask.Delay(Random.Range(0, 1000));
+        var token = this.GetCancellationTokenOnDestroy();
 
-        while (true)
+        bool isCancelled = await UniTask.Delay(Random.Range(0, 1000), cancellationToken: token).SuppressCancellationThrow();
+        if (isCancelled) return;
+
+        while (!token.IsCancellationRequested)
         {
-            await UniTask.Delay(2000);
+            isCancelled = await UniTask.Delay((int)(AttackData.Cooldown * 1000), cancellationToken: token).SuppressCancellationThrow();
+            if (isCancelled) return;
 
             if (CanAttack())
             {

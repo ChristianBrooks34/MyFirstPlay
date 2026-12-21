@@ -74,6 +74,7 @@ public class Explosion : MonoBehaviour
 
             float distance = Mathf.Sqrt(sqrDistance);
             float coefficient = Mathf.Clamp01((explosiveRange - distance) / explosiveRange);
+
             float finalDamage = projectile.Profile.BaseData.MinDamage +
                 (projectile.Profile.BaseData.MaxDamage - projectile.Profile.BaseData.MinDamage) * coefficient;
 
@@ -99,12 +100,14 @@ public class Explosion : MonoBehaviour
                 if (damageable != null)
                 {
                     float baseDamage = projectile.Profile.BaseData.SourceUnit.CalculateTotalDamage();
+
                     damageable.TryApplyDamage(baseDamage + projectile.Profile.BaseData.MaxDamage);
                 }
 
                 if (knockbackable != null)
                 {
                     Vector3 toCollider = directHitGameObject.transform.position - projectile.transform.position;
+
                     if (toCollider.sqrMagnitude > 0.001f)
                         knockbackable.Knockback(toCollider.normalized);
                 }
@@ -116,38 +119,26 @@ public class Explosion : MonoBehaviour
     {
         List<GameObject> targets = new List<GameObject>();
 
-        Debug.LogError("GetTargetList 1");
-
         foreach (var collider in allTargetsColliders)
         {
             var targetGo = collider;
             if (targetGo == null) continue;
 
-            Debug.LogError("GetTargetList 2");
-            Debug.LogError($"targetGo.name = {targetGo.name}");
-
             var unit = targetGo.GetComponent<ITargetInfo>();
 
-            Debug.LogError($"unit = {unit}; unit.Type = {unit.Type}");
             if (unit == null || unit.Type == default) continue;
-
-            Debug.LogError("GetTargetList 3");
 
             if (!_damageRules.CanDamage(projectile.Profile.BaseData.SourceUnit.Type, unit.Type))
                 continue;
-            Debug.LogError("GetTargetList 4");
 
             if (!targets.Contains(targetGo))
             {
-                if (directHitGameObject != null && directHitGameObject != targetGo)
+                if (directHitGameObject != null && directHitGameObject == targetGo)
                     continue;
-
-                Debug.LogError("GetTargetList 5");
 
                 targets.Add(targetGo);
             }
         }
-        Debug.LogError($"GetTargetList targets: {targets.FirstOrDefault().name}");
         return targets;
     }
 

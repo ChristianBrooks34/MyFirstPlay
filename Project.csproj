@@ -57,7 +57,6 @@
     <Compile Include="Assets\Project\Scripts\Sound\AudioVolumeFader.cs" />
     <Compile Include="Assets\Project\Scripts\Event\TurretEventManager.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\RangeAttackData.cs" />
-    <Compile Include="Assets\Project\Scripts\Projectile\ProjectileProfile.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\BaseData.cs" />
     <Compile Include="Assets\Project\Scripts\UI\StartLevelMenu\StartLevelMenu.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\Units\Enemy\IBuildingEnemy.cs" />
@@ -232,6 +231,7 @@
     <Compile Include="Assets\Project\Zenject\Level\BuildingSystemInstaller.cs" />
     <Compile Include="Assets\Project\Scripts\Factorys\SpawnUnitFactory.cs" />
     <Compile Include="Assets\Project\Scripts\Effects\BloodSplashDamageEffect.cs" />
+    <Compile Include="Assets\Project\Scripts\Projectile\ProjectileProfiles\ProjectileProfile.cs" />
     <Compile Include="Assets\Project\Scripts\StatusEffect\Invincible.cs" />
     <Compile Include="Assets\Project\Scripts\TileMap\CursorTileLocator.cs" />
     <Compile Include="Assets\Project\Scripts\StateMachine\IStateMachine.cs" />
@@ -253,6 +253,7 @@
     <Compile Include="Assets\Project\Scripts\Attacks\DamagingAttackData.cs" />
     <Compile Include="Assets\Project\Scripts\Event\SoundsEventManager.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\BaseAttack.cs" />
+    <Compile Include="Assets\Project\Scripts\Projectile\ProjectileProfiles\RedirectingProjectileProfile.cs" />
     <Compile Include="Assets\Project\Scripts\Weapon\Weapon.cs" />
     <Compile Include="Assets\Project\Scripts\UI\StartLevelMenu\DisplayNumberLevel.cs" />
     <Compile Include="Assets\Project\Scripts\interfaces\IBuildableOnTilemap.cs" />
@@ -299,6 +300,7 @@
     <Compile Include="Assets\Project\Scripts\Unit\Units\Enemy\Enemys\DroneStriker.cs" />
     <Compile Include="Assets\Project\Zenject\GameSystemInstaller.cs" />
     <Compile Include="Assets\Project\Scripts\Building\Buildings\TurretBuilding.cs" />
+    <Compile Include="Assets\Project\Scripts\Attacks\RedirectingRangeAttackData.cs" />
     <Compile Include="Assets\Project\Scripts\Objects Pool\BaseEffectPool.cs" />
     <Compile Include="Assets\Project\Scripts\Effects\DamageFlash.cs" />
     <Compile Include="Assets\Project\Scripts\UI\ValueBar\ValueBar.cs" />

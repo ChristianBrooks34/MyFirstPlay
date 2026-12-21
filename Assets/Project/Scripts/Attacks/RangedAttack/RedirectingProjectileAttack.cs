@@ -1,29 +1,32 @@
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
 
-public class RedirectingProjectileAttack : BallAttack<RangeAttackData>
+public class RedirectingProjectileAttack<TData> : BallAttack<TData> where TData : RangeAttackData
 {
     private ProjectileContainer _projectileContainer;
-    private DiContainer _diContainer;
+    private IInstantiator _instantiator;
+    private DamageRules _damageRules;
 
     [Inject]
-    public void Construct(DiContainer diContainer, ProjectileContainer projectileContainer)
+    public void Construct(IInstantiator instantiator, ProjectileContainer projectileContainer, DamageRules damageRules)
     {
         _projectileContainer = projectileContainer;
-        _diContainer = diContainer;
+        _instantiator = instantiator;
+        _damageRules = damageRules;
     }
 
     public override void Attack()
     {
         if (!CanAttack()) return;
 
-        SpawnProjectile(_diContainer, _projectileContainer);
+        SpawnProjectile(_instantiator, _projectileContainer);
 
         TriggerAttack();
     }
 
-    public override void OnHit(GameObject gameObject)
+    public override void OnHit(GameObject hitTarget)
     {
         if (Projectile == null)
         {
@@ -31,12 +34,17 @@ public class RedirectingProjectileAttack : BallAttack<RangeAttackData>
             return;
         }
 
-        if (!IsLayerInMask(gameObject.layer, layerMask))
+        var targetInfo = hitTarget.GetComponentInParent<ITargetInfo>();
+        if (targetInfo != null)
         {
-            return;
+            var sourceUnit = Projectile.Profile.BaseData.SourceUnit;
+            if (sourceUnit != null && !_damageRules.CanDamage(sourceUnit.Type, targetInfo.Type))
+            {
+                return;
+            }
         }
 
-        Projectile.ActiveExplosive(gameObject);
+        Projectile.ActiveExplosive(hitTarget);
     }
 
     protected override Vector2 GetProjectileStartDirection()
@@ -46,21 +54,16 @@ public class RedirectingProjectileAttack : BallAttack<RangeAttackData>
 
     protected Vector2 GetMonsterLookDirection()
     {
-        if (unit.transform.localScale.x < 0)
-        {
-            return Vector2.left;
-        }
-        else
-        {
-            return Vector2.right;
-        }
+        if (unit == null) return Vector2.right;
+        return unit.transform.localScale.x < 0 ? Vector2.left : Vector2.right;
     }
 
-    protected async UniTaskVoid AttackCooldown()
+    protected async UniTaskVoid AttackCooldown(CancellationToken token)
     {
-        while (true)
+        while (!token.IsCancellationRequested)
         {
-            await UniTask.Delay(2000);
+            bool isCancelled = await UniTask.Delay((int)(AttackData.Cooldown * 1000), cancellationToken: token).SuppressCancellationThrow();
+            if (isCancelled) return;
 
             if (CanAttack())
             {
@@ -75,8 +78,8 @@ public class RedirectingProjectileAttack : BallAttack<RangeAttackData>
         OnHit(gameObject);
     }
 
-    protected bool CanAttack()
+    public override bool CanAttack()
     {
-        return !unit.IsDead;
+        return base.CanAttack() && unit != null && !unit.IsDead;
     }
 }

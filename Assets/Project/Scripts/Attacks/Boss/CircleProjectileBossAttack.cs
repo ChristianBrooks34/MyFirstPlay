@@ -9,7 +9,6 @@ public class CircleProjectileBossAttack : BallAttack<CircleRangeAttackData>
     private ProjectileContainer _projectileContainer;
     private IInstantiator _instantiator;
     private Player _player;
-    private Vector3 spawnPosition;
     private Vector3 _centerCircle;
 
     [Inject]
@@ -49,7 +48,7 @@ public class CircleProjectileBossAttack : BallAttack<CircleRangeAttackData>
 
     private void SpawnProjectileAtPosition(IInstantiator instantiator, ProjectileContainer projectileContainer, Vector3 position)
     {
-        if (ballPrefab == null) return;
+        if (AttackData.ProjectileProfile.Prefab == null) return;
 
         var ball = InstantiateProjectile(instantiator, projectileContainer, position);
         var projectile = ball.GetComponent<Projectile>();
@@ -70,14 +69,9 @@ public class CircleProjectileBossAttack : BallAttack<CircleRangeAttackData>
         if (unit != null) unit.CurrentAttack = null;
     }
 
-    protected override GameObject InstantiateProjectile(IInstantiator instantiator, ProjectileContainer projectileContainer, Vector3 spawnPosition)
-    {
-        return InstantiateProjectile(instantiator, projectileContainer, spawnPosition);
-    }
-
     protected override void InitializeProjectile(Projectile projectile, Unit target)
     {
-        var startDirection = unit.transform.position - projectile.transform.position;
+        var startDirection = projectile.transform.position - unit.transform.position;
 
         projectile.Initialized(startDirection, unit);
         projectile.SetTarget(target);

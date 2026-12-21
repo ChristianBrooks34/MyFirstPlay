@@ -4,7 +4,7 @@ using System.Threading;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-public class RedirectingProjectileBossAttack : RedirectingProjectileAttack
+public class RedirectingProjectileBossAttack : RedirectingProjectileAttack<RangeAttackData>
 {
     [SerializeField] private float _projectileSpawnIntervalInSeconds;
     [SerializeField] private int _attackProjectileCount;

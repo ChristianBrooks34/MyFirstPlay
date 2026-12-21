@@ -212,7 +212,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PointDropSpawn: {fileID: 9176826351627176707}
-  _type: 0
+  _type: 1
   _hitBox: {fileID: 1330526699741897224}
   PointDamageBloodSplash: {fileID: 3013714102466800288}
   Weapon: {fileID: 1681835132382422613}

@@ -5,12 +5,15 @@ using Zenject;
 
 public class BallAttack<TData> : RangedAttack<TData> where TData : RangeAttackData
 {
-    [SerializeField] protected GameObject ballPrefab;
-    [SerializeField] protected float pushForce;
-    [SerializeField] protected float explosionRadius;
     [SerializeField] protected Transform pointSpawnBall;
     [SerializeField] protected Unit unit;
-    [SerializeField] protected LayerMask layerMask;
+    private DamageRules _damageRules;
+
+    [Inject]
+    public void Construct(DamageRules damageRules)
+    {
+        _damageRules = damageRules;
+    }
 
     public override void Attack()
     {
@@ -24,35 +27,32 @@ public class BallAttack<TData> : RangedAttack<TData> where TData : RangeAttackDa
         AttackLoop(unit.CurrentAttack.AttackData.Cooldown, unit.GetCancellationTokenOnDestroy(), unit).Forget();
     }
 
-    public override void OnHit(GameObject gameObject)
+    public override void OnHit(GameObject hitTarget)
     {
         if (Projectile == null)
         {
-            Debug.LogError("Projectile component is missing!");
+            Debug.LogError($"[{GetType().Name}] Projectile component is missing!");
             return;
         }
 
-        if (gameObject.TryGetComponent<Unit>(out var targetUnit))
+        var targetInfo = hitTarget.GetComponentInParent<ITargetInfo>();
+        if (targetInfo != null)
         {
-            if (Projectile.Profile.BaseData.SourceUnit == targetUnit)
+            var sourceUnit = Projectile.Profile.BaseData.SourceUnit;
+
+            if (sourceUnit != null && !_damageRules.CanDamage(sourceUnit.Type, targetInfo.Type))
             {
-                Debug.LogWarning("Source and target are the same unit � skipping damage.");
                 return;
             }
         }
 
-        if (!IsLayerInMask(gameObject.layer, layerMask))
-        {
-            Debug.LogWarning($"Layer {gameObject.layer} not in mask {layerMask}");
-            return;
-        }
-
-        Projectile.ActiveExplosive(gameObject);
+        Projectile.ActiveExplosive(hitTarget);
     }
 
     public virtual void SpawnProjectile(IInstantiator instantiator = null, ProjectileContainer projectileContainer = null)
     {
-        if (pointSpawnBall == null || ballPrefab == null || projectileContainer == null) return;
+        if (pointSpawnBall == null || AttackData?.ProjectileProfile?.Prefab == null || 
+            projectileContainer == null || instantiator == null) return;
 
         var ball = InstantiateProjectile(instantiator, projectileContainer);
 
@@ -79,7 +79,7 @@ public class BallAttack<TData> : RangedAttack<TData> where TData : RangeAttackDa
     protected virtual GameObject InstantiateProjectile(IInstantiator instantiator, ProjectileContainer projectileContainer)
     {
         var ball = instantiator.InstantiatePrefab(
-                ballPrefab, pointSpawnBall.position, Quaternion.identity, projectileContainer.transform);
+                AttackData.ProjectileProfile.Prefab, pointSpawnBall.position, Quaternion.identity, projectileContainer.transform);
 
         ball.name = "Projectile " + Time.frameCount;
 
@@ -89,7 +89,7 @@ public class BallAttack<TData> : RangedAttack<TData> where TData : RangeAttackDa
     protected virtual GameObject InstantiateProjectile(IInstantiator instantiator, ProjectileContainer projectileContainer, Vector3 spawnPosition)
     {
         var ball = instantiator.InstantiatePrefab(
-                ballPrefab, spawnPosition, Quaternion.identity, projectileContainer.transform);
+                AttackData.ProjectileProfile.Prefab, spawnPosition, Quaternion.identity, projectileContainer.transform);
 
         ball.name = "Projectile " + Time.frameCount;
 
@@ -109,20 +109,24 @@ public class BallAttack<TData> : RangedAttack<TData> where TData : RangeAttackDa
         return Vector2.zero;
     }
 
-    protected virtual void HandleProjectileHit(Projectile projectile, GameObject gameObject)
+    protected virtual void HandleProjectileHit(Projectile projectile, GameObject hitTarget)
     {
-        var projectileTrigger = projectile.GetComponent<ProjectileTrigerChecker>();
-        if (projectileTrigger != null)
+        var targetInfo = hitTarget.GetComponentInParent<ITargetInfo>();
+        if (targetInfo != null)
+        {
+            var sourceUnit = projectile.Profile.BaseData.SourceUnit;
+            if (sourceUnit != null && !_damageRules.CanDamage(sourceUnit.Type, targetInfo.Type))
+            {
+                return;
+            }
+        }
+
+        if (projectile != null && projectile.TryGetComponent<ProjectileTrigerChecker>(out var projectileTrigger))
         {
             projectileTrigger.OnProjectileHit -= HandleProjectileHit;
         }
 
         Projectile = projectile;
-        OnHit(gameObject);
-    }
-
-    protected bool IsLayerInMask(int layer, LayerMask mask)
-    {
-        return (mask.value & (1 << layer)) != 0;
+        OnHit(hitTarget);
     }
 }

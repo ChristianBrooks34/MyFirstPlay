@@ -13,12 +13,8 @@ MonoBehaviour:
   m_Name: IceBall
   m_EditorClassIdentifier: 
   _projectileData:
-    Name: 
+    Name: IceBal
     Information: 
-    Exp: 0
-    StartLevel: 0
-    MaxLevel: 0
-    Prefab: {fileID: 0}
     MaxDamage: 5
     MinDamage: 1
     Speed: 7
@@ -29,7 +25,8 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    ExplosiveRange: 1
+    ExplosiveRange: 1.5
     TimeLiveInSeconds: 3
     MaxForseExplosive: 5
     MinForseExplosive: 1
+  Prefab: {fileID: 55399008090704744, guid: 47b667e5319e33f418231d725c5706e4, type: 3}

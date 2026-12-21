@@ -104,7 +104,7 @@ MonoBehaviour:
   HitBox: {fileID: 6770613026304184813}
   _centerRotate: {fileID: 2215549160835826050}
   HealthBarDisplayPoint: {fileID: 5844892667326748633}
-  TurretProfile: {fileID: 0}
+  TurretProfile: {fileID: 11400000, guid: ac00babc82c263e40a2580714cf003e3, type: 2}
 --- !u!114 &6223334977685486295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117,20 +117,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e743a60dd368ea43b84ee9f76aeff1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AttackData: {fileID: 11400000, guid: bc06c2b8d592c284bb724ba3395ad679, type: 2}
+  AttackData: {fileID: 11400000, guid: 11c3f8d613e50804192961759736873d, type: 2}
   DistanceAttack: 0
-  ballPrefab: {fileID: 2861043915991776426, guid: 1dd78e51c82cd024e94121c11307ca0c,
-    type: 3}
-  pushForce: 0
-  explosionRadius: 3
   pointSpawnBall: {fileID: 3066691231193411241}
   unit: {fileID: 0}
   layerMask:
     serializedVersion: 2
     m_Bits: 8192
   _pointBulletSpawn: {fileID: 3066691231193411241}
-  _bulletPrefab: {fileID: 2861043915991776426, guid: 1dd78e51c82cd024e94121c11307ca0c,
-    type: 3}
 --- !u!1 &2215549160835826050
 GameObject:
   m_ObjectHideFlags: 0

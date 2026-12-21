@@ -9,11 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3be15098d4aa1b4faf86bfb08db0514, type: 3}
-  m_Name: TurretBulletAttack
+  m_Script: {fileID: 11500000, guid: 6fb358e8763b74748acb1f979c245841, type: 3}
+  m_Name: DronStrikerRedirectionBulletAttack
   m_EditorClassIdentifier: 
   Name: 
-  Damage: 3
-  Cooldown: 0
-  AttackRadius: 0
-  Icon: {fileID: 0}
+  Cooldown: 2
+  AttackSoundProfile: {fileID: 0}
+  Damage: 4
+  DistanceAttack: 2
+  ProjectileProfile: {fileID: 11400000, guid: 924575e49c6c6ff4db55890275804dce, type: 2}

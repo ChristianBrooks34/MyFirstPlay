@@ -65,7 +65,7 @@ public class StandartEnemyAttack : BaseAttack<MeleeAttackData>
         }
     }
 
-    private bool CanAttack()
+    public override bool CanAttack()
     {
         return
             base.CanAttack() &&

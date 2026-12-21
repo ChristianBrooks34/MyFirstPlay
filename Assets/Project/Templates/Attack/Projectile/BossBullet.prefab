@@ -31,7 +31,7 @@ Transform:
   m_GameObject: {fileID: 764423925803430071}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.6182046, y: -7.2678127, z: -0.24555655}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -76,8 +76,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -913741729
-  m_SortingLayer: 6
+  m_SortingLayerID: 176853921
+  m_SortingLayer: 11
   m_SortingOrder: 0
   m_Sprite: {fileID: 154122315, guid: 0d5e657ee5a074e4baa53d5b248a01d2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -122,7 +122,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.0017331839, y: 0.0043582916}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -174,7 +174,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a73d05f9cdcaf9143a079ca1e54df961, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Profile: {fileID: 11400000, guid: 51b0455364428594a96ede1865f39792, type: 2}
+  Profile: {fileID: 11400000, guid: 8d5f8d80b5b16074daf2694112014eb1, type: 2}
   Explosion: {fileID: 7125734270688134119}
 --- !u!114 &3345638360173514662
 MonoBehaviour:

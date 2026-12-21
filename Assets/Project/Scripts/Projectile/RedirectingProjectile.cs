@@ -1,11 +1,8 @@
 ﻿using UnityEngine;
 using Zenject;
 
-
 public class RedirectingProjectile : Projectile
 {
-    [SerializeField] private float _homingDuration = 1f;
-    [SerializeField] private float _homingDelay = 0.1f;
     public override ProjectileContainer ProjectileContainer { get; protected set; }
     public override BaseProjectileMovement ProjectileMovement { get; protected set; }
 
@@ -13,21 +10,18 @@ public class RedirectingProjectile : Projectile
     private bool _isHomingActive = true;
     private bool _isHomingStarted = false;
 
+    private RedirectingProjectileData RedirectingData => ((RedirectingProjectileProfile)Profile).RedirectingData;
+
     [Inject]
     public void Construct(ProjectileContainer projectileContainer)
     {
         ProjectileContainer = projectileContainer;
-
         ProjectileMovement = GetComponent<RedirectingProjectileMovement>();
-
         ProjectileContainer.Add(ProjectileMovement);
 
         ProjectileTrigerChecker = GetComponent<ProjectileTrigerChecker>();
         Explosion.OnCanceled += OnExplosionCanceled;
-
-
-        Explosion.OnCanceled += () => Destroy(gameObject);
-        OnExplosion += () => GetComponent<SpriteRenderer>().enabled = false;
+        OnExplosion += DisableComponents;
 
         TimeLiveCooldown().Forget();
     }
@@ -35,9 +29,12 @@ public class RedirectingProjectile : Projectile
     public override void Initialized(Vector2 direction, Unit sourceUnit = null)
     {
         if (sourceUnit != null) Profile.BaseData.SourceUnit = sourceUnit;
+
         Direction = direction;
         _homingTimer = 0f;
         _isHomingStarted = false;
+        _isHomingActive = true;
+        
         TriggerInitialize();
     }
 
@@ -48,10 +45,13 @@ public class RedirectingProjectile : Projectile
 
     private void UpdateDirectionToTarget()
     {
+        if (!_isHomingActive || Target == null || Target.IsDead)
+            return;
+
         if (!_isHomingStarted)
         {
             _homingTimer += Time.deltaTime;
-            if (_homingTimer >= _homingDelay)
+            if (_homingTimer >= RedirectingData.HomingDelay)
             {
                 _isHomingStarted = true;
                 _homingTimer = 0f;
@@ -61,21 +61,13 @@ public class RedirectingProjectile : Projectile
 
         _homingTimer += Time.deltaTime;
 
-        if (_homingTimer >= _homingDuration)
+        if (_homingTimer >= RedirectingData.HomingDuration)
         {
             _isHomingActive = false;
             return;
         }
 
-        Vector2 toPlayer = (Target.transform.position - transform.position).normalized;
-
-        Vector2 newDirection = Vector2.Lerp(
-            Direction,
-            toPlayer,
-            _homingTimer / _homingDuration
-        );
-
-        Direction = newDirection;
+        Vector2 toTarget = (Target.transform.position - transform.position).normalized;
+        Direction = Vector2.Lerp(Direction, toTarget, _homingTimer / RedirectingData.HomingDuration);
     }
 }
-

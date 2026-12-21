@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5452552084916059624}
   - component: {fileID: 3743877943527274177}
   - component: {fileID: 5458094683667675984}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SceletonProfile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 1735192245115525113}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -241.22485, y: 711.2791, z: -0.0015744702}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -100,12 +100,12 @@ PrefabInstance:
     - target: {fileID: 1566213120851111395, guid: 8fb58f4141dc547489312e849e85d73a,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -241.51062
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1566213120851111395, guid: 8fb58f4141dc547489312e849e85d73a,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 711.07776
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1566213120851111395, guid: 8fb58f4141dc547489312e849e85d73a,
         type: 3}
@@ -147,30 +147,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4420776784817559080, guid: 8fb58f4141dc547489312e849e85d73a,
+    - target: {fileID: 6827029707745070545, guid: 8fb58f4141dc547489312e849e85d73a,
         type: 3}
-      propertyPath: _type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5928265105226965928, guid: 8fb58f4141dc547489312e849e85d73a,
-        type: 3}
-      propertyPath: m_Size.x
-      value: 0.5578003
-      objectReference: {fileID: 0}
-    - target: {fileID: 5928265105226965928, guid: 8fb58f4141dc547489312e849e85d73a,
-        type: 3}
-      propertyPath: m_Size.y
-      value: 0.29516602
-      objectReference: {fileID: 0}
-    - target: {fileID: 5928265105226965928, guid: 8fb58f4141dc547489312e849e85d73a,
-        type: 3}
-      propertyPath: m_Offset.x
-      value: -0.0020141602
-      objectReference: {fileID: 0}
-    - target: {fileID: 5928265105226965928, guid: 8fb58f4141dc547489312e849e85d73a,
-        type: 3}
-      propertyPath: m_Offset.y
-      value: -0.30944824
+      propertyPath: m_SortingOrder
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7284487136526277476, guid: 8fb58f4141dc547489312e849e85d73a,
         type: 3}
@@ -179,13 +159,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8818081256051719151, guid: 8fb58f4141dc547489312e849e85d73a,
         type: 3}
-      propertyPath: m_Radius
-      value: 0.46246827
+      propertyPath: m_ExcludeLayers.m_Bits
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8818081256051719151, guid: 8fb58f4141dc547489312e849e85d73a,
         type: 3}
-      propertyPath: m_Offset.y
-      value: -0.03
+      propertyPath: m_IncludeLayers.m_Bits
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8835766035786168000, guid: 8fb58f4141dc547489312e849e85d73a,
+        type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

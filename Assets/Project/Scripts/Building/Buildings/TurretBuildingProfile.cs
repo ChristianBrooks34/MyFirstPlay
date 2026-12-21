@@ -27,7 +27,6 @@ public class TurretBuildingProfile : BuildingProfile
 public class TurretBuildingData : BuildingData
 {
     public float SpeedRotate;
-    public float RadiusAttack;
-    public float AttackCooldownInSeconds;
+    public float DetectionRadius;
 }
 

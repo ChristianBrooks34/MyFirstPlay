@@ -17,4 +17,4 @@ MonoBehaviour:
   AttackSoundProfile: {fileID: 0}
   Damage: 10
   DistanceAttack: 5
-  ProjectileProfile: {fileID: 0}
+  ProjectileProfile: {fileID: 11400000, guid: 7b4d6ac73a044294896b3f5227fd2a03, type: 2}

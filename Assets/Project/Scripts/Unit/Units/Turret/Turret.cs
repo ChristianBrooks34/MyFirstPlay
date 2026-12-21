@@ -45,6 +45,8 @@ public class Turret : Enemy, IBuildingEnemy
 
     public override void Initialize(EnemyProfile unitProfile)
     {
+        base.Initialize(unitProfile);
+        
         UnitProfile = unitProfile;
         UnitData = unitProfile.Data;
 
@@ -112,7 +114,5 @@ public class Turret : Enemy, IBuildingEnemy
         }
 
         Health.Substract(resultDamage);
-
-        //UnitEventManager.TriggerDamage(resultDamage);
     }
 }

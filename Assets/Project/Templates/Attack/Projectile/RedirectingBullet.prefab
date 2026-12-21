@@ -199,10 +199,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aa0b8b067247b1469e39ede1b61a925, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Profile: {fileID: 11400000, guid: 248dd1b450dace04f89ffca4a353c156, type: 2}
+  Profile: {fileID: 11400000, guid: 924575e49c6c6ff4db55890275804dce, type: 2}
   Explosion: {fileID: 8910906663054507723}
-  _homingDuration: 0.5
-  _homingDelay: 0.1
 --- !u!1001 &5231638166198132915
 PrefabInstance:
   m_ObjectHideFlags: 0

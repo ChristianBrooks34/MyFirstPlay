@@ -442,8 +442,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3248929688477938795}
-  - component: {fileID: 974883149804302441}
   - component: {fileID: 6355837159269588665}
+  - component: {fileID: 974883149804302441}
   m_Layer: 10
   m_Name: RangeAttack
   m_TagString: Untagged
@@ -466,6 +466,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4909071850557843858}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6355837159269588665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8173509343523780638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c44babbe45981a6438db585ed2909dae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!58 &974883149804302441
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -501,15 +513,3 @@ CircleCollider2D:
   m_Offset: {x: 0.06, y: 0}
   serializedVersion: 2
   m_Radius: 0.46
---- !u!114 &6355837159269588665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8173509343523780638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c44babbe45981a6438db585ed2909dae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

@@ -1,11 +1,13 @@
 using System;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Projectile")]
+[CreateAssetMenu(menuName = "Projectile/Projectile")]
 public class ProjectileProfile : BaseProfile<ProjectileData>
 {
     [SerializeField] private ProjectileData _projectileData;
 
+    public GameObject Prefab;
+    
     public override ProjectileData BaseData
     {
         get

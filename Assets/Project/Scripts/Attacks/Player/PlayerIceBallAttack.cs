@@ -75,11 +75,11 @@ public class PlayerIceBallAttack : BallAttack<PlayerRangeAttackData>
 
     public override void SpawnProjectile(IInstantiator instantiator = null, ProjectileContainer projectileContainer = null)
     {
-        if (pointSpawnBall == null || ballPrefab == null || _projectileContainer == null) return;
+        if (pointSpawnBall == null || AttackData.ProjectileProfile.Prefab == null || _projectileContainer == null) return;
 
         if (instantiator == null) instantiator = _instantiator;
         
-        var ball = instantiator.InstantiatePrefab(ballPrefab, pointSpawnBall.position, Quaternion.identity, _projectileContainer.transform);
+        var ball = instantiator.InstantiatePrefab(AttackData.ProjectileProfile.Prefab, pointSpawnBall.position, Quaternion.identity, _projectileContainer.transform);
 
         ball.name = "Projectile " + Time.frameCount;
 

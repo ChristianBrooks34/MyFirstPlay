@@ -230,7 +230,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PointDropSpawn: {fileID: 3173928813341979591}
-  _type: 1
+  _type: 2
   IsStaticEnemy: 0
   HealthBarDisplayPoint: {fileID: 7742888069173137980}
   PointDamageBloodSplash: {fileID: 1150571591528685507}

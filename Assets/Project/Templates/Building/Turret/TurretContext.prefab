@@ -75,6 +75,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -7820183831195068446, guid: 3e1f27746154d164aac165b61a024e51,
         type: 3}
+      propertyPath: _type
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -7820183831195068446, guid: 3e1f27746154d164aac165b61a024e51,
+        type: 3}
       propertyPath: TurretProfile
       value: 
       objectReference: {fileID: 11400000, guid: ac00babc82c263e40a2580714cf003e3,

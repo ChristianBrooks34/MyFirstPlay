@@ -108,6 +108,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: SmallZombie
       objectReference: {fileID: 0}
+    - target: {fileID: 4143832782117292736, guid: f07dbf08a501d624d921d245cb88a32e,
+        type: 3}
+      propertyPath: _type
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4942598656532284797, guid: f07dbf08a501d624d921d245cb88a32e,
         type: 3}
       propertyPath: m_LocalPosition.x

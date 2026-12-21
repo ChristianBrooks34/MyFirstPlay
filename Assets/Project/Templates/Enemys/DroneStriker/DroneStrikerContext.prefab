@@ -88,12 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ebe2757a60610e4e95db37e2544ea35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AttackData: {fileID: 11400000, guid: 77f01dc77a1fd6c419d6fbf32ed5e5bf, type: 2}
-  DistanceAttack: 0
-  ballPrefab: {fileID: 6413501411265581784, guid: 327c739645fdef146a8c0653f809c823,
-    type: 3}
-  pushForce: 0
-  explosionRadius: 1
+  AttackData: {fileID: 11400000, guid: 42e3abf00162fe34eb4832016b590f1d, type: 2}
   pointSpawnBall: {fileID: 3821817239433950803}
   unit: {fileID: 7471625229051755616}
   layerMask:
@@ -130,7 +125,7 @@ PrefabInstance:
     - target: {fileID: 3053378645206781818, guid: 600ead3e1da7ccd4eb2baeb88a97c4cd,
         type: 3}
       propertyPath: _type
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3053378645206781818, guid: 600ead3e1da7ccd4eb2baeb88a97c4cd,
         type: 3}

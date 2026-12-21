@@ -141,6 +141,7 @@ public abstract class Enemy : Unit, IKnockbackable, IDamageable
     public virtual bool TryApplyDamage(float damage)
     {
         if (!CanBeAttacked) return false;
+
         ApplyDamage(damage);
 
         return true;

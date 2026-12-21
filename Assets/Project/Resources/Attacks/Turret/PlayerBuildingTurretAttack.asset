@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6fb358e8763b74748acb1f979c245841, type: 3}
-  m_Name: TurretRangeAttackData
+  m_Name: PlayerBuildingTurretAttack
   m_EditorClassIdentifier: 
-  Name: 
-  Cooldown: 2
-  AttackSoundProfile: {fileID: 0}
-  Damage: 5
-  DistanceAttack: 4
-  ProjectileProfile: {fileID: 0}
+  Name: PlayerBuildingTurretAttack
+  Cooldown: 1
+  AttackSoundProfile: {fileID: 11400000, guid: 02303dc1743eeec48ba2ac78388ecd3f, type: 2}
+  Damage: 3
+  DistanceAttack: 3
+  ProjectileProfile: {fileID: 11400000, guid: 14e87e246e55814408289585d31b68ec, type: 2}

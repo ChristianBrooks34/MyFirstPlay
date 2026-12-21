@@ -10,17 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d25191c3ca6ef0c409124b864ad98cad, type: 3}
-  m_Name: TurretBullet
+  m_Name: PlayerBuildingTurretBullet
   m_EditorClassIdentifier: 
   _projectileData:
-    Name: 
+    Name: PlayerBuildingTurretBullet
     Information: 
-    Exp: 0
-    StartLevel: 0
-    MaxLevel: 0
-    Prefab: {fileID: 0}
-    MaxDamage: 10
-    MinDamage: 1
+    MaxDamage: 5
+    MinDamage: 0
     Speed: 7
     SourceUnit: {fileID: 0}
     VecrticalMovementCurve:
@@ -29,7 +25,8 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    ExplosiveRange: 1
+    ExplosiveRange: 2
     TimeLiveInSeconds: 3
-    MaxForseExplosive: 5
+    MaxForseExplosive: 3
     MinForseExplosive: 1
+  Prefab: {fileID: 2861043915991776426, guid: 1dd78e51c82cd024e94121c11307ca0c, type: 3}

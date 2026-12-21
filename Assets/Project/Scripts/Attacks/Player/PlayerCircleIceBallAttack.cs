@@ -62,7 +62,7 @@ public class PlayerCircleIceBallAttack : BallAttack<PlayerCircleRangeAttackData>
         {        
             if (instantiator == null) instantiator = _instantiator;
 
-            var ball = instantiator.InstantiatePrefab(ballPrefab, position, Quaternion.identity, _projectileContainer.transform);
+            var ball = instantiator.InstantiatePrefab(AttackData.ProjectileProfile.Prefab, position, Quaternion.identity, _projectileContainer.transform);
 
             ball.name = "Projectile " + Time.frameCount;
 
