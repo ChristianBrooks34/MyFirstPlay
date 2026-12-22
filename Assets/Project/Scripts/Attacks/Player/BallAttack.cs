@@ -38,7 +38,7 @@ public class BallAttack<TData> : RangedAttack<TData> where TData : RangeAttackDa
         var targetInfo = hitTarget.GetComponentInParent<ITargetInfo>();
         if (targetInfo != null)
         {
-            var sourceUnit = Projectile.Profile.BaseData.SourceUnit;
+            var sourceUnit = Projectile.SourceUnit;
 
             if (sourceUnit != null && !_damageRules.CanDamage(sourceUnit.Type, targetInfo.Type))
             {
@@ -114,7 +114,7 @@ public class BallAttack<TData> : RangedAttack<TData> where TData : RangeAttackDa
         var targetInfo = hitTarget.GetComponentInParent<ITargetInfo>();
         if (targetInfo != null)
         {
-            var sourceUnit = projectile.Profile.BaseData.SourceUnit;
+            var sourceUnit = projectile.SourceUnit;
             if (sourceUnit != null && !_damageRules.CanDamage(sourceUnit.Type, targetInfo.Type))
             {
                 return;

@@ -39,23 +39,23 @@ public class PlayerLevelBar : ValueBar, IInitializable, IDisposable
 
     private void UpdatePlayerLevelBar()
     {
-        _numberPlayerLevel.text = string.Format("Lvl {0}", _game.GameData.SelectedPlayer.Value.Data.CurrentLevel.ToString());
+        var progression = _game.GameData.SelectedPlayer.Value.Data.Progression;
+
+        _numberPlayerLevel.text = string.Format("Lvl {0}", progression.CurrentLevel.ToString());
         
-        _displayValueBar.Display(_game.GameData.SelectedPlayer.Value.Data.Exp,
-            _game.GameData.SelectedPlayer.Value.Data.LevelUpExp, 0.5f, true);
+        _displayValueBar.Display(progression.Exp, progression.LevelUpExp, 0.5f, true);
     }
 
     private void OnDeadEnemy(Enemy enemy)
     {
-        if (enemy == null || enemy.UnitProfile == null) return;
-
+        if (enemy == null || enemy.EnemyData == null) return;
         if (_game == null)
         {
             Debug.LogWarning("Game instance is null during enemy death event.");
             return;
         }
 
-        _game.GameData.SelectedPlayer.Value.Data.Exp += enemy.UnitProfile.BaseData.Exp;
+        _game.GameData.SelectedPlayer.Value.Data.Progression.Exp += enemy.EnemyData.RewardExp;
 
         if (_unitLevelManager != null)
         {

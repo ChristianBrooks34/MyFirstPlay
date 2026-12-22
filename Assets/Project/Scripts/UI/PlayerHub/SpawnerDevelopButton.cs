@@ -45,7 +45,7 @@ public class SpawnerDevelopButton : IDisposable
 
         ClearButtons();
 
-        var develops = playerProfile.GetAllDevelops(playerProfile.BaseData);
+        var develops = playerProfile.GetAllDevelops(playerProfile.Data);
         if (develops == null) return;
 
         foreach (var developItem in develops)

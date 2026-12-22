@@ -3,14 +3,14 @@ using Zenject;
 
 public class TurretInstaller : MonoInstaller
 {
-    [SerializeField] private EnemyTurretProfile _turretProfile;
+    [SerializeField] private TurretEnemyProfile _turretProfile;
     [SerializeField] private Turret _turret;
     [SerializeField] private BulletTurretAttack _bulletTurretAttack;
 
     public override void InstallBindings()
     {
         Container
-            .Bind<EnemyTurretProfile>()
+            .Bind<TurretEnemyProfile>()
             .FromInstance(_turretProfile)
             .AsSingle();
 

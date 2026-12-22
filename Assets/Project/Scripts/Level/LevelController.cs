@@ -80,7 +80,7 @@ public class LevelController : MonoBehaviour
         _globalEventManager.TriggerWinLevel(_levelData);
     }
 
-    public Enemy SpawnEnemy(EnemyProfile enemyProfile)
+    public Enemy SpawnEnemy(EntityProfile entityProfile)
     {
         if (_spawnUnitFactory == null)
         {
@@ -97,7 +97,7 @@ public class LevelController : MonoBehaviour
         var randomPoint = RandomPointGenerator.GetRandomPointOutsideScreenBorder(1);
 
         var enemy = _spawnUnitFactory.EnemySpawn(
-             enemyProfile,
+             entityProfile,
              randomPoint,
              ParentEnemy,
              ParentEnemyHealthBar,

@@ -9,7 +9,8 @@ public abstract class Projectile : MonoBehaviour
     public ProjectileProfile Profile;
     public Explosion Explosion;
 
-    public Unit Target { get; private set; } // ? зачем тут таргет лучше сделать отдельный снаряд которому нужен таргеt
+    public Unit SourceUnit { get; private set; }
+    public Unit Target { get; private set; } // ? пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅt
     public bool IsDestroyed { get; private set; }
     public bool IsExplosion { get; private set; }
     public abstract ProjectileContainer ProjectileContainer { get; protected set; }
@@ -27,7 +28,7 @@ public abstract class Projectile : MonoBehaviour
 
     public virtual void Initialized(Vector2 direction, Unit sourceUnit = null)
     {
-        if (sourceUnit != null) Profile.BaseData.SourceUnit = sourceUnit;
+        SourceUnit = sourceUnit;
         Direction = direction;
         TriggerInitialize();
     }
@@ -42,7 +43,7 @@ public abstract class Projectile : MonoBehaviour
         DisableComponents();
 
         Explosion.gameObject.SetActive(true);
-        if (directHitGameObject != null && Profile.BaseData.SourceUnit.gameObject != directHitGameObject.transform.parent.gameObject)
+        if (directHitGameObject != null && SourceUnit != null && SourceUnit.gameObject != directHitGameObject.transform.parent.gameObject)
         {
             Explosion.Explosive(this, directHitGameObject.transform.parent.gameObject);
         }

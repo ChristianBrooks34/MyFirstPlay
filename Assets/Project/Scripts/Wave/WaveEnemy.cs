@@ -5,5 +5,5 @@ public class WaveEnemy
 {
     public int SpawnCooldownInMilliseconds;
     public int CountEnemy;
-    public EnemyProfile EnemyProfile;
+    public EntityProfile EnemyProfile;
 }

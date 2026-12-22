@@ -53,16 +53,18 @@ public class StandartEnemyAttack : BaseAttack<MeleeAttackData>
     {
         if (this == null || gameObject == null || !CanAttack()) return;
 
-        if (gameObject.TryGetComponent<IDamageable>(out var damageable))
+    if (gameObject.TryGetComponent<IDamageable>(out var damageable))
+    {
+        if (gameObject.TryGetComponent<IKnockbackable>(out var knockbackable))
         {
             var knockbackDirection = (gameObject.transform.position - _enemy.transform.position).normalized;
-
-            KnockbackControoller.Knockback(_enemy.Target, knockbackDirection);
-
-            damageable.TryApplyDamage(_enemy.CalculateTotalDamage());
-
-            _enemyEventManager.TriggerCanceledAttack();
+            KnockbackControoller.Knockback(knockbackable, knockbackDirection);
         }
+
+        damageable.TryApplyDamage(_enemy.CalculateTotalDamage());
+
+        _enemyEventManager.TriggerCanceledAttack();
+    }
     }
 
     public override bool CanAttack()

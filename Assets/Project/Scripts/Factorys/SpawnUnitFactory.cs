@@ -3,23 +3,20 @@ using Zenject;
 
 public class SpawnUnitFactory
 {
-    private readonly IInstantiator _container;
+    private readonly IInstantiator _instantiator;
     private readonly SpawnUnitEventManager _spawnUnitEventManager;
 
-    public SpawnUnitFactory(IInstantiator container, SpawnUnitEventManager spawnUnitEventManager)
+    public SpawnUnitFactory(IInstantiator instantiator, SpawnUnitEventManager spawnUnitEventManager)
     {
-        _container = container;
+        _instantiator = instantiator;
         _spawnUnitEventManager = spawnUnitEventManager;
     }
 
-    public Enemy EnemySpawn(
-        EnemyProfile enemyProfile, Vector2 position, Transform parentForEnemy,
+    public Enemy EnemySpawn(EntityProfile enemyProfile, Vector2 position, Transform parentForEnemy,
         Transform parentForEnemyHealthBar, Player player)
     {
-        enemyProfile.Data.Health.CurrentValue = enemyProfile.Data.Health.StartValue;
-
-        var go = _container.InstantiatePrefab(enemyProfile.UnitPrefab, position, Quaternion.identity, parentForEnemy);
-        var go2 = _container.InstantiatePrefab(enemyProfile.HealthBarPrefab, position, Quaternion.identity, parentForEnemyHealthBar);
+        var go = _instantiator.InstantiatePrefab(enemyProfile.Prefab, position, Quaternion.identity, parentForEnemy);
+        var go2 = _instantiator.InstantiatePrefab(enemyProfile.HealthBarPrefab, position, Quaternion.identity, parentForEnemyHealthBar);
 
         go.name = "Enemy" + Time.frameCount;
 
@@ -27,13 +24,12 @@ public class SpawnUnitFactory
         var healthBar = go2.GetComponentInChildren<HealthBar>();
 
         go2.transform.localScale = Vector3.one;
-        enemy.Health = new Health(enemyProfile.Data);
+        enemy.Health = new Health(enemyProfile.GetBaseData().MaxHealth);
 
         healthBar.transform.localScale = Vector3.one * 150;
         healthBar.Initialize(enemy, enemy.Health);
 
         enemy.HealthBar = healthBar;
-
         enemy.EnemyContext = go;
         enemy.Target = player;
 
@@ -46,23 +42,22 @@ public class SpawnUnitFactory
         return enemy;
     }
 
-
-    public Player PlayerSpawn(
-        PlayerProfile playerProfile, Vector2 position, Transform parentForPlayer,
+    public Player PlayerSpawn(PlayerProfile playerProfile, Vector2 position, Transform parentForPlayer,
         Transform parentForPlayerHealthBar)
     {
-        playerProfile.Data.Exp = 0;
+        playerProfile.Data.Progression.Exp = 0;
 
-        var go1 = _container.InstantiatePrefab(playerProfile.UnitPrefab, position, Quaternion.identity, parentForPlayer);
+        var go1 = _instantiator.InstantiatePrefab(playerProfile.Prefab, position, Quaternion.identity, parentForPlayer);
 
-        var go2 = _container.InstantiatePrefab(playerProfile.HealthBarPrefab, parentForPlayerHealthBar);
+        var go2 = _instantiator.InstantiatePrefab(playerProfile.HealthBarPrefab, parentForPlayerHealthBar);
 
         var player = go1.GetComponentInChildren<Player>();
         var healthBar = go2.GetComponent<HealthBar>();
 
         player.PlayerContext = go1;
 
-        player.Health = new Health(playerProfile.Data, false);
+        float maxHealth = playerProfile.Data.Health.CurrentValue;
+        player.Health = new Health(maxHealth);
 
         healthBar.Initialize(player, player.Health);
 
@@ -72,7 +67,7 @@ public class SpawnUnitFactory
 
         if (playerProfile.SwordChargeBarPrefab != null)
         {
-            var go3 = _container.InstantiatePrefab(playerProfile.SwordChargeBarPrefab, parentForPlayerHealthBar);
+            var go3 = _instantiator.InstantiatePrefab(playerProfile.SwordChargeBarPrefab, parentForPlayerHealthBar);
             var swordChargeBar = go3.GetComponent<SwordChargeBar>();
             swordChargeBar.Initialize(player);
         }

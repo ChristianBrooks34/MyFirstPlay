@@ -27,13 +27,13 @@ public class DisplayPlayerLevel : IDisposable
 
     public void Display(PlayerProfile playerProfile)
     {
-        if (_playerLevel.text != null || playerProfile != null)
+        if (_playerLevel != null && playerProfile != null && playerProfile.Data != null)
         {
-            _playerLevel.text = string.Format(_displayPlayerLevel, playerProfile.Data.CurrentLevel);
+            _playerLevel.text = string.Format(_displayPlayerLevel, playerProfile.Data.Progression.CurrentLevel);
         }
         else
         {
-            Debug.LogError("_playerLevel.text == null || playerProfile == null");
+            Debug.LogError("_playerLevel == null || playerProfile == null");
         }
     }
 

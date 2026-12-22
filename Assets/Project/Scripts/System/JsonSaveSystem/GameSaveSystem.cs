@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using Zenject;
 
-public class GameSaveSystem : IObjectSaveSystem, IDisposable, ITickable // нужно рефакторить
+public class GameSaveSystem : IObjectSaveSystem, IDisposable, ITickable // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 {
     private readonly Game _game;
     private readonly GlobalEventManager _globalEventManager;
@@ -58,11 +58,11 @@ public class GameSaveSystem : IObjectSaveSystem, IDisposable, ITickable // нужно
         }
     }
 
-    private void UpdateGameDataFromSerializedProfile(GameData gameProfile) // слишком большой метод
+    private void UpdateGameDataFromSerializedProfile(GameData gameProfile) // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
     {
         for (int i = 0; i < gameProfile.AllPlayers.Count; i++)
         {
-            gameProfile.AllPlayers[i].UnitPrefab = _game.GameData.AllPlayers[i].UnitPrefab;
+            gameProfile.AllPlayers[i].Prefab = _game.GameData.AllPlayers[i].Prefab;
             gameProfile.AllPlayers[i].HealthBarPrefab = _game.GameData.AllPlayers[i].HealthBarPrefab;
             gameProfile.AllPlayers[i].SwordChargeBarPrefab = _game.GameData.AllPlayers[i].SwordChargeBarPrefab;
         }
@@ -100,9 +100,15 @@ public class GameSaveSystem : IObjectSaveSystem, IDisposable, ITickable // нужно
 
             if (selectedPlayer != null)
             {
+                var originalWeapon = selectedPlayer.Data.WeaponProfile;
                 _game.GameData.SelectedPlayer.Value = selectedPlayer;
 
                 _game.GameData.SelectedPlayer.Value.Data = gameProfile.SerializedSelectedPlayer;
+                
+                if (_game.GameData.SelectedPlayer.Value.Data.WeaponProfile == null)
+                {
+                    _game.GameData.SelectedPlayer.Value.Data.WeaponProfile = originalWeapon;
+                }
             }
             else
             {

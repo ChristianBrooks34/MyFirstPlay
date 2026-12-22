@@ -6,63 +6,48 @@ public class UnitProfileManager
 {
     public void InitializeAllUnitProfile()
     {
-        var unitProfiles = LoadAllUnitProfile();
+        var playerProfiles = LoadAllUnitProfile();
 
-        if (unitProfiles == null || !unitProfiles.Any())
+        if (playerProfiles == null || !playerProfiles.Any())
         {
-            Debug.LogError("Не удалось загрузить UnitProfile. Проверьте папку Resources/Units.");
+            Debug.LogError("РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ PlayerProfile. РџСЂРѕРІРµСЂСЊС‚Рµ РїР°РїРєСѓ Resources/Units.");
             return;
         }
 
-        foreach (var unitProfile in unitProfiles)
+        foreach (var playerProfile in playerProfiles)
         {
-            if (unitProfile == null)
+            if (playerProfile == null || playerProfile.Data == null)
             {
-                Debug.LogError("Обнаружен null UnitProfile в списке загруженных объектов. Пропускаем...");
+                Debug.LogError("РћР±РЅР°СЂСѓР¶РµРЅ null PlayerProfile РёР»Рё Data РІ СЃРїРёСЃРєРµ. РџСЂРѕРїСѓСЃРєР°РµРј...");
                 continue;
             }
 
-            UnitData unitData = null;
+            var data = playerProfile.Data;
 
-            if (unitProfile is EnemyProfile)
-            {
-                var enemyProfile = (EnemyProfile)unitProfile;
+            data.Progression.Exp = 0;
+            data.Progression.LevelUpExp = data.Progression.StartLevelUpExp;
+            data.Progression.CurrentLevel = 0;
 
-                unitData = enemyProfile.Data;
-            }
+            data.Health.StartValue = data.BaseMaxHealth;
+            data.MaxHealth = (int)data.Health.StartValue;
+            data.Health.CurrentValue = data.Health.StartValue;
+            data.Health.Price = data.Health.StartPrice;
+            data.Health.NumberDevelop = 0;
 
-            if (unitProfile is PlayerProfile)
-            {
-                var playerProfile = (PlayerProfile)unitProfile;
+            data.SpeedMovement.StartValue = data.SpeedMovement.BaseStartValue;
+            data.SpeedMovement.CurrentValue = data.SpeedMovement.StartValue;
+            data.SpeedMovement.Price = data.SpeedMovement.StartPrice;
+            data.SpeedMovement.NumberDevelop = 0;
 
-                unitData = playerProfile.Data;
-
-                playerProfile.Data.Exp = 0;
-                playerProfile.Data.LevelUpExp = playerProfile.Data.StartLevelUpExp;
-            }
-
-            unitData.CurrentLevel = 0;
-
-            unitData.Health.StartValue = unitData.BaseMaxHealth;
-            unitData.MaxHealth = (int)unitData.Health.StartValue;
-            unitData.Health.CurrentValue = unitData.Health.StartValue;
-            unitData.Health.Price = unitData.Health.StartPrice;
-            unitData.Health.NumberDevelop = 0;
-
-            unitData.SpeedMovement.StartValue = unitData.SpeedMovement.BaseStartValue;
-            unitData.SpeedMovement.CurrentValue = unitData.SpeedMovement.StartValue;
-            unitData.SpeedMovement.Price = unitData.SpeedMovement.StartPrice;
-            unitData.SpeedMovement.NumberDevelop = 0;
-
-            unitData.Damage.StartValue = unitData.Damage.BaseStartValue;
-            unitData.Damage.CurrentValue = unitData.Damage.StartValue;
-            unitData.Damage.Price = unitData.Damage.StartPrice;
-            unitData.Damage.NumberDevelop = 0;
+            data.Damage.StartValue = data.Damage.BaseStartValue;
+            data.Damage.CurrentValue = data.Damage.StartValue;
+            data.Damage.Price = data.Damage.StartPrice;
+            data.Damage.NumberDevelop = 0;
         }
     }
 
-    private List<UnitProfile> LoadAllUnitProfile()
+    private List<PlayerProfile> LoadAllUnitProfile()
     {
-        return Resources.LoadAll<UnitProfile>("Units").ToList();
+        return Resources.LoadAll<PlayerProfile>("Units").ToList();
     }
 }

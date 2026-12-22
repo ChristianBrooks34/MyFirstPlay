@@ -14,6 +14,7 @@ public class Turret : Enemy, IBuildingEnemy
     private TurretEventManager _turretEventManager;
     private TurretStateMachine _turretStateMachine;
 
+    public TurretEnemyData TurretData { get; private set; }
     public Vector2Int Size
     {
         get => _size;
@@ -43,23 +44,12 @@ public class Turret : Enemy, IBuildingEnemy
             };
     }
 
-    public override void Initialize(EnemyProfile unitProfile)
+    public override void Initialize(EntityProfile unitProfile)
     {
         base.Initialize(unitProfile);
-        
-        UnitProfile = unitProfile;
-        UnitData = unitProfile.Data;
 
-        Health = new Health(UnitData);
-        Health.Initialize(UnitProfile.BaseData.Health.StartValue);
-
-        HealthBar.Initialize(this, Health);
-
-        IsDead = false;
-
-        ActiveComponents();
-
-        SetActive(true);
+        TurretData = UnitData as TurretEnemyData;
+        IsStaticEnemy = true;
 
         _turretEventManager.TriggerInitialize();
     }
@@ -76,7 +66,7 @@ public class Turret : Enemy, IBuildingEnemy
 
         DeadRoutine(
             () => ObjectPool.ReturnObject(gameObject),
-            UnitProfile.BaseData.DeadCooldown,
+            UnitData.DeadCooldown,
             this.GetCancellationTokenOnDestroy())
             .Forget();
     }

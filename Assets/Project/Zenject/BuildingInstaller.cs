@@ -30,9 +30,11 @@ public class BuildingInstaller : MonoInstaller
             .Bind<DamageFlash>()
             .AsSingle();
 
+        var health = new Health(_building.Profile.GetBaseData().MaxHealth);
+
         Container
             .Bind<Health>()
-            .FromInstance(new Health(_building.Profile))
+            .FromInstance(health)
             .AsSingle();
     }
 }

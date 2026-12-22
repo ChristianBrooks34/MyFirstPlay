@@ -90,8 +90,7 @@ public class EnemyEffectManager : EffectManager, IDisposable
             return;
         }
 
-        go.transform.localScale = Vector3.one * UnitSizeSettings.SizeScales[_enemy.UnitProfile.BaseData.SizeType] / 3;
-
+        go.transform.localScale = Vector3.one * UnitSizeSettings.SizeScales[_enemy.UnitData.SizeType] / 3;
         go.transform.localRotation = Quaternion.Euler(-90, 0, 0);
 
         IEffect bloodSplashDeadEffect = go.GetComponent<BloodSplashDeadEffect>();

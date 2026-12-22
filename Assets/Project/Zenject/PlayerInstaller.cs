@@ -126,8 +126,8 @@ public class PlayerInstaller : MonoInstaller
             .AsSingle();
 
         Container
-            .Bind<UnitProfile>()
-            .FromInstance(_player.UnitProfile)
+            .Bind(typeof(EntityProfile), typeof(PlayerProfile))
+            .FromMethod(ctx => _player.PlayerProfile)
             .AsSingle();
 
         Container

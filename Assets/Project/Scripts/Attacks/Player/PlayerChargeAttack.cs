@@ -74,7 +74,7 @@ public class PlayerChargeAttack : BaseAttack<PlayerChargedMeleeAttackData>, IAni
         var enemy = target.GetComponent<Enemy>();
         if (enemy == null) return;
 
-        float totalDamage = _player.UnitProfile.BaseData.Damage.StartValue + attackDamage;
+        float totalDamage = _player.PlayerData.Damage.CurrentValue + attackDamage;
         enemy.ApplyDamage(totalDamage);
 
         KnockbackControoller.Knockback(

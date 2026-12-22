@@ -24,11 +24,8 @@ public class Explosion : MonoBehaviour
 
     public void Explosive(Projectile projectile, GameObject directHitGameObject = null)
     {
-        if (projectile == null || projectile.Profile == null || projectile.Profile.BaseData.SourceUnit == null)
+        if (projectile == null || projectile.Profile == null || projectile.SourceUnit == null)
             return;
-
-        var sourceUnit = projectile.Profile.BaseData.SourceUnit;
-        var attackerType = sourceUnit.Type;
 
         if (_damageRules == null)
         {
@@ -36,13 +33,17 @@ public class Explosion : MonoBehaviour
             return;
         }
 
-        var allTargetsColliders = GetAllTargetsColliders(projectile);
-
-        List<GameObject> targets = GetTargetList(allTargetsColliders, projectile, directHitGameObject);
+        var explosiveData = projectile.Profile.BaseData as ExplosiveProjectileData;
 
         StartAnimation();
 
-        ApplyDirectHitDamage(projectile, directHitGameObject);
+        ApplyDirectHitDamage(projectile, explosiveData, directHitGameObject);
+
+        if (explosiveData == null || explosiveData.ExplosiveRange <= 0f)
+            return;
+
+        var allTargetsColliders = GetAllTargetsColliders(projectile, explosiveData);
+        List<GameObject> targets = GetTargetList(allTargetsColliders, projectile, directHitGameObject);
 
         if (targets.Count == 0)
         {
@@ -50,12 +51,12 @@ public class Explosion : MonoBehaviour
             return;
         }
 
-        ApplyExplosiveDamage(projectile, targets);
+        ApplyExplosiveDamage(projectile, explosiveData, targets);
     }
 
-    private void ApplyExplosiveDamage(Projectile projectile, List<GameObject> targets)
+    private void ApplyExplosiveDamage(Projectile projectile, ExplosiveProjectileData explosiveData, List<GameObject> targets)
     {
-        float explosiveRange = projectile.Profile.BaseData.ExplosiveRange;
+        float explosiveRange = explosiveData.ExplosiveRange;
         float explosiveRangeSqr = explosiveRange * explosiveRange;
 
         foreach (var targetGo in targets)
@@ -69,39 +70,40 @@ public class Explosion : MonoBehaviour
             IDamageable damageable = targetGo.GetComponent<IDamageable>();
             IKnockbackable knockbackable = targetGo.GetComponent<IKnockbackable>();
 
-            if (damageable == null || knockbackable == null)
+            if (damageable == null)
                 continue;
 
             float distance = Mathf.Sqrt(sqrDistance);
             float coefficient = Mathf.Clamp01((explosiveRange - distance) / explosiveRange);
 
-            float finalDamage = projectile.Profile.BaseData.MinDamage +
-                (projectile.Profile.BaseData.MaxDamage - projectile.Profile.BaseData.MinDamage) * coefficient;
+            float finalDamage = explosiveData.MinDamage +
+                (explosiveData.MaxDamage - explosiveData.MinDamage) * coefficient;
 
-            float totalDamage = projectile.Profile.BaseData.SourceUnit.CalculateTotalDamage() + finalDamage;
+            float totalDamage = projectile.SourceUnit.CalculateTotalDamage() + finalDamage;
             damageable.TryApplyDamage(totalDamage);
 
-            if (toTarget.sqrMagnitude > 0.001f)
+            if (knockbackable != null && toTarget.sqrMagnitude > 0.001f)
                 knockbackable.Knockback(toTarget.normalized);
         }
     }
 
-    private void ApplyDirectHitDamage(Projectile projectile, GameObject directHitGameObject = null)
+    private void ApplyDirectHitDamage(Projectile projectile, ExplosiveProjectileData explosiveData, GameObject directHitGameObject = null)
     {
         if (directHitGameObject != null)
         {
             var directUnit = directHitGameObject.GetComponent<ITargetInfo>();
 
-            if (directUnit != null && _damageRules.CanDamage(projectile.Profile.BaseData.SourceUnit.Type, directUnit.Type))
+            if (directUnit != null && _damageRules.CanDamage(projectile.SourceUnit.Type, directUnit.Type))
             {
                 IDamageable damageable = directHitGameObject.GetComponent<IDamageable>();
                 IKnockbackable knockbackable = directHitGameObject.GetComponent<IKnockbackable>();
 
                 if (damageable != null)
                 {
-                    float baseDamage = projectile.Profile.BaseData.SourceUnit.CalculateTotalDamage();
+                    float baseDamage = projectile.SourceUnit.CalculateTotalDamage();
+                    float projectileDamage = explosiveData != null ? explosiveData.MaxDamage : projectile.Profile.BaseData.Damage;
 
-                    damageable.TryApplyDamage(baseDamage + projectile.Profile.BaseData.MaxDamage);
+                    damageable.TryApplyDamage(baseDamage + projectileDamage);
                 }
 
                 if (knockbackable != null)
@@ -128,7 +130,7 @@ public class Explosion : MonoBehaviour
 
             if (unit == null || unit.Type == default) continue;
 
-            if (!_damageRules.CanDamage(projectile.Profile.BaseData.SourceUnit.Type, unit.Type))
+            if (!_damageRules.CanDamage(projectile.SourceUnit.Type, unit.Type))
                 continue;
 
             if (!targets.Contains(targetGo))
@@ -142,13 +144,13 @@ public class Explosion : MonoBehaviour
         return targets;
     }
 
-    private List<GameObject> GetAllTargetsColliders(Projectile projectile)
+    private List<GameObject> GetAllTargetsColliders(Projectile projectile, ExplosiveProjectileData explosiveData)
     {
         return AttackHitChecker.GetAllTargetsInRange(
             projectile.transform,
             _damageRules,
-            projectile.Profile.BaseData.SourceUnit.Type,
-            projectile.Profile.BaseData.ExplosiveRange);
+            projectile.SourceUnit.Type,
+            explosiveData.ExplosiveRange);
     }
 
     public void StartAnimation()

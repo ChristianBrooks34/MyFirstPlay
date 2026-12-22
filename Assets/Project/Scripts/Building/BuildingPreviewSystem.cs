@@ -29,8 +29,10 @@ public class BuildingPreviewSystem
         var cursorTilePos = _cursorTileLocator.GetTilePositionUnderCursor();
         if (!cursorTilePos.HasValue) return false;
 
-        Vector2Int buildingSize = building.Profile.BaseData.Size;
-        return _tileOccupancyMap.IsAreaFree(cursorTilePos.Value, buildingSize);
+        var buildingData = building.Profile?.GetBaseData() as BuildingData;
+        if (buildingData == null) return false;
+
+        return _tileOccupancyMap.IsAreaFree(cursorTilePos.Value, buildingData.Size);
     }
 
     public void UpdatePreviewVisuals(Building building)

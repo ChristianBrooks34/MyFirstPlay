@@ -44,13 +44,13 @@ public class EnemyPool : IObjectPool, IDisposable
                 var enemy = queue.Dequeue();
                 if (enemy == null || enemy.gameObject == null)
                 {
-                    Debug.LogWarning("������� �������� ������������ ������!");
+                    Debug.LogWarning("Attempted to retrieve a destroyed object from the pool!");
                     return null;
                 }
                 
                 if (!_spawnPositionResolver.TryGetValidSpawnPosition(out _spawnPosition))
                 {
-                    Debug.LogError("�� ������� ����� �������� ������� ��� ������!");
+                    Debug.LogError("Failed to find a valid spawn position for the enemy!"); 
                     ReturnObject(enemy.gameObject);
                     return null;
                 }
@@ -73,7 +73,7 @@ public class EnemyPool : IObjectPool, IDisposable
     {
         if (!_poolByName.ContainsKey(name) || _poolByName[name].Count == 0)
         {
-            Debug.LogWarning($"��� ��������� ������ � ������ {name} � ����");
+            Debug.LogWarning($"No available enemies named '{name}' in the pool.");
             return null;
         }
 
@@ -81,7 +81,7 @@ public class EnemyPool : IObjectPool, IDisposable
 
         if (enemy == null || enemy.gameObject == null)
         {
-            Debug.LogWarning("������� �������� ������������ ������!");
+            Debug.LogWarning("Attempted to retrieve a destroyed object from the pool!");
             return null;
         }
 
@@ -89,7 +89,7 @@ public class EnemyPool : IObjectPool, IDisposable
         {
             if (!_spawnPositionResolver.TryGetValidBuildingSpawnPosition(buildingEnemy, out _spawnPosition, enemy.Target.gameObject.transform.position))
             {
-                Debug.LogError($"Не удалось найти позицию для стационарного врага: {name}");
+                Debug.LogError($"Failed to find a valid spawn position for static enemy: {name}");
                 _poolByName[name].Enqueue(enemy);
                 return null;
             }
@@ -99,7 +99,7 @@ public class EnemyPool : IObjectPool, IDisposable
         {
             if (!_spawnPositionResolver.TryGetValidSpawnPosition(out _spawnPosition))
             {
-                Debug.LogError("Не удалось найти валидную позицию для обычного врага!");
+                Debug.LogError("Failed to find a valid spawn position for movable enemy!");
                 _poolByName[name].Enqueue(enemy);
                 return null;
             }
@@ -123,7 +123,7 @@ public class EnemyPool : IObjectPool, IDisposable
     {
         if (go == null || go.gameObject == null)
         {
-            Debug.LogWarning("������� ������� ������������ ������!");
+            Debug.LogWarning("Attempted to return a destroyed object to the pool!");
             return;
         }
 
@@ -131,7 +131,7 @@ public class EnemyPool : IObjectPool, IDisposable
 
         enemy.CanAttack = false;
 
-        string enemyName = enemy.UnitProfile.BaseData.Name;
+        string enemyName = enemy.UnitData.Name;
 
         if (_activeObjects.Contains(enemy))
         {
@@ -147,7 +147,7 @@ public class EnemyPool : IObjectPool, IDisposable
         }
         else
         {
-            Debug.LogWarning("������ �� ��� �������! " + enemyName + "||| IsDead = " + enemy.IsDead);
+            Debug.LogWarning($"Object was not active in pool! {enemyName} | IsDead = {enemy.IsDead}");
         }
 
         _levelController.CountAliveEnemy = _activeObjects.Count;
@@ -159,7 +159,7 @@ public class EnemyPool : IObjectPool, IDisposable
         {
             foreach (var waveEnemy in wave.Enemies)
             {
-                string enemyName = waveEnemy.EnemyProfile.Data.Name;
+                string enemyName = waveEnemy.EnemyProfile.GetBaseData().Name;
 
                 if (!_poolByName.ContainsKey(enemyName))
                 {
@@ -172,7 +172,7 @@ public class EnemyPool : IObjectPool, IDisposable
 
                     if (enemy == null)
                     {
-                        Debug.LogError($"�� ������� ������� ����� � ������ {enemyName}");
+                        Debug.LogError($"Failed to instantiate enemy named '{enemyName}'");
                         continue;
                     }
 

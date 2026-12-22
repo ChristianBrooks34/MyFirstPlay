@@ -4,11 +4,11 @@ using Zenject;
 
 public class TurretRotationController : ITickable, IDisposable
 {
-    private readonly EnemyTurretProfile _turretProfile;
+    private readonly TurretEnemyProfile _turretProfile;
     private Turret _turret;
     private bool _isInitialize;
 
-    public TurretRotationController(Turret turret, EnemyTurretProfile turretProfile, Player player)
+    public TurretRotationController(Turret turret, TurretEnemyProfile turretProfile, Player player)
     {
         _turretProfile = turretProfile;
         _turret = turret;
@@ -30,7 +30,7 @@ public class TurretRotationController : ITickable, IDisposable
         if (CanRotate())
         {
             Rotation.RotateTowardsTarget(_turret.CenterRotateHead.gameObject, _turret.Target.transform,
-                _turretProfile.RotationSpeed);
+                _turretProfile.Data.SpeedRotate);
         }
     }
 

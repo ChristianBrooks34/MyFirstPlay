@@ -65,7 +65,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbf42735215de4a42a1c0e303bdb809c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _turretProfile: {fileID: 11400000, guid: aa5fd6ea0521fcf4ab5cac02756c1932, type: 2}
+  _turretProfile: {fileID: 11400000, guid: 29e154325f3588942b1972de82faa023, type: 2}
   _turret: {fileID: 5086489673264756336}
   _bulletTurretAttack: {fileID: -5652714866177028714}
 --- !u!114 &-5652714866177028714
@@ -83,9 +83,6 @@ MonoBehaviour:
   AttackData: {fileID: 11400000, guid: e0cda0da88426224bbb8a3c3521bd3bb, type: 2}
   pointSpawnBall: {fileID: 7496374673732603953}
   unit: {fileID: 5086489673264756336}
-  layerMask:
-    serializedVersion: 2
-    m_Bits: 16384
 --- !u!1001 &4793917294881783448
 PrefabInstance:
   m_ObjectHideFlags: 0

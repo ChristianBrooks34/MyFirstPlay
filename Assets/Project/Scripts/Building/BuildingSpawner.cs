@@ -14,7 +14,7 @@ public class BuildingSpawner
 
     public Building StartBuildingPlacement(BuildingProfile buildingProfile, Vector3Int positionInTilemap)
     {
-        var go = _diContainer.InstantiatePrefab(buildingProfile.BuildingPrefab, positionInTilemap, Quaternion.identity,
+        var go = _diContainer.InstantiatePrefab(buildingProfile.Prefab, positionInTilemap, Quaternion.identity,
             _buildingContainer.transform);
 
         var building = go.GetComponent<Building>();

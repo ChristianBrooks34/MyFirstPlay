@@ -4,7 +4,7 @@ public class Building : MonoBehaviour, ITargetInfo, IDamageable
 {
     [SerializeField] private EntityType _type = EntityType.Building;
 
-    public BuildingProfile Profile;
+    public EntityProfile Profile;
     public EntityType Type => _type;
     public bool IsDead { get; private set; }
     public BuildingState CurrentState { get; set; }
@@ -14,6 +14,12 @@ public class Building : MonoBehaviour, ITargetInfo, IDamageable
     public GameObject PlacementAllowedPanel;
     public GameObject CollisionFreePanel;
     public GameObject HitBox;
+
+    public virtual void Initialize(EntityProfile profile)
+    {
+        Profile = profile;
+        Initialize();
+    }
 
     public virtual void Initialize()
     {

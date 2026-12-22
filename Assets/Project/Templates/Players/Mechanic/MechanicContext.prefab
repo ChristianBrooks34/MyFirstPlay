@@ -89,7 +89,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AttackData: {fileID: 11400000, guid: 4fad45e0e54e2184bbbd2f47cbf18132, type: 2}
-  buildingProfile: {fileID: 11400000, guid: ac00babc82c263e40a2580714cf003e3, type: 2}
+  buildingProfile: {fileID: 11400000, guid: 9783a8b1b9037eb49ae45029f4b24494, type: 2}
 --- !u!114 &3710538777590823707
 MonoBehaviour:
   m_ObjectHideFlags: 0

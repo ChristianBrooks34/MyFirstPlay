@@ -14,13 +14,16 @@ public class Player : Unit, IKnockbackable, IPicked, IDisposable, IDamageable
     
     protected PlayerEventManager playerEventManager;
     protected LevelEventManager levelEventManager;
+
+    public PlayerProfile PlayerProfile { get; private set; }
+    public PlayerData PlayerData { get; private set; }
     public List<BaseAttack> BaseAttacks { get; protected set; }
     public bool CanBeAttacked { get; set; }
     public bool IsPushing { get; set; }
 
     public override float CalculateTotalDamage()
     {
-        float baseUnitDamage = UnitProfile.BaseData.Damage.StartValue;
+        float baseUnitDamage = PlayerData.Damage.CurrentValue;
 
         if (CurrentAttack?.AttackData is DamagingAttackData damagingAttack)
         {
@@ -34,12 +37,12 @@ public class Player : Unit, IKnockbackable, IPicked, IDisposable, IDamageable
     {
         base.Initialize(playerProfile);
 
-        UnitProfile = playerProfile;
-        UnitData = playerProfile.Data;
+        PlayerProfile = playerProfile;
+        PlayerData = playerProfile.Data;
 
         playerEventManager.TriggerPlayerInitialize(this);
 
-        Health = new Health(UnitData);
+        Health = new Health(PlayerData.Health.CurrentValue);
 
         HealthBar.Initialize(this, Health);
 
@@ -81,7 +84,7 @@ public class Player : Unit, IKnockbackable, IPicked, IDisposable, IDamageable
 
         DeadRoutine(
             () => gameObject.SetActive(false),
-            UnitProfile.BaseData.DeadCooldown,
+            UnitData.DeadCooldown,
             this.GetCancellationTokenOnDestroy())
             .Forget();
     }
@@ -107,6 +110,6 @@ public class Player : Unit, IKnockbackable, IPicked, IDisposable, IDamageable
 
     public void Knockback(Vector2 direction)
     {
-        KnockbackControoller.KnockbackCoroutine(direction, this, UnitProfile.BaseData.KnockbackData).Forget();
+        KnockbackControoller.KnockbackCoroutine(direction, this, PlayerData.KnockbackData).Forget();
     }
 }

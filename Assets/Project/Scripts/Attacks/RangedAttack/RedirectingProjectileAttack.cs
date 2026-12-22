@@ -37,7 +37,7 @@ public class RedirectingProjectileAttack<TData> : BallAttack<TData> where TData 
         var targetInfo = hitTarget.GetComponentInParent<ITargetInfo>();
         if (targetInfo != null)
         {
-            var sourceUnit = Projectile.Profile.BaseData.SourceUnit;
+            var sourceUnit = Projectile.SourceUnit;
             if (sourceUnit != null && !_damageRules.CanDamage(sourceUnit.Type, targetInfo.Type))
             {
                 return;

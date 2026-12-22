@@ -80,6 +80,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7820183831195068446, guid: 3e1f27746154d164aac165b61a024e51,
         type: 3}
+      propertyPath: Profile
+      value: 
+      objectReference: {fileID: 11400000, guid: 9783a8b1b9037eb49ae45029f4b24494,
+        type: 2}
+    - target: {fileID: -7820183831195068446, guid: 3e1f27746154d164aac165b61a024e51,
+        type: 3}
       propertyPath: TurretProfile
       value: 
       objectReference: {fileID: 11400000, guid: ac00babc82c263e40a2580714cf003e3,

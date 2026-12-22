@@ -12,31 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5658ed738c9de941878e0d0460712c3, type: 3}
   m_Name: Level4
   m_EditorClassIdentifier: 
-  _levelData:
+  _data:
     Name: 
     Information: 
-    Exp: 0
-    StartLevel: 0
-    MaxLevel: 0
-    Prefab: {fileID: 0}
-    NumberLevel: 4
-    NumberMap: 1
+    NumberLevel: 0
+    NumberMap: 0
     LevelType: 0
     LevelState: 0
     PointSpawnPlayer: {x: 0, y: 0}
+    Waves: []
+  _levelData:
+    Name: 
+    Information: 
+    NumberLevel: 4
+    NumberMap: 1
+    LevelType: 0
+    LevelState: 2
+    PointSpawnPlayer: {x: 0, y: 0}
     Waves:
     - WaveSpawnDelayInMilliseconds: 500
+      NumberWave: 1
       Enemies:
       - SpawnCooldownInMilliseconds: 0
-        CountEnemy: 10
-        EnemyProfile: {fileID: 11400000, guid: 695c11555264cd24cb0a0731b86b372d, type: 2}
-    - WaveSpawnDelayInMilliseconds: 500
-      Enemies:
-      - SpawnCooldownInMilliseconds: 0
-        CountEnemy: 10
-        EnemyProfile: {fileID: 11400000, guid: 5c60bfee6cb5bda40a9bd8d260e4d97b, type: 2}
-    - WaveSpawnDelayInMilliseconds: 500
-      Enemies:
-      - SpawnCooldownInMilliseconds: 0
-        CountEnemy: 10
-        EnemyProfile: {fileID: 11400000, guid: 9fe0f36891893374aae10f29e6e58676, type: 2}
+        CountEnemy: 1
+        EnemyProfile: {fileID: 11400000, guid: 29e154325f3588942b1972de82faa023, type: 2}

@@ -13,7 +13,7 @@ public class TurretBuilding : Building, IDamageable
 
     public Transform HealthBarDisplayPoint;
 
-    public TurretBuildingProfile TurretProfile;
+    public TurretBuildingProfile TurretProfile {get; private set;}
 
     private BuildingEventManager _buildingEventManager;
 
@@ -23,13 +23,13 @@ public class TurretBuilding : Building, IDamageable
         _buildingEventManager = buildingEventManager;
     }
 
-    public override void Initialize()
+    public virtual void Initialize(TurretBuildingProfile turretBuildingProfile)
     {
-        base.Initialize();
+        base.Initialize(turretBuildingProfile);
+        
+        TurretProfile = turretBuildingProfile;
 
-        Health = new Health(TurretProfile);
-
-        Health.Initialize(TurretProfile.Data.Health.StartValue);
+        Health = new Health(TurretProfile.Data.MaxHealth);
 
         HealthBar.Initialize(this, Health);
 
@@ -85,7 +85,7 @@ public class TurretBuilding : Building, IDamageable
 
     public float CalculateTotalDamage()
     {
-        return TurretProfile.Data.Damage.CurrentValue;
+        return TurretProfile.Data.Damage;
     }
 }
 

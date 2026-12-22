@@ -55,7 +55,7 @@ public class WaveManager : IDisposable, IInitializable
         }
         catch (OperationCanceledException)
         {
-            Debug.LogWarning("����� �������� �� ������ ������");
+            Debug.LogWarning("Wave was canceled during enemy spawning.");
         }
         finally
         {
@@ -83,7 +83,7 @@ public class WaveManager : IDisposable, IInitializable
                 if (token.IsCancellationRequested || _isDisposed || !_levelController.IsLevelOpen)
                     return;
 
-                _enemyPool.GetObjectByName(enemyInfo.EnemyProfile.Data.Name);
+                _enemyPool.GetObjectByName(enemyInfo.EnemyProfile.GetBaseData().Name);
             }
         }
     }

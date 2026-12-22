@@ -39,10 +39,14 @@ public class LootDroper
 
     private DropItem GetRandomDrop(Unit unit)
     {
+        if (unit?.UnitData is not EnemyData enemyData || enemyData.DropItems == null || enemyData.DropItems.Count == 0)
+        {
+            return null;
+        }
+
         var totalWeight = 0f;
 
-        unit.UnitProfile.BaseData.DropItems
-            .ForEach(x => totalWeight += x.DropRage);
+        enemyData.DropItems.ForEach(x => totalWeight += x.DropRage);
 
         if (totalWeight <= 0) return null;
 
@@ -50,7 +54,7 @@ public class LootDroper
 
         var camulativeWeight = 0f;
 
-        foreach (var e in unit.UnitProfile.BaseData.DropItems)
+        foreach (var e in enemyData.DropItems)
         {
             camulativeWeight += e.DropRage;
 

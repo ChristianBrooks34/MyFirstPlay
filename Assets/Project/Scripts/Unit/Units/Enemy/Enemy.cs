@@ -16,6 +16,7 @@ public abstract class Enemy : Unit, IKnockbackable, IDamageable
     public TriggerChecker TriggerChecker;
 
     public bool IsDisposable { get; private set; }
+    public EnemyData EnemyData { get; protected set; }
 
     protected abstract IObjectPool ObjectPool { get; set; }
     protected abstract UnitEventManager UnitEventManager { get; set; }
@@ -24,16 +25,15 @@ public abstract class Enemy : Unit, IKnockbackable, IDamageable
     public bool IsPushing { get; set; }
     public bool CanBeAttacked { get; set; }
 
-    public virtual void Initialize(EnemyProfile enemyProfile)
+    public override void Initialize(EntityProfile enemyProfile)
     {
         base.Initialize(enemyProfile);
 
         UnitProfile = enemyProfile;
-        UnitData = enemyProfile.Data;
 
-        Health = new Health(UnitData);  
-        Health.Initialize(UnitProfile.BaseData.Health.StartValue);
+        EnemyData = UnitData as EnemyData;
 
+        Health = new Health(UnitData.MaxHealth);
         HealthBar.Initialize(this, Health);
 
         StateMachine.ChangeState(EnemyState.Idle);
@@ -54,8 +54,7 @@ public abstract class Enemy : Unit, IKnockbackable, IDamageable
         CanAttack = true;
         IsDead = false;
 
-        Health.Initialize(UnitProfile.BaseData.Health.StartValue);
-
+        Health.Initialize(UnitData.MaxHealth);
         HealthBar.Initialize(this, Health);
 
         ActiveComponents();
@@ -101,14 +100,14 @@ public abstract class Enemy : Unit, IKnockbackable, IDamageable
 
         DeadRoutine(
             () => ObjectPool.ReturnObject(gameObject),
-            UnitProfile.BaseData.DeadCooldown,
+            UnitData.DeadCooldown,
             this.GetCancellationTokenOnDestroy())
             .Forget();
     }
 
     public override float CalculateTotalDamage()
     {
-        return UnitProfile.BaseData.Damage.CurrentValue;
+        return EnemyData != null ? EnemyData.Damage : 0f;
     }
 
     private void OnDestroy()
@@ -149,6 +148,11 @@ public abstract class Enemy : Unit, IKnockbackable, IDamageable
 
     public void Knockback(Vector2 direction)
     {
-        KnockbackControoller.KnockbackCoroutine(direction, this, UnitProfile.BaseData.KnockbackData).Forget(); ;
+        if (IsStaticEnemy) return;
+
+        if (EnemyData is MovableEnemyData movableData && movableData.KnockbackData != null)
+        {
+            KnockbackControoller.KnockbackCoroutine(direction, this, movableData.KnockbackData).Forget();
+        }
     }
 }

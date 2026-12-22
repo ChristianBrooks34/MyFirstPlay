@@ -16,10 +16,26 @@ public class BuildingSpawnFactory
     public TurretBuilding SpawnTurretBuilding(
         TurretBuildingProfile turretProfile, Vector3Int position, Transform parentForTurret, Transform parentForTurretHealthBar)
     {
-        turretProfile.Data.Health.CurrentValue = turretProfile.Data.Health.StartValue;
+        if (turretProfile == null)
+        {
+            Debug.LogError("[BuildingSpawnFactory] Failed to spawn turret: TurretBuildingProfile is null!");
+            return null;
+        }
 
-        var go = _container.InstantiatePrefab(turretProfile.TurretBuildingPrefab, position, Quaternion.identity, parentForTurret);
-        var go2 = _container.InstantiatePrefab(turretProfile.TurretHealthBarPrefab, position, Quaternion.identity, parentForTurretHealthBar);
+        if (turretProfile.Prefab == null)
+        {
+            Debug.LogError($"[BuildingSpawnFactory] Failed to spawn turret '{turretProfile.name}': Prefab is not assigned in TurretBuildingProfile!");
+            return null;
+        }
+
+        if (turretProfile.HealthBarPrefab == null)
+        {
+            Debug.LogError($"[BuildingSpawnFactory] Failed to spawn turret '{turretProfile.name}': HealthBarPrefab is not assigned in TurretBuildingProfile!");
+            return null;
+        }
+        
+        var go = _container.InstantiatePrefab(turretProfile.Prefab, position, Quaternion.identity, parentForTurret);
+        var go2 = _container.InstantiatePrefab(turretProfile.HealthBarPrefab, position, Quaternion.identity, parentForTurretHealthBar);
 
         go.name = "Turret " + Time.frameCount;
 
@@ -29,14 +45,10 @@ public class BuildingSpawnFactory
         go2.transform.localScale = Vector3.one;
         healthBar.transform.localScale = Vector3.one * 150;
 
-
-        healthBar.DisplayPoint = turret.HealthBarDisplayPoint;
-
         turret.EnemyContext = go;
         turret.HealthBar = healthBar;
-        turret.TurretProfile = turretProfile;
 
-        turret.Initialize();
+        turret.Initialize(turretProfile);
 
         healthBar.DisplayPoint = turret.HealthBarDisplayPoint;
 
@@ -45,7 +57,8 @@ public class BuildingSpawnFactory
 
     public bool ConfirmBuildingPlacement(Building building, Vector3Int positionInTilemap)
     {
-        if (!_tileOccupancyMap.OccupyArea(positionInTilemap, building.Profile.BaseData.Size))
+        var buildingData = building.Profile.GetBaseData() as BuildingData;
+        if (buildingData == null || !_tileOccupancyMap.OccupyArea(positionInTilemap, buildingData.Size))
         {
             return false;
         }

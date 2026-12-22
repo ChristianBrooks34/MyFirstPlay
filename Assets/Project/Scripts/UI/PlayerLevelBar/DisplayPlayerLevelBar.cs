@@ -41,7 +41,10 @@ public class DisplayPlayerLevelBar : DisplayValueBar
             }
         }
 
-        var textValue = string.Format(_formatDisplayPlayerLevelBar, currentValue.ToString(), _game.GameData.SelectedPlayer.Value.Data.LevelUpExp);
+        var textValue = string.Format(
+            _formatDisplayPlayerLevelBar,
+            currentValue.ToString(),
+            _game.GameData.SelectedPlayer.Value.Data.Progression.LevelUpExp);
 
         if (_cachedTextValue != textValue && _isDisplayText && TextCount != null)
         {

@@ -28,7 +28,7 @@ public class RedirectingProjectile : Projectile
 
     public override void Initialized(Vector2 direction, Unit sourceUnit = null)
     {
-        if (sourceUnit != null) Profile.BaseData.SourceUnit = sourceUnit;
+        base.Initialized(direction, sourceUnit);
 
         Direction = direction;
         _homingTimer = 0f;

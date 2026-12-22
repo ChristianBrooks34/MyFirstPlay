@@ -1,19 +1,15 @@
 using System;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Projectile/Projectile")]
+[CreateAssetMenu(menuName = "Projectile/Standard Projectile")]
 public class ProjectileProfile : BaseProfile<ProjectileData>
 {
     [SerializeField] private ProjectileData _projectileData;
-
     public GameObject Prefab;
-    
+
     public override ProjectileData BaseData
     {
-        get
-        {
-            return _projectileData;
-        }
+        get => _projectileData;
         set
         {
             if (value == null) return;
@@ -25,13 +21,8 @@ public class ProjectileProfile : BaseProfile<ProjectileData>
 [Serializable]
 public class ProjectileData : BaseData
 {
-    public float MaxDamage;
-    public float MinDamage;
+    public float Damage;
     public float Speed;
-    public Unit SourceUnit;
-    public AnimationCurve VecrticalMovementCurve;
-    public float ExplosiveRange;
     public float TimeLiveInSeconds;
-    public float MaxForseExplosive;
-    public float MinForseExplosive;
+    public AnimationCurve VerticalMovementCurve;
 }

@@ -37,12 +37,15 @@ public class EnemyMove : BaseMove
 
     private Vector3 GetMoveOffset()
     {
+        if (_enemy.EnemyData is not MovableEnemyData movableData)
+            return Vector3.zero;
+
         var direction = GetMoveDirectional(_enemy.Target.transform.position);
 
-        //Debug.Log($"Speed {_enemy.name} = " + _enemy.GameData.SpeedMovement.CurrentValue);
         ChargeDirection(direction);
+
         return new Vector3(direction.normalized.x, direction.normalized.y, 0)
-            * _enemy.UnitProfile.BaseData.SpeedMovement.CurrentValue * Time.deltaTime;
+            * movableData.SpeedMovement * Time.deltaTime;
     }
 
     private Vector3 GetMoveDirectional(Vector3 target)
@@ -53,6 +56,7 @@ public class EnemyMove : BaseMove
     public bool CanMove()
     {
         return
+            _enemy.EnemyData is MovableEnemyData && 
             _enemyStateMachine.CurrentState != EnemyState.Dead &&
             !_enemy.IsDisposable &&
             !_enemy.IsDead &&

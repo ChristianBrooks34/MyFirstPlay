@@ -11,57 +11,49 @@ public class UnitLevelManager : IDisposable
         _globalEventManager = globalEventManager;
         _game = game;
 
-        _globalEventManager.OnDeadEnemy += (x) => PlayerLevelUp();
+        _globalEventManager.OnDeadEnemy += OnEnemyDead;
+    }
+
+    private void OnEnemyDead(Enemy enemy)
+    {
+        PlayerLevelUp();
     }
 
     public void PlayerLevelUp()
     {
-        var selectesPlayer = _game.GameData.SelectedPlayer.Value;
+        var selectedPlayer = _game.GameData.SelectedPlayer.Value;
+        var playerData = selectedPlayer.Data;
+        var progression = playerData.Progression;
 
-        if (selectesPlayer.Data.CurrentLevel >= selectesPlayer.Data.MaxLevel) return;
-        if (selectesPlayer.Data.Exp < selectesPlayer.Data.LevelUpExp) return;
+        if (progression.CurrentLevel >= progression.MaxLevel) return;
+        if (progression.Exp < progression.LevelUpExp) return;
 
-        selectesPlayer.Data.Exp -= selectesPlayer.Data.LevelUpExp;
+        progression.Exp -= progression.LevelUpExp;
 
-        selectesPlayer.Data.LevelUpExp =
-            (int)Mathf.Round(selectesPlayer.Data.LevelUpExp * selectesPlayer.Data.LevelUpExpMultiplayer);
+        progression.LevelUpExp =
+            (int)Mathf.Round(progression.LevelUpExp * progression.LevelUpExpMultiplier);
 
-        selectesPlayer.Data.CurrentLevel++;
+        progression.CurrentLevel++;
 
-        selectesPlayer.Data.MaxHealth += (int)selectesPlayer.Data.Health.IncrementValue;
+        playerData.MaxHealth += (int)playerData.Health.IncrementValue;
 
         _globalEventManager.TriggerChangePlayerExp();
 
-        foreach (var developProfile in selectesPlayer.GetAllDevelops(selectesPlayer.Data))
+        foreach (var developProfile in selectedPlayer.GetAllDevelops(playerData))
         {
             developProfile.Develop();
         }
 
         _globalEventManager.TriggerChangePlayerLevel();
 
-        if (selectesPlayer.Data.Exp >= selectesPlayer.Data.LevelUpExp)
+        if (progression.Exp >= progression.LevelUpExp)
         {
             PlayerLevelUp();
         }
     }
 
-    public void EnemyLevelUp(EnemyProfile enemyProfile)
-    {
-        if (enemyProfile.Data.CurrentLevel >= enemyProfile.Data.MaxLevel)
-        {
-            return;
-        }
-
-        enemyProfile.Data.CurrentLevel++;
-
-        foreach (var developProfile in enemyProfile.GetAllDevelops(enemyProfile.Data))
-        {
-            developProfile.Develop();
-        }
-    }
-
     public void Dispose()
     {
-        _globalEventManager.OnDeadEnemy -= (x) => PlayerLevelUp();
+        _globalEventManager.OnDeadEnemy -= OnEnemyDead;;
     }
 }

@@ -40,7 +40,7 @@ public class PlayerMove : BaseMove
     private void ChangeOffset(InputAction.CallbackContext context)
     {
         CalculateMoveOffset(
-            _player.UnitProfile.BaseData.SpeedMovement.CurrentValue,
+            _player.PlayerData.SpeedMovement.CurrentValue,
             _playerInput.Player.Move.ReadValue<Vector2>());
     }
 

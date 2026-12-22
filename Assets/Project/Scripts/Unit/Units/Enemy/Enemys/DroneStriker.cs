@@ -76,7 +76,7 @@ public class DroneStriker : Enemy
 
                 DeadRoutine(
                     () => ObjectPool.ReturnObject(gameObject),
-                    UnitProfile.BaseData.DeadCooldown,
+                    UnitData.DeadCooldown,
                     this.GetCancellationTokenOnDestroy())
                     .Forget();
 

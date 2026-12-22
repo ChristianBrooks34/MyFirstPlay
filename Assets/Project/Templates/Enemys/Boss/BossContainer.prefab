@@ -305,7 +305,7 @@ PrefabInstance:
     - target: {fileID: 8563256633721991077, guid: 486da2de52f741643ae3b8921139c371,
         type: 3}
       propertyPath: BossPhases.Array.data[0].Attacks.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8563256633721991077, guid: 486da2de52f741643ae3b8921139c371,
         type: 3}

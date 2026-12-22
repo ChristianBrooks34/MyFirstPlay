@@ -4,27 +4,20 @@ using UnityEngine;
 public class Health
 {
     private float _currentValue;
-    private float _maxValue;
+    public float _maxValue;
+
+    public float CurrentValue => _currentValue;
+    public float MaxValue => _maxValue;
 
     public event Action<float> OnChangeHealth;
 
-    public Health(UnitData unitData, bool initializeWithMax = true)
+    public Health(float maxHealth, float currentHealth)
     {
-        _maxValue = unitData.Health.StartValue;
-        _currentValue = initializeWithMax ? _maxValue : unitData.Health.CurrentValue;
+        _maxValue = maxHealth;
+        _currentValue = Mathf.Clamp(currentHealth, 0, _maxValue);
     }
 
-    public Health(UnitProfile unitProfile, bool initializeWithMax = true)
-    {
-        _maxValue = unitProfile.BaseData.Health.StartValue;
-        _currentValue = initializeWithMax ? _maxValue : unitProfile.BaseData.Health.CurrentValue;
-    }
-
-    public Health(BuildingProfile buildingProfile, bool initializeWithMax = true)
-    {
-        _maxValue = buildingProfile.BaseData.Health.StartValue;
-        _currentValue = initializeWithMax ? _maxValue : buildingProfile.BaseData.Health.CurrentValue;
-    }
+    public Health(float maxHealth) : this(maxHealth, maxHealth) { }
 
     public void Initialize(float currentHealth)
     {
@@ -47,7 +40,4 @@ public class Health
         _currentValue = Mathf.Max(_currentValue - value, 0);
         OnChangeHealth?.Invoke(_currentValue);
     }
-
-    public float CurrentValue => _currentValue;
-    public float MaxValue => _maxValue;
 }
