@@ -21,8 +21,8 @@ MonoBehaviour:
     MaxHealth: 10
     DeadCooldown: 0
     SizeType: 1
-    Damage: 5
-    RewardExp: 5
+    Damage: 10
+    RewardExp: 7
     DropItems:
     - DropRage: 100
       MaxDropCount: 5

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
@@ -40,17 +41,16 @@ public class LevelController : MonoBehaviour
 
         WaveNumberInitialize(_levelData.Waves);
 
-        _globalEventManager.OnExitLevel += () => IsLevelOpen = false;
-
         _globalEventManager.OnClouseStartLevelMenu += StartLevel;
+        _globalEventManager.OnExitLevel += HandleExitLevel;
     }
 
     private void StartLevel()
     {
-        StartLevelAsync().Forget();
+        StartLevelAsync(this.GetCancellationTokenOnDestroy()).Forget();
     }
 
-    private async UniTask StartLevelAsync()
+    private async UniTask StartLevelAsync(CancellationToken token)
     {
         if (_levelData == null) return;
 
@@ -61,17 +61,17 @@ public class LevelController : MonoBehaviour
 
         foreach (var wave in _levelData.Waves)
         {
-            await UniTask.Delay(wave.WaveSpawnDelayInMilliseconds);
+            await UniTask.Delay(wave.WaveSpawnDelayInMilliseconds, cancellationToken: token);
 
             wave.IsWaveActive = true;
 
             if (!IsLevelOpen) break;
 
-            await _waveManager.StartWave(wave);
+            await _waveManager.StartWave(wave, token);
 
             while (CountAliveEnemy > 0)
             {
-                await UniTask.Delay(100);
+                await UniTask.Delay(100, cancellationToken: token);
             }
 
             wave.IsWaveActive = false;
@@ -129,8 +129,14 @@ public class LevelController : MonoBehaviour
         }
     }
 
+    private void HandleExitLevel()
+    {
+        IsLevelOpen = false;
+    }
+
     public void OnDestroy()
     {
         _globalEventManager.OnClouseStartLevelMenu -= StartLevel;
+        _globalEventManager.OnExitLevel -= HandleExitLevel;
     }
 }

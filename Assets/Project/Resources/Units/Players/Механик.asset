@@ -18,7 +18,7 @@ MonoBehaviour:
   _data:
     Name: "\u041C\u0435\u0445\u0430\u043D\u0438\u043A"
     Information: 
-    MaxHealth: 102
+    MaxHealth: 100
     DeadCooldown: 1
     SizeType: 1
     BaseMaxHealth: 100
@@ -26,38 +26,38 @@ MonoBehaviour:
       Exp: 0
       StartLevel: 1
       MaxLevel: 100
-      CurrentLevel: 1
-      LevelUpExp: 15
+      CurrentLevel: 0
+      LevelUpExp: 10
       StartLevelUpExp: 10
       LevelUpExpMultiplier: 1.5
     Health:
-      NumberDevelop: 1
+      NumberDevelop: 0
       Name: "\u0417\u0434\u043E\u0440\u043E\u0432\u044C\u0435"
       CurrentValue: 100
-      StartValue: 102
+      StartValue: 100
       BaseStartValue: 100
       IncrementValue: 2
-      Price: 17
+      Price: 10
       StartPrice: 10
       PriceMultiplayer: 1.7
     Damage:
-      NumberDevelop: 1
+      NumberDevelop: 0
       Name: "\u0423\u0440\u043E\u043D"
-      CurrentValue: 5
-      StartValue: 6
-      BaseStartValue: 5
+      CurrentValue: 3
+      StartValue: 3
+      BaseStartValue: 3
       IncrementValue: 1
-      Price: 15
+      Price: 10
       StartPrice: 10
       PriceMultiplayer: 1.5
     SpeedMovement:
-      NumberDevelop: 1
+      NumberDevelop: 0
       Name: "\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C"
       CurrentValue: 3
-      StartValue: 3.1
+      StartValue: 3
       BaseStartValue: 3
       IncrementValue: 0.1
-      Price: 90
+      Price: 50
       StartPrice: 50
       PriceMultiplayer: 1.8
     KnockbackData:

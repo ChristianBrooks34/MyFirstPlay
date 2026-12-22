@@ -8,22 +8,16 @@ using Zenject;
 
 public class WaveManager : IDisposable, IInitializable
 {
-    private readonly LevelController _levelController;
-    private readonly EnemyCounter _enemyCounter;
     private readonly LevelEventManager _levelEventManager;
     private readonly EnemyPool _enemyPool;
 
     private Wave _wave;
-    private bool _isPlayerDead;
     private bool _isSubscribedToDeadEnemy;
     private bool _isDisposed;
-    private CancellationTokenSource _cancellationTokenSource;
+    private CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
 
-    public WaveManager(LevelController levelController, EnemyCounter enemyCounter, EnemyPool enemyPool,
-        LevelEventManager levelEventManager)
+    public WaveManager(EnemyPool enemyPool, LevelEventManager levelEventManager)
     {
-        _enemyCounter = enemyCounter;
-        _levelController = levelController;
         _enemyPool = enemyPool;
         _levelEventManager = levelEventManager;
     }
@@ -31,8 +25,6 @@ public class WaveManager : IDisposable, IInitializable
     public void Initialize()
     {
         _levelEventManager.OnDeadPlayer += OnPlayerDead;
-
-        _cancellationTokenSource = new CancellationTokenSource();
     }
 
     public async UniTask StartWave(Wave wave, CancellationToken token = default)
@@ -44,14 +36,15 @@ public class WaveManager : IDisposable, IInitializable
         _isSubscribedToDeadEnemy = true;
 
         _wave = wave;
-        _isPlayerDead = false;
         _wave.CurrentAliveEnemies = GetTotalEnemyCount(wave.Enemies);
 
         _levelEventManager.TriggerStartWave(_wave);
 
+        using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, _cancellationTokenSource.Token);
+
         try
         {
-            await SpawnEnemies(token);
+            await SpawnEnemies(linkedCts.Token);
         }
         catch (OperationCanceledException)
         {
@@ -76,11 +69,11 @@ public class WaveManager : IDisposable, IInitializable
                 while (delay > 0 && !token.IsCancellationRequested)
                 {
                     int sleep = Math.Min(delay, 100);
-                    await UniTask.Delay(sleep);
+                    await UniTask.Delay(sleep, cancellationToken: token);
                     delay -= sleep;
                 }
 
-                if (token.IsCancellationRequested || _isDisposed || !_levelController.IsLevelOpen)
+                if (token.IsCancellationRequested || _isDisposed)
                     return;
 
                 _enemyPool.GetObjectByName(enemyInfo.EnemyProfile.GetBaseData().Name);
@@ -95,9 +88,8 @@ public class WaveManager : IDisposable, IInitializable
 
     private void OnPlayerDead(Player player)
     {
-        _isPlayerDead = true;
         UnsubscribeFromEvents();
-        _cancellationTokenSource.Cancel();
+        _cancellationTokenSource?.Cancel();
         _levelEventManager.TriggerCancelWave(_wave);
     }
 
@@ -117,8 +109,8 @@ public class WaveManager : IDisposable, IInitializable
 
         UnsubscribeFromEvents();
         _levelEventManager.OnDeadPlayer -= OnPlayerDead;
-        _cancellationTokenSource.Cancel();
-        _cancellationTokenSource.Dispose();
+        _cancellationTokenSource?.Cancel();
+        _cancellationTokenSource?.Dispose();
         _wave = null;
     }
 }

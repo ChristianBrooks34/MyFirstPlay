@@ -3,23 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Level")]
-public class LevelProfile : BaseProfile<LevelData>
-{
-    [SerializeField] private LevelData _levelData;
-
-    public override LevelData BaseData
-    {
-        get
-        {
-            return _levelData;
-        }
-        set
-        {
-            if (value == null) return;
-            _levelData = value;
-        }
-    }
-}
+public class LevelProfile : BaseProfile<LevelData> { }
 
 [Serializable]
 public class LevelData : BaseData

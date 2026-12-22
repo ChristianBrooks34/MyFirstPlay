@@ -22,7 +22,7 @@ MonoBehaviour:
     DeadCooldown: 0
     SizeType: 1
     Damage: 5
-    RewardExp: 5
+    RewardExp: 3
     DropItems:
     - DropRage: 100
       MaxDropCount: 5

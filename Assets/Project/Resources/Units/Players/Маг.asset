@@ -43,9 +43,9 @@ MonoBehaviour:
     Damage:
       NumberDevelop: 0
       Name: "\u0423\u0440\u043E\u043D"
-      CurrentValue: 5
-      StartValue: 5
-      BaseStartValue: 5
+      CurrentValue: 2
+      StartValue: 2
+      BaseStartValue: 2
       IncrementValue: 1
       Price: 10
       StartPrice: 10
@@ -53,9 +53,9 @@ MonoBehaviour:
     SpeedMovement:
       NumberDevelop: 0
       Name: "\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C"
-      CurrentValue: 3
-      StartValue: 3
-      BaseStartValue: 3
+      CurrentValue: 4
+      StartValue: 4
+      BaseStartValue: 4
       IncrementValue: 0.1
       Price: 50
       StartPrice: 50

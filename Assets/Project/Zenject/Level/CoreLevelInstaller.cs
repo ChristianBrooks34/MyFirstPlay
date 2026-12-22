@@ -103,7 +103,8 @@ public class CoreLevelInstaller : MonoInstaller
 
         Container
             .BindInterfacesAndSelfTo<EnemyPool>()
-            .AsSingle();
+            .AsSingle()
+            .NonLazy();
 
         Container
             .Bind<SpawnPositionResolver>()

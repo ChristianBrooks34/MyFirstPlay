@@ -18,8 +18,8 @@ public class LevelEffectsInstaller : MonoInstaller
     [SerializeField] private AnimationCurvesConfig _curvesConfig;
 
     [Header("Drop Effects Assets")]
-    [SerializeField] private VisualEffectTween _waveVerticalAsset;
-    [SerializeField] private VisualEffectTween _pulsateScaleAsset;
+    [SerializeField] private WaveVerticalEffect _waveVerticalAsset;
+    [SerializeField] private PulsateScaleEffect _pulsateScaleAsset;
 
     public override void InstallBindings()
     {
@@ -32,16 +32,20 @@ public class LevelEffectsInstaller : MonoInstaller
 
     private void BindVisualEffect()
     {
-        Container.BindInstance(_curvesConfig).AsSingle();
+        Container
+            .BindInstance(_curvesConfig)
+            .AsSingle();
 
-        Container.Bind<VisualEffectManager>().AsSingle();
+        Container
+            .Bind<VisualEffectManager>()
+            .AsSingle();
 
-        Container.Bind<VisualEffectTween>()
-            .WithId(nameof(WaveVerticalEffect))
+        Container
+            .Bind<WaveVerticalEffect>()
             .FromInstance(_waveVerticalAsset);
 
-        Container.Bind<VisualEffectTween>()
-            .WithId(nameof(PulsateScaleEffect))
+        Container
+            .Bind<PulsateScaleEffect>()
             .FromInstance(_pulsateScaleAsset);
     }
 

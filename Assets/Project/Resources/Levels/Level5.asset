@@ -15,30 +15,27 @@ MonoBehaviour:
   _data:
     Name: 
     Information: 
-    NumberLevel: 0
-    NumberMap: 0
-    LevelType: 0
-    LevelState: 0
-    PointSpawnPlayer: {x: 0, y: 0}
-    Waves: []
-  _levelData:
-    Name: 
-    Information: 
     NumberLevel: 5
     NumberMap: 1
     LevelType: 0
-    LevelState: 2
+    LevelState: 0
     PointSpawnPlayer: {x: 0, y: 0}
     Waves:
-    - WaveSpawnDelayInMilliseconds: 500
-      NumberWave: 1
+    - WaveSpawnDelayInMilliseconds: 0
+      NumberWave: 0
       Enemies:
+      - SpawnCooldownInMilliseconds: 5000
+        CountEnemy: 5
+        EnemyProfile: {fileID: 11400000, guid: 29e154325f3588942b1972de82faa023, type: 2}
       - SpawnCooldownInMilliseconds: 250
-        CountEnemy: 1
-        EnemyProfile: {fileID: 11400000, guid: 140f7099144602c4d90ad29c32ecb316, type: 2}
-    - WaveSpawnDelayInMilliseconds: 500
-      NumberWave: 2
+        CountEnemy: 15
+        EnemyProfile: {fileID: 11400000, guid: 470b2df7abb91514388c72e0e1e8fde2, type: 2}
+    - WaveSpawnDelayInMilliseconds: 0
+      NumberWave: 0
       Enemies:
-      - SpawnCooldownInMilliseconds: 0
-        CountEnemy: 2
-        EnemyProfile: {fileID: 11400000, guid: 140f7099144602c4d90ad29c32ecb316, type: 2}
+      - SpawnCooldownInMilliseconds: 2500
+        CountEnemy: 5
+        EnemyProfile: {fileID: 11400000, guid: a48664576cc1bcd40b6538130392d4ee, type: 2}
+      - SpawnCooldownInMilliseconds: 500
+        CountEnemy: 25
+        EnemyProfile: {fileID: 11400000, guid: 51d6c8b046c89ee4c936328151f21456, type: 2}

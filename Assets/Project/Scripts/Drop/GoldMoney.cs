@@ -7,15 +7,13 @@ public class GoldMoney : Drop
 {
     private Wallet _wallet;
     private VisualEffectManager _visualEffectManager;
-
-    private VisualEffectTween _waveEffect;
-    private VisualEffectTween _pulseEffect;
+    private WaveVerticalEffect _waveEffect;
+    private PulsateScaleEffect _pulseEffect;
     private CancellationTokenSource _cts;
 
     [Inject]
-    public void Construct(Wallet wallet, VisualEffectManager visualEffectManager,
-        [Inject(Id = nameof(WaveVerticalEffect))] VisualEffectTween waveEffect,
-        [Inject(Id = nameof(PulsateScaleEffect))] VisualEffectTween pulseEffect)
+    public void Construct(Wallet wallet, VisualEffectManager visualEffectManager, WaveVerticalEffect waveEffect,
+        PulsateScaleEffect pulseEffect)
     {
         _wallet = wallet;
         _visualEffectManager = visualEffectManager;
@@ -36,7 +34,7 @@ public class GoldMoney : Drop
 
         base.OnPicked();
 
-        _wallet.Add(DropProfile.BaseData.Count);
+        _wallet.Add(Count);
         Delete();
     }
 

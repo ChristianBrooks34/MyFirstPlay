@@ -8,12 +8,14 @@ public class SceneTransformInstaller : MonoInstaller
 
     public override void InstallBindings()
     {
-        Container.Bind<Transform>()
+        Container
+            .Bind<Transform>()
             .WithId(nameof(SpawnTurretAttack) + "parentForTurret")
             .FromInstance(_parentForTurret)
             .AsCached();
 
-        Container.Bind<Transform>()
+        Container
+            .Bind<Transform>()
             .WithId(nameof(SpawnTurretAttack) + "parentForTurretHealthBar")
             .FromInstance(_parentForTurretHealthBar)
             .AsCached();

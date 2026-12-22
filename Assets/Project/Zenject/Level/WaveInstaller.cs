@@ -4,10 +4,10 @@ public class WaveInstaller : MonoInstaller
 {
     public override void InstallBindings()
     {
-        Container
+       Container
             .BindInterfacesTo<WaveManager>()
             .AsCached();
-
+            
         Container
             .Bind<WaveManager>()
             .AsCached();

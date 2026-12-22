@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5658ed738c9de941878e0d0460712c3, type: 3}
   m_Name: Level11
   m_EditorClassIdentifier: 
-  _levelData:
+  _data:
     Name: 
     Information: 
     NumberLevel: 11
@@ -20,9 +20,4 @@ MonoBehaviour:
     LevelType: 0
     LevelState: 0
     PointSpawnPlayer: {x: 0, y: 0}
-    Waves:
-    - WaveSpawnDelayInMilliseconds: 0
-      Enemies:
-      - SpawnCooldownInMilliseconds: 200
-        CountEnemy: 10
-        EnemyProfile: {fileID: 11400000, guid: aa5fd6ea0521fcf4ab5cac02756c1932, type: 2}
+    Waves: []

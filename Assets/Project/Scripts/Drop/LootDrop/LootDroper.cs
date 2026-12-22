@@ -5,11 +5,11 @@ public class LootDroper
 {
     private readonly UnitEventManager _unitEventManager;
     private readonly DropContainer _dropContainer;
-    private readonly DiContainer _diContainer;
+    private readonly IInstantiator _instantiator;
 
-    public LootDroper(DiContainer diContainer, UnitEventManager unitEventManager, DropContainer dropContainer)
+    public LootDroper(IInstantiator instantiator, UnitEventManager unitEventManager, DropContainer dropContainer)
     {
-        _diContainer = diContainer;
+        _instantiator = instantiator;
         _dropContainer = dropContainer;
         _unitEventManager = unitEventManager;
 
@@ -23,7 +23,7 @@ public class LootDroper
         if (dropItem == null) return;
         if (dropItem.DropProfile.DropPrefab == null) return;
 
-        var go = _diContainer.InstantiatePrefab(
+        var go = _instantiator.InstantiatePrefab(
             dropItem.DropProfile.DropPrefab,
             unit.PointDropSpawn.position,
             Quaternion.identity,
@@ -32,7 +32,7 @@ public class LootDroper
         var drop = go.GetComponent<Drop>();
 
         drop.DropProfile = dropItem.DropProfile;
-        drop.DropProfile.BaseData.Count = Random.Range(dropItem.MinDropCount, dropItem.MaxDropCount);
+        drop.Count = Random.Range(dropItem.MinDropCount, dropItem.MaxDropCount + 1);
 
         _dropContainer.Add(go);
     }

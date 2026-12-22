@@ -4,8 +4,9 @@ using Zenject;
 
 public abstract class Drop : MonoBehaviour, IPickable 
 {
-    [NonSerialized] public DropProfile DropProfile;
+    public DropProfile DropProfile { get; set; }
     public bool IsCollected { get; set; }
+    public int Count { get; set; }
 
     private DropAudio _dropAudio;
 

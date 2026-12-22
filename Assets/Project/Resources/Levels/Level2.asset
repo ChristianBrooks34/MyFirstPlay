@@ -15,33 +15,21 @@ MonoBehaviour:
   _data:
     Name: 
     Information: 
-    NumberLevel: 0
-    NumberMap: 0
-    LevelType: 0
-    LevelState: 0
-    PointSpawnPlayer: {x: 0, y: 0}
-    Waves: []
-  _levelData:
-    Name: 
-    Information: 
     NumberLevel: 2
     NumberMap: 1
     LevelType: 0
     LevelState: 0
     PointSpawnPlayer: {x: 0, y: 0}
     Waves:
-    - WaveSpawnDelayInMilliseconds: 500
+    - WaveSpawnDelayInMilliseconds: 0
       NumberWave: 1
       Enemies:
-      - SpawnCooldownInMilliseconds: 200
-        CountEnemy: 2
+      - SpawnCooldownInMilliseconds: 500
+        CountEnemy: 3
         EnemyProfile: {fileID: 11400000, guid: 51d6c8b046c89ee4c936328151f21456, type: 2}
-      - SpawnCooldownInMilliseconds: 1500
-        CountEnemy: 10
-        EnemyProfile: {fileID: 11400000, guid: 470b2df7abb91514388c72e0e1e8fde2, type: 2}
-    - WaveSpawnDelayInMilliseconds: 500
+    - WaveSpawnDelayInMilliseconds: 0
       NumberWave: 2
       Enemies:
-      - SpawnCooldownInMilliseconds: 450
+      - SpawnCooldownInMilliseconds: 1000
         CountEnemy: 10
         EnemyProfile: {fileID: 11400000, guid: 470b2df7abb91514388c72e0e1e8fde2, type: 2}

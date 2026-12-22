@@ -2,18 +2,20 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Zenject;
 
 public class EnemyPool : IObjectPool, IDisposable
 {
-    private readonly SpawnUnitEventManager _spawnUnitEventManager;
-    private readonly LevelController _levelController;
-    private readonly Game _game;
-    private readonly SpawnPositionResolver _spawnPositionResolver;
+    private SpawnUnitEventManager _spawnUnitEventManager;
+    private LevelController _levelController;
+    private Game _game;
+    private SpawnPositionResolver _spawnPositionResolver;
     private Dictionary<string, Queue<Enemy>> _poolByName = new Dictionary<string, Queue<Enemy>>();
     private HashSet<Enemy> _activeObjects = new HashSet<Enemy>();
     private Vector3 _spawnPosition;
 
-    public EnemyPool(LevelController levelController, Game game, SpawnUnitEventManager spawnUnitEventManager,
+    [Inject]
+    public void Construct(LevelController levelController, Game game, SpawnUnitEventManager spawnUnitEventManager,
         SpawnPositionResolver spawnPositionResolver)
     {
         _game = game;

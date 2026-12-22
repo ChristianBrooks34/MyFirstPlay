@@ -6,19 +6,15 @@ using Zenject;
 public class HealthDrop : Drop
 {
     private Player _player;
-    private Game _game;
     private VisualEffectManager _visualEffectManager;
-
-    private VisualEffectTween _waveEffect;
-    private VisualEffectTween _pulseEffect;
+    private WaveVerticalEffect _waveEffect;
+    private PulsateScaleEffect _pulseEffect;
     private CancellationTokenSource _cts;
 
     [Inject]
-    public void Construct(Game game, Player player, VisualEffectManager visualEffectManager,
-        [Inject(Id = nameof(WaveVerticalEffect))] VisualEffectTween waveEffect,
-        [Inject(Id = nameof(PulsateScaleEffect))] VisualEffectTween pulseEffect)
+    public void Construct(Player player, VisualEffectManager visualEffectManager, WaveVerticalEffect waveEffect,
+        PulsateScaleEffect pulseEffect)
     {
-        _game = game;
         _player = player;
         _visualEffectManager = visualEffectManager;
         _waveEffect = waveEffect;
@@ -38,7 +34,7 @@ public class HealthDrop : Drop
 
         base.OnPicked();
 
-        _player.Health.Add(DropProfile.BaseData.Count);
+        _player.Health.Add(Count);
         Delete();
     }
 
