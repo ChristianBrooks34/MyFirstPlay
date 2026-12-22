@@ -13,9 +13,11 @@ public class LevelController : MonoBehaviour
     public int CountAliveEnemy;
     public bool IsLevelOpen { get; private set; }
 
+
     private SpawnUnitEventManager _spawnUnitEventManager;
     private GlobalEventManager _globalEventManager;
     private SpawnUnitFactory _spawnUnitFactory;
+    private CancellationTokenSource _levelCts;
     private LevelData _levelData;
     private WaveManager _waveManager;
     private Player _player;
@@ -47,16 +49,23 @@ public class LevelController : MonoBehaviour
 
     private void StartLevel()
     {
-        StartLevelAsync(this.GetCancellationTokenOnDestroy()).Forget();
+        CancelLevelTask();
+        _levelCts = CancellationTokenSource.CreateLinkedTokenSource(this.GetCancellationTokenOnDestroy());
+        StartLevelAsync(_levelCts.Token).Forget();
     }
 
     private async UniTask StartLevelAsync(CancellationToken token)
     {
         if (_levelData == null) return;
-
+        Debug.LogError("StartLevelAsync");
         IsLevelOpen = true;
 
-        await UniTask.Delay(300);
+        await UniTask.Delay(300, cancellationToken: token);
+
+        if (!IsLevelOpen || token.IsCancellationRequested) return;
+
+        Debug.LogError("SpawnPlayer(_game.GameData.SelectedPlayer.Value);");
+
         SpawnPlayer(_game.GameData.SelectedPlayer.Value);
 
         foreach (var wave in _levelData.Waves)
@@ -132,6 +141,23 @@ public class LevelController : MonoBehaviour
     private void HandleExitLevel()
     {
         IsLevelOpen = false;
+        CancelLevelTask();
+
+        if (_player != null)
+        {
+            Destroy(_player.PlayerContext != null ? _player.PlayerContext : _player.gameObject);
+            _player = null;
+        }
+    }
+
+    private void CancelLevelTask()
+    {
+        if (_levelCts != null)
+        {
+            _levelCts.Cancel();
+            _levelCts.Dispose();
+            _levelCts = null;
+        }
     }
 
     public void OnDestroy()

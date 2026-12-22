@@ -45,6 +45,7 @@ public class SpawnUnitFactory
     public Player PlayerSpawn(PlayerProfile playerProfile, Vector2 position, Transform parentForPlayer,
         Transform parentForPlayerHealthBar)
     {
+
         playerProfile.Data.Progression.Exp = 0;
 
         var go1 = _instantiator.InstantiatePrefab(playerProfile.Prefab, position, Quaternion.identity, parentForPlayer);

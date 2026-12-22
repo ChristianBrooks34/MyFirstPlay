@@ -117,8 +117,8 @@
     <Compile Include="Assets\Project\Scripts\System\PositionGenerator.cs" />
     <Compile Include="Assets\Project\Zenject\Level\LevelEffectsInstaller.cs" />
     <Compile Include="Assets\Project\Scripts\UI\PlayerHub\PlayerStateItem.cs" />
-    <Compile Include="Assets\Project\Scripts\UI\StartWaveMenu\DisplayNumberWave.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\UnitDatas\BaseEntityData.cs" />
+    <Compile Include="Assets\Project\Scripts\UI\StartWaveMenu\DisplayNumberWave.cs" />
     <Compile Include="Assets\Project\Scripts\Sound\SceneMusicConfig.cs" />
     <Compile Include="Assets\Project\Scripts\interfaces\BaseMove.cs" />
     <Compile Include="Assets\Project\Scripts\UI\Buttons\ButtonType.cs" />
@@ -220,8 +220,8 @@
     <Compile Include="Assets\Project\Scripts\System\Game\GameData.cs" />
     <Compile Include="Assets\Project\Zenject\Level\ContainersInstaller.cs" />
     <Compile Include="Assets\Project\Input\PlayerInput.cs" />
-    <Compile Include="Assets\Project\Scripts\Effects\IEffect.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\UnitDatas\BuildingData.cs" />
+    <Compile Include="Assets\Project\Scripts\Effects\IEffect.cs" />
     <Compile Include="Assets\Project\Scripts\Sound\Unit\EnemyAudio.cs" />
     <Compile Include="Assets\Project\Scripts\UI\Buttons\LevelOpenButton.cs" />
     <Compile Include="Assets\Project\Scripts\System\TileOccupancyMap.cs" />

@@ -90,10 +90,26 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: ac00babc82c263e40a2580714cf003e3,
         type: 2}
+    - target: {fileID: 731544430221246724, guid: 3e1f27746154d164aac165b61a024e51,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -5273283658981390841, guid: a956e577cf9364311a98ed24c3bad799,
+        type: 3}
+    - target: {fileID: 731544430221246724, guid: 3e1f27746154d164aac165b61a024e51,
+        type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2166476847226267731, guid: 3e1f27746154d164aac165b61a024e51,
         type: 3}
       propertyPath: m_Name
       value: Turret
+      objectReference: {fileID: 0}
+    - target: {fileID: 2562171911521167730, guid: 3e1f27746154d164aac165b61a024e51,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4037195200603371724, guid: 3e1f27746154d164aac165b61a024e51,
         type: 3}
@@ -144,6 +160,44 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4078563205014015634, guid: 3e1f27746154d164aac165b61a024e51,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -5273283658981390841, guid: a956e577cf9364311a98ed24c3bad799,
+        type: 3}
+    - target: {fileID: 4078563205014015634, guid: 3e1f27746154d164aac165b61a024e51,
+        type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5633137568938321744, guid: 3e1f27746154d164aac165b61a024e51,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7000272285936052591, guid: 3e1f27746154d164aac165b61a024e51,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -5273283658981390841, guid: a956e577cf9364311a98ed24c3bad799,
+        type: 3}
+    - target: {fileID: 7000272285936052591, guid: 3e1f27746154d164aac165b61a024e51,
+        type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8521337748592219715, guid: 3e1f27746154d164aac165b61a024e51,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -5273283658981390841, guid: a956e577cf9364311a98ed24c3bad799,
+        type: 3}
+    - target: {fileID: 8521337748592219715, guid: 3e1f27746154d164aac165b61a024e51,
+        type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

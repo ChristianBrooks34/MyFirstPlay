@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f995a36e58fdd504caca30da78bd0686, type: 3}
   m_Name: Health
   m_EditorClassIdentifier: 
-  _dropData:
+  _data:
     Name: 
     Information: 
     PickubSound:
-      Clip: {fileID: 8300000, guid: 4a8adec327e2ccf4cbc3dbb6e8aeb235, type: 3}
+      Clip: {fileID: 8300000, guid: 093ff69584055784a836aad68783b3fc, type: 3}
       Value: 0.3
   DropPrefab: {fileID: 8352723787813468158, guid: f62774aeaaa71a1479b0e5cc3f5ca734,
     type: 3}
