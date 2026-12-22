@@ -27,7 +27,7 @@ MonoBehaviour:
     - DropRage: 100
       MaxDropCount: 5
       MinDropCount: 1
-      DropProfile: {fileID: 11400000, guid: d4b447c08c59a9a44b8e197ec3ea05a8, type: 2}
+      DropProfile: {fileID: 11400000, guid: 3041e7d76229d4f409cbe36799d8f630, type: 2}
     SpeedMovement: 2
     KnockbackData:
       ForceAttack: 100
