@@ -7,12 +7,13 @@ public class BallAttack<TData> : RangedAttack<TData> where TData : RangeAttackDa
 {
     [SerializeField] protected Transform pointSpawnBall;
     [SerializeField] protected Unit unit;
-    private DamageRules _damageRules;
+
+    protected ProjectilePool ProjectilePool { get; private set; }
 
     [Inject]
-    public void Construct(DamageRules damageRules)
+    public void Construct(ProjectilePool projectilePool)
     {
-        _damageRules = damageRules;
+        ProjectilePool = projectilePool;
     }
 
     public override void Attack()
@@ -27,44 +28,15 @@ public class BallAttack<TData> : RangedAttack<TData> where TData : RangeAttackDa
         AttackLoop(unit.CurrentAttack.AttackData.Cooldown, unit.GetCancellationTokenOnDestroy(), unit).Forget();
     }
 
-    public override void OnHit(GameObject hitTarget)
+    public virtual void SpawnProjectile()
     {
-        if (Projectile == null)
+        if (pointSpawnBall == null || AttackData?.ProjectileProfile == null || ProjectilePool == null) return;
+
+        var projectile = SpawnProjectileAtPosition(pointSpawnBall.position);
+
+        if (projectile != null)
         {
-            Debug.LogError($"[{GetType().Name}] Projectile component is missing!");
-            return;
-        }
-
-        var targetInfo = hitTarget.GetComponentInParent<ITargetInfo>();
-        if (targetInfo != null)
-        {
-            var sourceUnit = Projectile.SourceUnit;
-
-            if (sourceUnit != null && !_damageRules.CanDamage(sourceUnit.Type, targetInfo.Type))
-            {
-                return;
-            }
-        }
-
-        Projectile.ActiveExplosive(hitTarget);
-    }
-
-    public virtual void SpawnProjectile(IInstantiator instantiator = null, ProjectileContainer projectileContainer = null)
-    {
-        if (pointSpawnBall == null || AttackData?.ProjectileProfile?.Prefab == null || 
-            projectileContainer == null || instantiator == null) return;
-
-        var ball = InstantiateProjectile(instantiator, projectileContainer);
-
-        var projectile = ball.GetComponent<Projectile>();
-
-        InitializeProjectile(projectile, unit);
-
-        var projectileTrigger = ball.GetComponent<ProjectileTrigerChecker>();
-
-        if (projectileTrigger != null)
-        {
-            projectileTrigger.OnProjectileHit += HandleProjectileHit;
+            InitializeProjectile(projectile, GetTargetUnit());
         }
     }
 
@@ -75,33 +47,20 @@ public class BallAttack<TData> : RangedAttack<TData> where TData : RangeAttackDa
             unit.CurrentAttack = null;
         }
     }
-
-    protected virtual GameObject InstantiateProjectile(IInstantiator instantiator, ProjectileContainer projectileContainer)
+    
+    protected virtual Projectile SpawnProjectileAtPosition(Vector3 spawnPosition, Transform customParent = null)
     {
-        var ball = instantiator.InstantiatePrefab(
-                AttackData.ProjectileProfile.Prefab, pointSpawnBall.position, Quaternion.identity, projectileContainer.transform);
+        if (AttackData?.ProjectileProfile == null || ProjectilePool == null)
+            return null;
 
-        ball.name = "Projectile " + Time.frameCount;
-
-        return ball;
-    }
-
-    protected virtual GameObject InstantiateProjectile(IInstantiator instantiator, ProjectileContainer projectileContainer, Vector3 spawnPosition)
-    {
-        var ball = instantiator.InstantiatePrefab(
-                AttackData.ProjectileProfile.Prefab, spawnPosition, Quaternion.identity, projectileContainer.transform);
-
-        ball.name = "Projectile " + Time.frameCount;
-
-        return ball;
+        return ProjectilePool.GetProjectile(AttackData.ProjectileProfile, spawnPosition, customParent);
     }
 
     protected virtual void InitializeProjectile(Projectile projectile, Unit target)
     {
         var startDirection = GetProjectileStartDirection();
 
-        projectile.Initialized(startDirection, unit);
-        projectile.SetTarget(target);
+        projectile.Initialized(AttackData.ProjectileProfile.BaseData, startDirection, unit, target);
     }
 
     protected virtual Vector2 GetProjectileStartDirection()
@@ -109,24 +68,8 @@ public class BallAttack<TData> : RangedAttack<TData> where TData : RangeAttackDa
         return Vector2.zero;
     }
 
-    protected virtual void HandleProjectileHit(Projectile projectile, GameObject hitTarget)
+    protected virtual Unit GetTargetUnit()
     {
-        var targetInfo = hitTarget.GetComponentInParent<ITargetInfo>();
-        if (targetInfo != null)
-        {
-            var sourceUnit = projectile.SourceUnit;
-            if (sourceUnit != null && !_damageRules.CanDamage(sourceUnit.Type, targetInfo.Type))
-            {
-                return;
-            }
-        }
-
-        if (projectile != null && projectile.TryGetComponent<ProjectileTrigerChecker>(out var projectileTrigger))
-        {
-            projectileTrigger.OnProjectileHit -= HandleProjectileHit;
-        }
-
-        Projectile = projectile;
-        OnHit(hitTarget);
+        return null;
     }
 }

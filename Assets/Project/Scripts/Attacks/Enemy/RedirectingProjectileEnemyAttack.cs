@@ -1,5 +1,5 @@
 ﻿using System.Threading;
-using Zenject;
+using Cysharp.Threading.Tasks;
 
 public class RedirectingProjectileEnemyAttack : RedirectingProjectileAttack<RangeAttackData>
 {
@@ -23,16 +23,9 @@ public class RedirectingProjectileEnemyAttack : RedirectingProjectileAttack<Rang
 
         var startDirection = GetProjectileStartDirection();
 
-        if (target is Enemy enemy)
-        {
-            projectile.Initialized(startDirection, enemy);
-            projectile.SetTarget(enemy.Target);
-        }
-        else
-        {
-            if (unit != null) projectile.Initialized(startDirection, unit);
-            if (target != null) projectile.SetTarget(target);
-        }
+        Unit resolvedTarget = target is Enemy enemy ? enemy.Target : target;
+
+        projectile.Initialized(AttackData.ProjectileProfile.BaseData, startDirection, unit, resolvedTarget);
     }
 
     private void StopAttackRoutine()

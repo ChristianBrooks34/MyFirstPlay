@@ -6,7 +6,10 @@ public class ProjectileMovement : BaseProjectileMovement
 
     private void OnEnable()
     {
-        _projectile.OnInitialized += Initialize;
+        if (_projectile != null)
+        {
+            _projectile.OnInitialized += Initialize;
+        }
     }
 
     private void OnDisable()
@@ -21,7 +24,11 @@ public class ProjectileMovement : BaseProjectileMovement
     {
         if (!CanMove()) return;
 
-        _projectile.transform.position += Direction * (_projectile.Profile.BaseData.Speed * Time.deltaTime);
+        Vector3 offset = _projectile.transform.position + Direction * (_projectile.BaseData.Speed * Time.deltaTime);
+
+        Rotation.RotateTowardsTarget(_projectile.gameObject, offset, 100f);
+
+        _projectile.transform.position = offset;
     }
 
     private void Initialize()

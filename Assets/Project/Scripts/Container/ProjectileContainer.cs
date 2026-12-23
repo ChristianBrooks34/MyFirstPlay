@@ -1,19 +1,21 @@
 using System.Collections.Generic;
 
-public class ProjectileContainer : Container<BaseProjectileMovement>
+public class ProjectileContainer : Container<Projectile>
 {
-    public List<BaseProjectileMovement> ProjectileMovements { get; private set; } = new List<BaseProjectileMovement>();
-    public override void Add(BaseProjectileMovement go)
-    {
-        ProjectileMovements.Add(go);
+    private readonly List<Projectile> _projectiles = new List<Projectile>();
 
-        go.gameObject.transform.SetParent(transform);
+    public IReadOnlyList<Projectile> Projectiles => _projectiles;
+
+    public override void Add(Projectile projectile)
+    {
+        if (projectile != null && !_projectiles.Contains(projectile))
+        {
+            _projectiles.Add(projectile);
+        }
     }
 
-    public override void Remove(BaseProjectileMovement go)
+    public override void Remove(Projectile projectile)
     {
-        ProjectileMovements.Remove(go);
-
-        go.gameObject.transform.SetParent(null);
+        _projectiles.Remove(projectile);
     }
 }

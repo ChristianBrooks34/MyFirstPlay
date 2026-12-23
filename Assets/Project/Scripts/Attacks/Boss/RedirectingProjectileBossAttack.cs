@@ -73,28 +73,6 @@ public class RedirectingProjectileBossAttack : RedirectingProjectileAttack<Range
         }
     }
 
-    protected override void InitializeProjectile(Projectile projectile, Unit target)
-    {
-        if (projectile == null) return;
-
-        if (target is Enemy enemyTarget)
-        {
-            var startDirection = GetProjectileStartDirection();
-            projectile.Initialized(startDirection, enemyTarget);
-
-            if (enemyTarget.Target != null)
-            {
-                projectile.SetTarget(enemyTarget.Target);
-            }
-        }
-        else
-        {
-            var startDirection = GetProjectileStartDirection();
-            if (unit != null) projectile.Initialized(startDirection, unit);
-            if (target != null) projectile.SetTarget(target);
-        }
-    }
-
     protected override Vector2 GetProjectileStartDirection()
     {
         if (pointSpawnBall == null || unit == null) return Vector2.right;

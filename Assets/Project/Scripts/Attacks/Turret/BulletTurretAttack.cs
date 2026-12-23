@@ -1,19 +1,18 @@
+using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
 
 public class BulletTurretAttack : BallAttack<RangeAttackData>
-{
-    private IInstantiator _instantiator;
-    private Turret _turret;
+{    private Turret _turret;
 
     [Inject]
     public void Construct(Turret turret, IInstantiator instantiator)
     {
-        _instantiator = instantiator;
         _turret = turret;
+        unit = _turret;
 
-        AttackCooldown().Forget();
+        AttackCooldown(this.GetCancellationTokenOnDestroy()).Forget(); 
     }
 
     public override void Attack()
@@ -26,49 +25,32 @@ public class BulletTurretAttack : BallAttack<RangeAttackData>
         SpawnProjectile();
     }
 
-    public override void OnHit(GameObject gameObject)
+    protected override Unit GetTargetUnit()
     {
-        if (Projectile == null)
-        {
-            Debug.LogError("Projectile component is missing!");
-            return;
-        }
-
-        Projectile.ActiveExplosive(gameObject);
+        return _turret != null ? _turret.Target : null;
     }
 
-    public override void SpawnProjectile(IInstantiator instantiator = null, ProjectileContainer projectileContainer = null)
+    protected override void InitializeProjectile(Projectile projectile, Unit target)
     {
-        if (pointSpawnBall == null || gameObject == null) return;
-
-        var ball = _instantiator.InstantiatePrefab
-            (AttackData.ProjectileProfile.Prefab, pointSpawnBall.position, Quaternion.identity, null);
-
-        ball.name = "Projectile " + Time.frameCount;
-
-        ball.transform.rotation = _turret.CenterRotateHead.rotation;
-
-        var projectile = ball.GetComponent<Projectile>();
-
-        var direction = _turret.PointBulletSpawn.position - _turret.CenterRotateHead.position;
-
-        projectile.Initialized(direction, _turret);
-
-        var projectileTrigger = ball.GetComponent<ProjectileTrigerChecker>();
-
-        if (projectileTrigger != null)
+        if (_turret != null && _turret.CenterRotateHead != null)
         {
-            projectileTrigger.OnProjectileHit += HandleProjectileHit;
+            projectile.transform.rotation = _turret.CenterRotateHead.rotation;
         }
 
-        projectile.OnExplosion += () => unit.CurrentAttack = null;
+        base.InitializeProjectile(projectile, target);
+
+        Action onExplosionHandler = null;
+        onExplosionHandler = () =>
+        {
+            projectile.OnExplosion -= onExplosionHandler;
+            if (unit != null) unit.CurrentAttack = null;
+        };
+        projectile.OnExplosion += onExplosionHandler;
     }
 
-    private async UniTaskVoid AttackCooldown()
+    private async UniTaskVoid AttackCooldown(System.Threading.CancellationToken token)
     {
-        var token = this.GetCancellationTokenOnDestroy();
-
-        bool isCancelled = await UniTask.Delay(Random.Range(0, 1000), cancellationToken: token).SuppressCancellationThrow();
+        bool isCancelled = await UniTask.Delay(UnityEngine.Random.Range(0, 1000), cancellationToken: token).SuppressCancellationThrow();
         if (isCancelled) return;
 
         while (!token.IsCancellationRequested)
@@ -85,6 +67,7 @@ public class BulletTurretAttack : BallAttack<RangeAttackData>
 
     public override bool CanAttack()
     {
-        return !_turret.Target.IsDead && !unit.IsDead && unit.CanAttack && base.CanAttack();
+        return _turret != null && _turret.Target != null && !_turret.Target.IsDead &&
+               unit != null && !unit.IsDead && unit.CanAttack && base.CanAttack();
     }
 }

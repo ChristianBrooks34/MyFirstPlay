@@ -97,14 +97,17 @@ public class CoreLevelInstaller : MonoInstaller
             .NonLazy();
 
         Container
-            .BindInterfacesTo<ProjectileMovementController>()
+            .BindInterfacesAndSelfTo<EnemyPool>()
             .AsSingle()
             .NonLazy();
 
         Container
-            .BindInterfacesAndSelfTo<EnemyPool>()
-            .AsSingle()
-            .NonLazy();
+            .BindInterfacesAndSelfTo<ProjectileController>()
+            .AsSingle();
+
+        Container
+            .BindInterfacesAndSelfTo<ProjectilePool>()
+            .AsSingle();
 
         Container
             .Bind<SpawnPositionResolver>()

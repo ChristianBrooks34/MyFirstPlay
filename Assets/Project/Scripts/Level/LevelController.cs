@@ -57,14 +57,12 @@ public class LevelController : MonoBehaviour
     private async UniTask StartLevelAsync(CancellationToken token)
     {
         if (_levelData == null) return;
-        Debug.LogError("StartLevelAsync");
+
         IsLevelOpen = true;
 
         await UniTask.Delay(300, cancellationToken: token);
 
         if (!IsLevelOpen || token.IsCancellationRequested) return;
-
-        Debug.LogError("SpawnPlayer(_game.GameData.SelectedPlayer.Value);");
 
         SpawnPlayer(_game.GameData.SelectedPlayer.Value);
 

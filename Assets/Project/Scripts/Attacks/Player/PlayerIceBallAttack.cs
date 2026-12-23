@@ -1,26 +1,22 @@
 using Cysharp.Threading.Tasks;
+using System;
 using System.Threading;
 using UnityEngine;
 using Zenject;
 
 public class PlayerIceBallAttack : BallAttack<PlayerRangeAttackData>
 {
-    private IInstantiator _instantiator;
     private WeaponUpDownAnimationController _weaponUpDownAnimationController;
-    private ProjectileContainer _projectileContainer;
     private Camera _mainCamera;
     private PlayerEventManager _playerEventManager;
     private bool _isSubscribed;
     private bool _isCooldownAttackFinish;
 
     [Inject]
-    public void Construct(ProjectileContainer projectileContainer, WeaponUpDownAnimationController weaponUpDownAnimationController,
-        PlayerEventManager playerEventManager, IInstantiator instantiator)
+    public void Construct(WeaponUpDownAnimationController weaponUpDownAnimationController, PlayerEventManager playerEventManager)
     {
         _playerEventManager = playerEventManager;
-        _projectileContainer = projectileContainer;
         _weaponUpDownAnimationController = weaponUpDownAnimationController;
-        _instantiator = instantiator;
     }
 
     private void Start()
@@ -70,35 +66,35 @@ public class PlayerIceBallAttack : BallAttack<PlayerRangeAttackData>
     private Vector3 GetMouseWorldPosition()
     {
         if (_mainCamera == null) _mainCamera = Camera.main;
-        return _mainCamera.ScreenToWorldPoint(Input.mousePosition);
+
+        Vector3 worldPos = _mainCamera.ScreenToWorldPoint(Input.mousePosition);
+        worldPos.z = 0f;
+
+        return worldPos;
     }
 
-    public override void SpawnProjectile(IInstantiator instantiator = null, ProjectileContainer projectileContainer = null)
+    public override void SpawnProjectile()
     {
-        if (pointSpawnBall == null || AttackData.ProjectileProfile.Prefab == null || _projectileContainer == null) return;
+        if (pointSpawnBall == null || AttackData?.ProjectileProfile?.Prefab == null || ProjectilePool == null) return;
 
-        if (instantiator == null) instantiator = _instantiator;
-        
-        var ball = instantiator.InstantiatePrefab(AttackData.ProjectileProfile.Prefab, pointSpawnBall.position, Quaternion.identity, _projectileContainer.transform);
-
-        ball.name = "Projectile " + Time.frameCount;
-
-        var currentProjectile = ball.GetComponent<Projectile>();
+        var currentProjectile = SpawnProjectileAtPosition(pointSpawnBall.position);
 
         if (currentProjectile != null)
         {
-            currentProjectile.Initialized(GetMouseWorldPosition() - pointSpawnBall.position, unit);
+            Vector2 direction = ((Vector2)(GetMouseWorldPosition() - pointSpawnBall.position)).normalized;
 
-            ScaleUpBall(0f, currentProjectile.transform.localScale.x, 0.2f, currentProjectile, ball.GetCancellationTokenOnDestroy()).Forget();
+            currentProjectile.Initialized(AttackData.ProjectileProfile.BaseData, direction, unit, GetTargetUnit());
 
-            currentProjectile.OnExplosion += ResetUnitAttack;
-        }
+            float targetScale = AttackData.ProjectileProfile.Prefab.transform.localScale.x;
+            ScaleUpBall(0f, targetScale, 0.2f, currentProjectile, currentProjectile.GetCancellationTokenOnDestroy()).Forget();
 
-        var currentTrigger = ball.GetComponent<ProjectileTrigerChecker>();
-
-        if (currentTrigger != null)
-        {
-            currentTrigger.OnProjectileHit += HandleProjectileHit;
+            Action onExplosionHandler = null;
+            onExplosionHandler = () =>
+            {
+                currentProjectile.OnExplosion -= onExplosionHandler;
+                ResetUnitAttack();
+            };
+            currentProjectile.OnExplosion += onExplosionHandler;
         }
     }
 
@@ -115,7 +111,8 @@ public class PlayerIceBallAttack : BallAttack<PlayerRangeAttackData>
 
         while (currentTime < maxTimeInSeconds)
         {
-            if (cancellationToken.IsCancellationRequested || ball == null || ball.gameObject == null) return;
+            if (cancellationToken.IsCancellationRequested || ball == null || !ball.gameObject.activeInHierarchy || ball.IsExplosion)
+                return;
 
             var scale = Mathf.Lerp(startScale, endScale, coefficient * currentTime);
             ball.transform.localScale = new Vector3(scale, scale, scale);
@@ -124,6 +121,11 @@ public class PlayerIceBallAttack : BallAttack<PlayerRangeAttackData>
 
             bool isCancelled = await UniTask.DelayFrame(1, cancellationToken: cancellationToken).SuppressCancellationThrow();
             if (isCancelled) return;
+        }
+
+        if (ball != null && ball.gameObject != null)
+        {
+            ball.transform.localScale = new Vector3(endScale, endScale, endScale);
         }
     }
 }

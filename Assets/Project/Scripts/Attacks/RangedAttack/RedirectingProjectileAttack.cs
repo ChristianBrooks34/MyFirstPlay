@@ -5,48 +5,24 @@ using Zenject;
 
 public class RedirectingProjectileAttack<TData> : BallAttack<TData> where TData : RangeAttackData
 {
-    private ProjectileContainer _projectileContainer;
-    private IInstantiator _instantiator;
-    private DamageRules _damageRules;
-
-    [Inject]
-    public void Construct(IInstantiator instantiator, ProjectileContainer projectileContainer, DamageRules damageRules)
-    {
-        _projectileContainer = projectileContainer;
-        _instantiator = instantiator;
-        _damageRules = damageRules;
-    }
-
     public override void Attack()
     {
         if (!CanAttack()) return;
 
-        SpawnProjectile(_instantiator, _projectileContainer);
+        SpawnProjectile();
 
         TriggerAttack();
     }
 
-    public override void OnHit(GameObject hitTarget)
+    protected override Unit GetTargetUnit()
     {
-        if (Projectile == null)
+        if (unit is Enemy enemy)
         {
-            Debug.LogError("Projectile component is missing!");
-            return;
+            return enemy.Target;
         }
 
-        var targetInfo = hitTarget.GetComponentInParent<ITargetInfo>();
-        if (targetInfo != null)
-        {
-            var sourceUnit = Projectile.SourceUnit;
-            if (sourceUnit != null && !_damageRules.CanDamage(sourceUnit.Type, targetInfo.Type))
-            {
-                return;
-            }
-        }
-
-        Projectile.ActiveExplosive(hitTarget);
+        return null;
     }
-
     protected override Vector2 GetProjectileStartDirection()
     {
         return GetMonsterLookDirection();
@@ -70,12 +46,6 @@ public class RedirectingProjectileAttack<TData> : BallAttack<TData> where TData 
                 Attack();
             }
         }
-    }
-
-    protected override void HandleProjectileHit(Projectile projectile, GameObject gameObject)
-    {
-        Projectile = projectile;
-        OnHit(gameObject);
     }
 
     public override bool CanAttack()

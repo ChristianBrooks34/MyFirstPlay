@@ -71,7 +71,6 @@
     <Compile Include="Assets\Project\Scripts\System\Game\ApplicationFinisher.cs" />
     <Compile Include="Assets\Project\Zenject\Level\TilemapInstaller.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\Boss\RedirectingProjectileBossAttack.cs" />
-    <Compile Include="Assets\Project\Scripts\Projectile\RedirectingBullet.cs" />
     <Compile Include="Assets\Project\Scripts\Sound\ResultLevelMenuAudioProfile.cs" />
     <Compile Include="Assets\Project\Scripts\UI\Buttons\NextLevelButton.cs" />
     <Compile Include="Assets\Project\Scripts\Objects Pool\DamageBloodSplashEffectPool.cs" />
@@ -96,12 +95,14 @@
     <Compile Include="Assets\Project\Scripts\UI\EnemyPointer\EnemyPointerSpawner.cs" />
     <Compile Include="Assets\Project\Scripts\Weapon\WeaponProfile.cs" />
     <Compile Include="Assets\Project\Scripts\UI\StartWaveMenu\StartWaveMenu.cs" />
+    <Compile Include="Assets\Project\Scripts\Projectile\ProjectileProfiles\IProjectileRuntimeBehavior.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\Units\Enemy\Boss\BossPhase.cs" />
     <Compile Include="Assets\Project\Scripts\UI\PlayerLevelBar\PlayerLevelBar.cs" />
     <Compile Include="Assets\Project\Scripts\Animation\VisualEffectManager.cs" />
     <Compile Include="Assets\Project\Scripts\Wave\WaveEnemy.cs" />
     <Compile Include="Assets\Project\Scripts\Container\ProjectileContainer.cs" />
     <Compile Include="Assets\Project\Scripts\UI\PlayerHub\DisplayPlayerLevel.cs" />
+    <Compile Include="Assets\Project\Scripts\Objects Pool\ProjectilePool.cs" />
     <Compile Include="Assets\Project\Scripts\TriggerChecker.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\PlayerCircleRangeAttackData.cs" />
     <Compile Include="Assets\Project\Scripts\Container\EnemyMoveContainer.cs" />
@@ -137,12 +138,11 @@
     <Compile Include="Assets\Project\Scripts\Drop\DropProfile.cs" />
     <Compile Include="Assets\Project\Scripts\UI\PlayerHub\PlayerHub.cs" />
     <Compile Include="Assets\Project\Zenject\SwordChargeBarInstaller.cs" />
+    <Compile Include="Assets\Project\Scripts\Projectile\ProjectileController.cs" />
     <Compile Include="Assets\Project\Scripts\StatusEffect\PlayerStatusEffectManager.cs" />
     <Compile Include="Assets\Project\Scripts\System\AdaptiveSpawnZoneAnalyzer.cs" />
     <Compile Include="Assets\Project\Scripts\Animation\PlayerAnimator.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\PlayerMeleeAttackData.cs" />
-    <Compile Include="Assets\Project\Scripts\Projectile\ProjectileProfiles\ExplosiveProjectileProfile.cs" />
-    <Compile Include="Assets\Project\Scripts\Projectile\ProjectileMovementController.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\UnitDatas\TurretEnemyData.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\Units\Enemy\EnemyEffectManager.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\Units\Player\PlayerMove.cs" />
@@ -153,7 +153,6 @@
     <Compile Include="Assets\Project\Scripts\Attacks\Boss\CircleProjectileBossAttack.cs" />
     <Compile Include="Assets\Project\Scripts\UI\PlayerHub\CurrentPlayerPanel.cs" />
     <Compile Include="Assets\Project\Zenject\Level\SceneTransformInstaller.cs" />
-    <Compile Include="Assets\Project\Scripts\Projectile\LinearProjectile.cs" />
     <Compile Include="Assets\Project\Scripts\Objects Pool\IObjectPool.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\Units\Enemy\EnemyMove.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\UnitDatas\KnockbackData.cs" />
@@ -205,6 +204,7 @@
     <Compile Include="Assets\Project\Scripts\KnockbackControoller.cs" />
     <Compile Include="Assets\Project\Scripts\UI\ResultLevelPanel\DisplayResultLevelText.cs" />
     <Compile Include="Assets\Project\Scripts\UI\PlayerHub\DisplayPlayerStatsItem.cs" />
+    <Compile Include="Assets\Project\Scripts\Editor\ProjectileModuleDrawer.cs" />
     <Compile Include="Assets\Project\Scripts\UnitProfileManager.cs" />
     <Compile Include="Assets\Project\Scripts\StateMachine\TurretStateMachine.cs" />
     <Compile Include="Assets\Project\Zenject\LobbySceneInstaller.cs" />
@@ -259,7 +259,6 @@
     <Compile Include="Assets\Project\Scripts\Attacks\DamagingAttackData.cs" />
     <Compile Include="Assets\Project\Scripts\Event\SoundsEventManager.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\BaseAttack.cs" />
-    <Compile Include="Assets\Project\Scripts\Projectile\ProjectileProfiles\RedirectingProjectileProfile.cs" />
     <Compile Include="Assets\Project\Scripts\Weapon\Weapon.cs" />
     <Compile Include="Assets\Project\Scripts\UI\StartLevelMenu\DisplayNumberLevel.cs" />
     <Compile Include="Assets\Project\Scripts\interfaces\IBuildableOnTilemap.cs" />
@@ -268,7 +267,6 @@
     <Compile Include="Assets\Project\Scripts\UI\PlayerHub\LevelOpenButtonView.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\Player\SpawnTurretAttack.cs" />
     <Compile Include="Assets\Project\Scripts\Level\LevelController.cs" />
-    <Compile Include="Assets\Project\Scripts\Projectile\RedirectingProjectileMovement.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\RangedAttack\RedirectingProjectileAttack.cs" />
     <Compile Include="Assets\Project\Scripts\UI\VolumeSliderController.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\UnitProfiles\MovableEnemyProfile.cs" />
@@ -277,12 +275,12 @@
     <Compile Include="Assets\Project\Scripts\System\TargetLocator.cs" />
     <Compile Include="Assets\Project\Scripts\UI\PlayerHub\DisplayDevelopButton.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\Player\PlayerIceBallAttack.cs" />
-    <Compile Include="Assets\Project\Scripts\Projectile\RedirectingProjectile.cs" />
     <Compile Include="Assets\Project\Scripts\System\JsonSaveSystem\GameSaveSystem.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\UnitProfiles\PlayerProfile.cs" />
     <Compile Include="Assets\Project\Scripts\Event\IEventManager.cs" />
     <Compile Include="Assets\Project\Scripts\Drop\HealthDrop.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\Units\Player\Players\Swordsman.cs" />
+    <Compile Include="Assets\Project\Scripts\Projectile\ProjectileProfiles\ExplosiveModule.cs" />
     <Compile Include="Assets\Project\Zenject\WeaponInstaller.cs" />
     <Compile Include="Assets\Project\Scripts\Wave\Wave.cs" />
     <Compile Include="Assets\Project\Zenject\Level\WaveInstaller.cs" />
@@ -313,7 +311,6 @@
     <Compile Include="Assets\Project\Scripts\Effects\DamageFlash.cs" />
     <Compile Include="Assets\Project\Scripts\UI\ValueBar\ValueBar.cs" />
     <Compile Include="Assets\Project\Scripts\UI\Buttons\ExitPlayerHubButton.cs" />
-    <Compile Include="Assets\Project\Scripts\Projectile\TurretBullet.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\ProgressableData.cs" />
     <Compile Include="Assets\Project\Scripts\UI\EnemyPointer\OffScreenIndicatorSystem.cs" />
     <Compile Include="Assets\Project\Scripts\UI\Buttons\ExitLevelButton.cs" />
@@ -323,6 +320,7 @@
     <Compile Include="Assets\Project\Scripts\Unit\Units\Player\PlayerAttackController.cs" />
     <Compile Include="Assets\Project\Scripts\UI\Buttons\StartGameButton.cs" />
     <Compile Include="Assets\Project\Scripts\Health\Health.cs" />
+    <Compile Include="Assets\Project\Scripts\Projectile\ProjectileProfiles\ProjectileModule.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\Unit.cs" />
     <Compile Include="Assets\Project\Scripts\Animation\AnimationController.cs" />
     <Compile Include="Assets\Project\Zenject\Level\AnimatorInstaller.cs" />
@@ -343,13 +341,13 @@
     <Compile Include="Assets\Project\Scripts\Animation\PulsateScaleEffect.cs" />
     <Compile Include="Assets\Project\Scripts\Sound\BaseSoundType.cs" />
     <Compile Include="Assets\Project\Scripts\System\Game\Game.cs" />
-    <Compile Include="Assets\Project\Scripts\Projectile\IceBall.cs" />
     <Compile Include="Assets\Project\Scripts\Sound\SoundManager.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\Units\Enemy\Enemys\Zombie.cs" />
     <Compile Include="Assets\Project\Scripts\Sound\SceneSoundType.cs" />
     <Compile Include="Assets\Project\Scripts\Unit\UnitProfiles\EntityProfile.cs" />
     <Compile Include="Assets\Project\Scripts\interfaces\IPicked.cs" />
     <Compile Include="Assets\Project\Scripts\Level\LevelType.cs" />
+    <Compile Include="Assets\Project\Scripts\Projectile\ProjectileProfiles\HomingModule.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\AttackData.cs" />
     <Compile Include="Assets\Project\Scripts\Objects Pool\EnemyPointerPool.cs" />
     <Compile Include="Assets\Project\Scripts\Attacks\Enemy\RedirectingProjectileEnemyAttack.cs" />

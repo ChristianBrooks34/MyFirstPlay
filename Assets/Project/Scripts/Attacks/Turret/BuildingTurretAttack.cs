@@ -6,8 +6,6 @@ using Zenject;
 
 public class BuildingTurretAttack : BallAttack<RangeAttackData>
 {
-    [SerializeField] private Transform _pointBulletSpawn;
-
     private BulletsContainer _bulletsContainer;
     private IInstantiator _instantiator;
     private TargetLocator _targetLocator;
@@ -19,17 +17,21 @@ public class BuildingTurretAttack : BallAttack<RangeAttackData>
     private bool _isDestroyed = false;
 
     [Inject]
-    public void Construct(TargetLocator targetLocator, IInstantiator instantiator, BulletsContainer bulletsContainer,
-        BuildingEventManager buildingEventManager)
+    public void Construct(TargetLocator targetLocator, BuildingEventManager buildingEventManager)
     {
-        _instantiator = instantiator;
         _targetLocator = targetLocator;
-        _bulletsContainer = bulletsContainer;
         _buildingEventManager = buildingEventManager;
 
         _turretBuilding = GetComponent<TurretBuilding>();
 
-        if (_turretBuilding == null) Debug.LogError("_turretBuilding == null");
+        if (_turretBuilding == null)
+        {
+            Debug.LogError($"[{nameof(BuildingTurretAttack)}] TurretBuilding component is missing!");
+        }
+        else
+        {
+            unit = _turretBuilding.SourceUnit;
+        }
 
         _buildingEventManager.OnInitialize += StartAttack;
     }
@@ -50,12 +52,25 @@ public class BuildingTurretAttack : BallAttack<RangeAttackData>
 
         if (_turretBuilding.Target != null && !_turretBuilding.Target.IsDead)
         {
-            SpawnBullet();
+            SpawnProjectile();
         }
         else
         {
             _turretBuilding.Target = null;
         }
+    }
+
+    protected override Vector2 GetProjectileStartDirection()
+    {
+        if (_turretBuilding?.Target == null || pointSpawnBall == null)
+            return Vector2.right;
+
+        return (_turretBuilding.Target.transform.position - pointSpawnBall.position).normalized;
+    }
+
+    protected override Unit GetTargetUnit()
+    {
+        return _turretBuilding != null ? _turretBuilding.Target : null;
     }
 
     private async UniTask MainCombatLoop(CancellationToken cancellationToken)
@@ -154,58 +169,7 @@ public class BuildingTurretAttack : BallAttack<RangeAttackData>
                gameObject.activeInHierarchy &&
                this != null;
     }
-
-    private void SpawnBullet()
-    {
-        if (_pointBulletSpawn == null || _pointBulletSpawn.gameObject == null) return;
-        if (AttackData.ProjectileProfile.Prefab == null) return;
-        if (_bulletsContainer == null || _bulletsContainer.transform == null) return;
-        if (_turretBuilding?.Target == null || _isDestroyed) return;
-
-        var ball = _instantiator.InstantiatePrefab(
-            AttackData.ProjectileProfile.Prefab,
-            _pointBulletSpawn.position,
-            Quaternion.identity,
-            _bulletsContainer.transform
-        );
-
-        if (ball == null)
-        {
-            Debug.LogError($"[{nameof(BuildingTurretAttack)}] Failed to instantiate projectile prefab!");
-            return;
-        }
-
-        ball.name = "Projectile " + Time.frameCount;
-        var projectile = ball.GetComponent<Projectile>();
-        if (projectile == null)
-        {
-            Debug.LogError($"[{nameof(BuildingTurretAttack)}] Projectile component not found on instantiated prefab!");
-            return;
-        }
-
-        var direction = _turretBuilding.Target.transform.position - _pointBulletSpawn.position;
-        projectile.Initialized(direction, _turretBuilding.SourceUnit);
-
-        _projectileTrigger = ball.GetComponent<ProjectileTrigerChecker>();
-
-        if (_projectileTrigger != null)
-        {
-            _projectileTrigger.OnProjectileHit += HandleProjectileHit;
-        }
-    }
-
-    protected override void HandleProjectileHit(Projectile projectile, GameObject gameObject)
-    {
-        if (projectile != null && projectile.TryGetComponent<ProjectileTrigerChecker>(out var trigger))
-        {
-            trigger.OnProjectileHit -= HandleProjectileHit;
-        }
-
-        if (_isDestroyed) return;
-
-        projectile.ActiveExplosive(gameObject);
-    }
-
+    
     private void OnDestroy()
     {
         _isDestroyed = true;
@@ -213,6 +177,9 @@ public class BuildingTurretAttack : BallAttack<RangeAttackData>
         _cancellationTokenSource?.Cancel();
         _cancellationTokenSource?.Dispose();
 
-        _buildingEventManager.OnInitialize -= StartAttack;
+        if (_buildingEventManager != null)
+        {
+            _buildingEventManager.OnInitialize -= StartAttack;
+        }
     }
 }
